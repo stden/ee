@@ -1,5 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import VerbTable from './lib/VerbTable.svelte';
+  import MeeldibExercises from './lib/MeeldibExercises.svelte';
+
+  let hash = window.location.hash;
 
   type Exercise = {
     id: number;
@@ -26,10 +30,20 @@
   });
 </script>
 
+<svelte:window onhashchange={() => (hash = window.location.hash)} />
+
 <main>
   <h1>Eesti keele treener</h1>
 
-  {#if errorMessage}
+  <nav>
+    <a href="#harjutused">Harjutused</a> | <a href="#verbid">Verbid</a> | <a href="#meeldib">Meeldib</a>
+  </nav>
+
+  {#if hash === '#verbid'}
+    <VerbTable />
+  {:else if hash === '#meeldib'}
+    <MeeldibExercises />
+  {:else if errorMessage}
     <p style="color: red;">{errorMessage}</p>
   {:else if exercises.length === 0}
     <p>Laen harjutusi...</p>
