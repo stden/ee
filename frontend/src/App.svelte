@@ -2,12 +2,16 @@
   import { onMount } from 'svelte';
   import VerbTable from './lib/VerbTable.svelte';
   import MeeldibExercises from './lib/MeeldibExercises.svelte';
+  import MeeldibForm from './lib/MeeldibForm.svelte';
+  import MeeldibSentenceTrainer from './lib/MeeldibSentenceTrainer.svelte';
   import WordCards from './lib/WordCards.svelte';
   import VerbForms from './lib/VerbForms.svelte';
   import VerbTrainer from './lib/VerbTrainer.svelte';
   import { pastTenses } from './lib/verbForms';
   import GradationTable from './lib/GradationTable.svelte';
   import MaDaInfographic from './lib/MaDaInfographic.svelte';
+  import MaDaTrainer from './lib/MaDaTrainer.svelte';
+  import VerbFormRecall from './lib/VerbFormRecall.svelte';
   import WordTrainer from './lib/WordTrainer.svelte';
   import ColorTrainer from './lib/ColorTrainer.svelte';
   import NumberTrainer from './lib/NumberTrainer.svelte';
@@ -62,6 +66,8 @@
     <VerbTable />
   {:else if hash === '#meeldib'}
     <MeeldibExercises />
+    <MeeldibForm />
+    <MeeldibSentenceTrainer />
   {:else if hash === '#ajavormid'}
     <VerbForms />
     <VerbTrainer />
@@ -72,6 +78,8 @@
     <GradationTable />
   {:else if hash === '#ma-da'}
     <MaDaInfographic />
+    <VerbFormRecall />
+    <MaDaTrainer />
   {:else if hash === '#kirjutamine'}
     <WordTrainer />
   {:else if hash === '#varvid'}

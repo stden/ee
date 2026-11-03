@@ -409,9 +409,136 @@ fn pool_from_env() -> Result<Pool, String> {
         .map_err(|error| error.to_string())
 }
 
+// Таблицы словаря; их заполняет команда `seed`, API пока отдаёт словарь из констант.
+const CREATE_DICTIONARY: &str = "CREATE TABLE IF NOT EXISTS exercises (
+    id INTEGER PRIMARY KEY,
+    word TEXT NOT NULL,
+    translation TEXT NOT NULL,
+    ru TEXT NOT NULL,
+    difficulty TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS colors (
+    id INTEGER PRIMARY KEY,
+    word TEXT NOT NULL,
+    translation TEXT NOT NULL,
+    ru TEXT NOT NULL,
+    swatch TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS verbs (
+    id INTEGER PRIMARY KEY,
+    ma TEXT NOT NULL,
+    da TEXT NOT NULL,
+    n TEXT NOT NULL,
+    translation TEXT NOT NULL,
+    ru TEXT NOT NULL,
+    highlight TEXT NOT NULL,
+    picture TEXT
+);
+CREATE TABLE IF NOT EXISTS gradation (
+    id INTEGER PRIMARY KEY,
+    grp TEXT NOT NULL,
+    sg TEXT NOT NULL,
+    pl TEXT NOT NULL,
+    translation TEXT NOT NULL,
+    ru TEXT NOT NULL,
+    picture TEXT
+);
+CREATE TABLE IF NOT EXISTS b1_themes (
+    id INTEGER PRIMARY KEY,
+    theme TEXT NOT NULL,
+    ru TEXT NOT NULL,
+    translation TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS b1_words (
+    id SERIAL PRIMARY KEY,
+    theme_id INTEGER NOT NULL REFERENCES b1_themes (id),
+    word TEXT NOT NULL,
+    translation TEXT NOT NULL,
+    ru TEXT NOT NULL
+)";
+
 async fn init_schema(pool: &Pool) -> Result<(), String> {
     let client = pool.get().await.map_err(|error| error.to_string())?;
-    client.batch_execute(CREATE_PROGRESS).await.map_err(|error| error.to_string())
+    client.batch_execute(CREATE_PROGRESS).await.map_err(|error| error.to_string())?;
+    client.batch_execute(CREATE_DICTIONARY).await.map_err(|error| error.to_string())
+}
+
+#[derive(Deserialize)]
+struct B1Vocabulary {
+    themes: Vec<B1Theme>,
+}
+
+#[derive(Deserialize)]
+struct B1Theme {
+    theme: String,
+    ru: String,
+    en: String,
+    words: Vec<B1Word>,
+}
+
+#[derive(Deserialize)]
+struct B1Word {
+    word: String,
+    en: String,
+    ru: String,
+}
+
+// Копирует весь словарь в базу одной транзакцией. Таблицы очищаются и заполняются заново,
+// поэтому повторный запуск даёт тот же результат. Таблицы прогресса не трогаются.
+async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let vocabulary: B1Vocabulary = serde_json::from_str(B1_VOCABULARY_JSON)?;
+    let mut client = pool.get().await?;
+    let tx = client.transaction().await?;
+    tx.batch_execute("TRUNCATE exercises, colors, verbs, gradation, b1_themes, b1_words RESTART IDENTITY").await?;
+    for &(id, word, translation, ru, difficulty) in EXERCISES {
+        let id = id as i32;
+        tx.execute(
+            "INSERT INTO exercises (id, word, translation, ru, difficulty) VALUES ($1, $2, $3, $4, $5)",
+            &[&id, &word, &translation, &ru, &difficulty],
+        )
+        .await?;
+    }
+    for &(id, word, translation, ru, swatch) in COLORS {
+        let id = id as i32;
+        tx.execute(
+            "INSERT INTO colors (id, word, translation, ru, swatch) VALUES ($1, $2, $3, $4, $5)",
+            &[&id, &word, &translation, &ru, &swatch],
+        )
+        .await?;
+    }
+    for &(id, ma, da, n, translation, ru, highlight, picture) in VERBS {
+        let id = id as i32;
+        tx.execute(
+            "INSERT INTO verbs (id, ma, da, n, translation, ru, highlight, picture) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+            &[&id, &ma, &da, &n, &translation, &ru, &highlight, &picture],
+        )
+        .await?;
+    }
+    for &(id, group, sg, pl, translation, ru, picture) in GRADATION {
+        let id = id as i32;
+        tx.execute(
+            "INSERT INTO gradation (id, grp, sg, pl, translation, ru, picture) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+            &[&id, &group, &sg, &pl, &translation, &ru, &picture],
+        )
+        .await?;
+    }
+    for (index, theme) in vocabulary.themes.iter().enumerate() {
+        let theme_id = index as i32 + 1;
+        tx.execute(
+            "INSERT INTO b1_themes (id, theme, ru, translation) VALUES ($1, $2, $3, $4)",
+            &[&theme_id, &theme.theme, &theme.ru, &theme.en],
+        )
+        .await?;
+        for word in &theme.words {
+            tx.execute(
+                "INSERT INTO b1_words (theme_id, word, translation, ru) VALUES ($1, $2, $3, $4)",
+                &[&theme_id, &word.word, &word.en, &word.ru],
+            )
+            .await?;
+        }
+    }
+    tx.commit().await?;
+    Ok(())
 }
 
 fn db_error(error: impl std::fmt::Display) -> actix_web::Error {
@@ -535,6 +662,10 @@ async fn list_answers(pool: web::Data<Pool>, query: web::Query<AnswersQuery>) ->
 async fn main() -> std::io::Result<()> {
     let pool = pool_from_env().map_err(std::io::Error::other)?;
     init_schema(&pool).await.map_err(std::io::Error::other)?;
+    // `eesti-trainer-backend seed` копирует словарь в базу и завершается, сервер не запускается.
+    if std::env::args().nth(1).as_deref() == Some("seed") {
+        return seed_dictionary(&pool).await.map_err(std::io::Error::other);
+    }
     let pool = web::Data::new(pool);
     HttpServer::new(move || {
         App::new()

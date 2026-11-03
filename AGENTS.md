@@ -22,6 +22,7 @@ ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gra
 - `frontend/vite.config.ts` has no `/api` proxy. `npm run dev` on its own cannot reach the backend. Run the backend locally and add a proxy, or work only on sections that need no API.
 - Backend endpoints: `GET /health`, `/exercises`, `/colors`, `/verbs`, `/gradation`, `/vocabulary`, `/progress`, `/answers`; `POST /progress`.
 - Progress is stored only in PostgreSQL (`word_progress`, `answers`). There are no migrations: `init_schema` runs `CREATE ... IF NOT EXISTS` at startup. Change the schema deliberately and say so in your summary.
+- The full dictionary is also copied into PostgreSQL tables (`exercises`, `colors`, `verbs`, `gradation`, `b1_themes`, `b1_words`) by `eesti-trainer-backend seed`. The API still serves the dictionary from Rust constants, so after editing the constants run `seed` again to refresh the tables.
 - Word cards (`#kaardid`) use local data from `frontend/src/lib/wordCards.ts` and need no API.
 
 ## Commands

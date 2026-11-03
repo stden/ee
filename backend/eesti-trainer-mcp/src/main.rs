@@ -7,7 +7,11 @@ use rmcp::{
 };
 use schemars::JsonSchema;
 use serde::Deserialize;
-use serde_json::Value;
+use serde_json::{json, Value};
+use std::collections::HashSet;
+
+// Порог серии, с которого слово считается выученным; то же значение, что LEARNED_STREAK во фронтенде (quiz.ts).
+const LEARNED_STREAK: i64 = 3;
 
 #[derive(Deserialize, JsonSchema)]
 struct ListArgs {
@@ -35,6 +39,22 @@ struct ThemeArgs {
     theme: Option<String>,
 }
 
+#[derive(Deserialize, JsonSchema)]
+struct CheckArgs {
+    /// Номер слова, который вернул vocabulary_next.
+    id: u64,
+    /// Эстонское слово, которое написал ученик.
+    answer: String,
+}
+
+// Слово из словаря B1; его номер (id) — позиция в списке по всем темам.
+struct VocabularyEntry {
+    theme: String,
+    word: String,
+    en: String,
+    ru: String,
+}
+
 #[derive(Clone)]
 struct TrainerTools {
     api_url: String,
@@ -60,6 +80,50 @@ fn json_result(value: &Value) -> Result<CallToolResult, ErrorData> {
     Ok(CallToolResult::success(vec![ContentBlock::text(json)]))
 }
 
+fn text(value: &Value) -> String {
+    value.as_str().unwrap_or_default().to_string()
+}
+
+// Все слова B1 одним списком в порядке тем; тот же порядок, что у номеров в vocabulary_next и vocabulary_check.
+fn vocabulary_entries(vocabulary: &Value) -> Vec<VocabularyEntry> {
+    let mut entries = Vec::new();
+    for theme in vocabulary["themes"].as_array().into_iter().flatten() {
+        for entry in theme["words"].as_array().into_iter().flatten() {
+            entries.push(VocabularyEntry {
+                theme: text(&theme["theme"]),
+                word: text(&entry["word"]),
+                en: text(&entry["en"]),
+                ru: text(&entry["ru"]),
+            });
+        }
+    }
+    entries
+}
+
+// Сравнение как в веб-тренажёре: регистр и лишние пробелы не важны.
+fn normalize(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase()
+}
+
+// Слова, которые уже выучены по серии верных ответов из /progress.
+fn learned_words(progress: &Value) -> HashSet<String> {
+    progress
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|row| row["streak"].as_i64().unwrap_or(0) >= LEARNED_STREAK)
+        .map(|row| normalize(&text(&row["word"])))
+        .collect()
+}
+
+// Случайный индекс без внешних зависимостей: для выбора слова на тренировке достаточно наносекунд.
+fn random_index(len: usize) -> usize {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |time| time.subsec_nanos() as usize);
+    nanos % len
+}
+
 // Инструменты отдают ответ бэкенда как есть: словарь описан в одном месте, в eesti-trainer-backend.
 #[tool_router]
 impl TrainerTools {
@@ -74,6 +138,20 @@ impl TrainerTools {
         let url = format!("{}/{}", self.api_url, path);
         self.http
             .get(url)
+            .send()
+            .await
+            .and_then(|response| response.error_for_status())
+            .map_err(internal)?
+            .json()
+            .await
+            .map_err(internal)
+    }
+
+    async fn post(&self, path: &str, body: Value) -> Result<Value, ErrorData> {
+        let url = format!("{}/{}", self.api_url, path);
+        self.http
+            .post(url)
+            .json(&body)
             .send()
             .await
             .and_then(|response| response.error_for_status())
@@ -138,6 +216,34 @@ impl TrainerTools {
             path.push_str(&format!("&word={}", urlencoding(&word)));
         }
         json_result(&self.fetch(&path).await?)
+    }
+
+    #[tool(description = "Слово для тренировки из словаря B1: случайное невыученное (серия верных ответов меньше 3), можно выбрать тему. Возвращает id, тему, русский и английский перевод; эстонское слово не показывает, его нужно угадать — ответ проверяет vocabulary_check")]
+    async fn vocabulary_next(&self, Parameters(args): Parameters<ThemeArgs>) -> Result<CallToolResult, ErrorData> {
+        let entries = vocabulary_entries(&self.fetch("vocabulary").await?);
+        let learned = learned_words(&self.fetch("progress").await?);
+        let candidates: Vec<usize> = (0..entries.len())
+            .filter(|&id| args.theme.as_ref().is_none_or(|theme| entries[id].theme == *theme))
+            .filter(|&id| !learned.contains(&normalize(&entries[id].word)))
+            .collect();
+        if candidates.is_empty() {
+            return json_result(&json!({"message": "Все слова выбранной темы уже выучены"}));
+        }
+        let id = candidates[random_index(candidates.len())];
+        let entry = &entries[id];
+        json_result(&json!({"id": id, "theme": entry.theme, "ru": entry.ru, "en": entry.en}))
+    }
+
+    #[tool(description = "Проверка ответа на слово из vocabulary_next: сравнивает написанное с эстонским словом, записывает ответ в прогресс и возвращает верно ли, правильное слово и переводы")]
+    async fn vocabulary_check(&self, Parameters(args): Parameters<CheckArgs>) -> Result<CallToolResult, ErrorData> {
+        let entries = vocabulary_entries(&self.fetch("vocabulary").await?);
+        let entry = entries
+            .get(args.id as usize)
+            .ok_or_else(|| ErrorData::invalid_params(format!("слово с номером {} не найдено", args.id), None))?;
+        let correct = normalize(&args.answer) == normalize(&entry.word);
+        self.post("progress", json!({"word": entry.word, "correct": correct, "answer": args.answer}))
+            .await?;
+        json_result(&json!({"correct": correct, "word": entry.word, "ru": entry.ru, "en": entry.en, "theme": entry.theme}))
     }
 }
 
