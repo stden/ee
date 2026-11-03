@@ -1,0 +1,63 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository. Update it when commands, layout or deployment change.
+
+## What this is
+
+ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gradation, colour and number trainers, a B1 vocabulary list, and per-word progress stored on the server. Estonian is the learning target. UI labels are in Estonian; explanations are in Russian and English.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `frontend/` | Svelte 5 + TypeScript + Vite single-page app. `src/App.svelte` is the shell and hash router (`#kaardid`, `#verbid`, ...). Trainers live in `src/lib/`. |
+| `backend/eesti-trainer-backend/` | Rust actix-web API on PostgreSQL. Dictionaries are Rust constants in `src/main.rs` (`EXERCISES`, `COLORS`, `VERBS`, `GRADATION`); the B1 list is `data/b1_vocabulary.json`. |
+| `backend/eesti-trainer-mcp/` | Rust MCP server (stdio) that exposes the API as tools. Reads `EESTI_API_URL`, default `http://127.0.0.1:8000`. |
+| `content/dialogues/` | Source texts for vocabulary. A backend test checks that every Estonian word in the dialogue exists in `EXERCISES`. |
+| `docs/superpowers/plans/` | Dated implementation plans for past features. They describe how a feature was built, not current behaviour. |
+
+## API contract
+
+- The frontend calls relative `/api/...` paths. In production Caddy serves the static build and proxies `/api/*` to the backend on `127.0.0.1:8000`. Backend routes have no `/api` prefix, so the proxy strips it. Comments in `App.svelte`, `WordTrainer.svelte` and `VerbTable.svelte` describe the same setup.
+- `frontend/vite.config.ts` has no `/api` proxy. `npm run dev` on its own cannot reach the backend. Run the backend locally and add a proxy, or work only on sections that need no API.
+- Backend endpoints: `GET /health`, `/exercises`, `/colors`, `/verbs`, `/gradation`, `/vocabulary`, `/progress`, `/answers`; `POST /progress`.
+- Progress is stored only in PostgreSQL (`word_progress`, `answers`). There are no migrations: `init_schema` runs `CREATE ... IF NOT EXISTS` at startup. Change the schema deliberately and say so in your summary.
+- Word cards (`#kaardid`) use local data from `frontend/src/lib/wordCards.ts` and need no API.
+
+## Commands
+
+Frontend (run inside `frontend/`):
+
+- `npm install`: only when `node_modules` is missing or `package-lock.json` changed.
+- `npm run dev`, `npm run build`, `npm run preview`.
+- `npm run check`: svelte-check plus `tsc` for the Node config. It must report 0 errors.
+- `node --test tests/wordCards.test.mjs tests/estonianSpeech.test.mjs`: list the files. `node --test tests/` fails on Node 24 because it treats the directory as a file.
+
+Backend (from the repository root):
+
+- `cargo test --locked --offline --manifest-path backend/eesti-trainer-backend/Cargo.toml`: unit tests for dictionary coverage and the `pakkuma` verb. They need no database.
+- BDD tests (`cargo test --test bdd`, same manifest): they need `EESTI_DATABASE_URL` from `/etc/eesti-trainer.env`. The database name must end in `_test` (`eesti_trainer_test` by default, or set `EESTI_TEST_DATABASE_URL`), and the test clears it before each run. Without a URL the tests skip.
+- Run the API locally: `EESTI_DATABASE_URL=... EESTI_BIND=127.0.0.1:8000 cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml`. `EESTI_BIND` defaults to `127.0.0.1:8000`.
+
+## Conventions
+
+- Code comments, READMEs and the Gherkin features are in Russian. Match the language of the file you edit. Gherkin files start with `# language: ru`.
+- A vocabulary entry needs an Estonian word, an English `translation` and a Russian `ru`. The backend tests enforce both translations. Words must be unique (case-insensitive) and IDs must be unique.
+- Keep the spelling from the source material. When the dictionary form differs, keep the source spelling in the entry and give the dictionary form in the translation, as the dialogue notes do for `tutt-uus` / `tuttuus`.
+- Add verbs to `VERBS` with their MA, DA and N forms when the source uses them.
+- Frontend components are PascalCase `.svelte` files; helpers are camelCase `.ts` modules in `src/lib/`.
+- UI controls are real `button`s or links with visible focus. Check layouts at mobile and desktop widths and in dark theme.
+
+## Verification before reporting done
+
+- Frontend change: `npm run check` and the Node tests. Run `npm run build` if you touch the shell, CSS or build config.
+- Backend change: the offline `cargo test` command. Run the BDD suite when you change endpoints or progress logic and a test database is available.
+- UI change: check it in a browser at mobile and desktop widths and in dark theme. The plans use Playwright, which is not a project dependency.
+- Report what you ran and what you could not run. For example, say so if the BDD suite was skipped for lack of a database.
+
+## Deployment and safety
+
+- Do not overwrite the live build. Build to a temporary directory outside the live `dist`, verify it, then publish to the Caddy webroot. See the plans in `docs/superpowers/plans/`.
+- `/etc/eesti-trainer.env` supplies `EESTI_DATABASE_URL` to the backend through systemd's `EnvironmentFile`. Never copy its contents into the repository, logs or replies. `.env*` files are gitignored.
+- Build output (`frontend/dist/`, `target/`, `node_modules/`) is gitignored. Do not commit it.
+- Commit only the files for your task. Leave untracked files you did not create alone.
