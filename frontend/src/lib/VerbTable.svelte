@@ -5,10 +5,16 @@
   import Accuracy from './Accuracy.svelte';
   import { type Verb, fetchJson, verbItems } from './sources';
 
+  // Страница словаря как лист тетради: сколько глаголов на одном листе.
+  const PAGE_SIZE = 20;
+
   let verbs: Verb[] = [];
   let errorMessage = '';
+  let page = 0;
 
   $: items = verbItems(verbs);
+  $: pageCount = Math.max(1, Math.ceil(verbs.length / PAGE_SIZE));
+  $: pageVerbs = verbs.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
   onMount(async () => {
     try {
@@ -38,17 +44,23 @@
         </tr>
       </thead>
       <tbody>
-        {#each verbs as verb (verb.id)}
+        {#each pageVerbs as verb (verb.id)}
           <tr>
             <td class="picture">{verb.picture ?? ''}</td>
-            <td><VerbFormHighlight word={verb.ma} /> <Accuracy word={verb.ma} /></td>
-            <td><VerbFormHighlight word={verb.da} /> <Accuracy word={verb.da} /></td>
-            <td><VerbFormHighlight word={verb.n} /> <Accuracy word={verb.n} /></td>
+            <td><VerbFormHighlight word={verb.ma} color={verb.ma_color} /> <Accuracy word={verb.ma} /></td>
+            <td><VerbFormHighlight word={verb.da} color={verb.da_color} /> <Accuracy word={verb.da} /></td>
+            <td><VerbFormHighlight word={verb.n} color={verb.n_color} /> <Accuracy word={verb.n} /></td>
             <td>{verb.en} · {verb.ru}</td>
           </tr>
         {/each}
       </tbody>
     </table>
+
+    <nav class="pager" aria-label="Leheküljed · страницы">
+      <button type="button" onclick={() => (page -= 1)} disabled={page === 0}>‹ Eelmine · назад</button>
+      <span>Lehekülg · страница {page + 1} / {pageCount}</span>
+      <button type="button" onclick={() => (page += 1)} disabled={page >= pageCount - 1}>Järgmine · вперёд ›</button>
+    </nav>
 
     <QuizTrainer title="Treening: MA, DA, N" {items} />
   {/if}
@@ -86,6 +98,31 @@
     font-size: 1.3em;
     text-align: center;
     width: 2em;
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0.8em 0;
+    color: #000;
+  }
+
+  .pager button {
+    font: inherit;
+    padding: 6px 12px;
+    border: 1px solid #000;
+    border-radius: 6px;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+  }
+
+  .pager button:disabled {
+    opacity: 0.4;
+    cursor: default;
   }
 
 </style>

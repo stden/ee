@@ -14,6 +14,9 @@ export type Word = {
   picture: string | null;
 };
 
+// Цвета подсветки форм; имена совпадают с FormColor в eesti-trainer-backend и классами в formColors.css.
+export type VerbColor = 'green' | 'yellow' | 'cyan' | 'magenta';
+
 export type Verb = {
   id: number;
   ma: string;
@@ -24,6 +27,9 @@ export type Verb = {
   // "forms" — на листе даны все три формы, "n" — выделена только форма N, "" — без выделения.
   highlight: string;
   picture: string | null;
+  ma_color: VerbColor | null;
+  da_color: VerbColor | null;
+  n_color: VerbColor | null;
 };
 
 export type Pair = {

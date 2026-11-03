@@ -12,7 +12,7 @@ ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gra
 |---|---|
 | `frontend/` | Svelte 5 + TypeScript + Vite single-page app. `src/App.svelte` is the shell and hash router (`#kaardid`, `#verbid`, ...). Trainers live in `src/lib/`. |
 | `backend/eesti-trainer-backend/` | Rust actix-web API on PostgreSQL. Dictionaries are Rust constants in `src/main.rs` (`EXERCISES`, `COLORS`, `VERBS`, `GRADATION`); the B1 list is `data/b1_vocabulary.json`. |
-| `backend/eesti-trainer-mcp/` | Rust MCP server (stdio) that exposes the API as tools. Reads `EESTI_API_URL`, default `http://127.0.0.1:8000`. |
+| `backend/eesti-trainer-mcp/` | Rust MCP server (stdio) with trainer and dictionary tools. Reads and checks through `EESTI_API_URL`, default `http://127.0.0.1:8000`; edits the dictionary directly in PostgreSQL via `EESTI_DATABASE_URL`. `run.sh` loads that address from `/etc/eesti-trainer.env`. |
 | `content/dialogues/` | Source texts for vocabulary. A backend test checks that every Estonian word in the dialogue exists in `EXERCISES`. |
 | `docs/superpowers/plans/` | Dated implementation plans for past features. They describe how a feature was built, not current behaviour. |
 
@@ -22,7 +22,8 @@ ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gra
 - `frontend/vite.config.ts` has no `/api` proxy. `npm run dev` on its own cannot reach the backend. Run the backend locally and add a proxy, or work only on sections that need no API.
 - Backend endpoints: `GET /health`, `/exercises`, `/colors`, `/verbs`, `/gradation`, `/vocabulary`, `/progress`, `/answers`; `POST /progress`.
 - Progress is stored only in PostgreSQL (`word_progress`, `answers`). There are no migrations: `init_schema` runs `CREATE ... IF NOT EXISTS` at startup. Change the schema deliberately and say so in your summary.
-- The full dictionary is also copied into PostgreSQL tables (`exercises`, `colors`, `verbs`, `gradation`, `b1_themes`, `b1_words`) by `eesti-trainer-backend seed`. The API still serves the dictionary from Rust constants, so after editing the constants run `seed` again to refresh the tables.
+- The dictionary is served from PostgreSQL tables (`exercises`, `colors`, `verbs`, `gradation`, `b1_themes`, `b1_words`). Rust constants are only the seed source: `eesti-trainer-backend seed` overwrites the tables with them, including any edits made through the MCP dictionary tools, so do not run it on a database that has edits you want to keep.
+- Verb highlight colors are stored per form in `verbs.ma_color`, `da_color`, `n_color` (`green`, `yellow`, `cyan`, `magenta`, or null). The backend enum `FormColor` and the frontend type `VerbColor` mirror these names; the CSS classes `form-*` live in `frontend/src/lib/formColors.css`.
 - Word cards (`#kaardid`) use local data from `frontend/src/lib/wordCards.ts` and need no API.
 
 ## Commands

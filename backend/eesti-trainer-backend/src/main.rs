@@ -208,6 +208,10 @@ struct Verb {
     // Выделение как на листе учителя: "forms" — даны все три формы, "n" — выделена только форма N, "" — без выделения.
     highlight: String,
     picture: Option<String>,
+    // Цвет подсветки каждой формы: green, yellow, cyan, magenta или null — без подсветки.
+    ma_color: Option<String>,
+    da_color: Option<String>,
+    n_color: Option<String>,
 }
 
 const FORMS: &str = "forms";
@@ -268,6 +272,84 @@ const VERBS: &[(u32, &str, &str, &str, &str, &str, &str, Option<&str>)] = &[
     (50, "tundma", "tunda", "tunnen", "to feel; to know (a person)", "чувствовать; знать (кого-то)", PLAIN, Some("💓")),
     (51, "ärkama", "ärgata", "ärkan", "to wake up", "просыпаться", FORMS, Some("⏰")),
     (52, "pakkuma", "pakkuda", "pakun", "to offer", "предлагать", FORMS, Some("🍰")),
+    (53, "võtama", "võtta", "võtan", "to take", "брать", PLAIN, None),
+    (54, "panema", "panna", "panen", "to put", "класть", PLAIN, None),
+    (55, "andma", "anda", "annan", "to give", "давать", PLAIN, None),
+    (56, "saama", "saada", "saan", "to get, to receive", "получать", N_ONLY, None),
+    (57, "saatma", "saata", "saadan", "to send", "отправлять", PLAIN, None),
+    (58, "naerma", "naerda", "naeran", "to laugh", "смеяться", PLAIN, None),
+    (59, "nutma", "nutta", "nutan", "to cry", "плакать", PLAIN, None),
+    (60, "maksma", "maksta", "maksan", "to pay", "платить", PLAIN, None),
+    (61, "pesema", "pesta", "pesen", "to wash", "мыть", PLAIN, None),
+    (62, "reisima", "reisida", "reisin", "to travel", "путешествовать", N_ONLY, None),
+    (63, "tõlkima", "tõlkida", "tõlgin", "to translate", "переводить", FORMS, None),
+    (64, "hilinema", "hilineda", "hilinen", "to be late", "опаздывать", N_ONLY, None),
+    (65, "helistama", "helistada", "helistan", "to call (by phone)", "звонить", N_ONLY, None),
+    (66, "tegema", "teha", "teen", "to do, to make", "делать", PLAIN, None),
+    (67, "teadma", "teada", "tean", "to know (a fact)", "знать", PLAIN, None),
+];
+
+// Цвета подсветки форм на листе учителя; в таблице verbs хранятся их имена (as_str).
+#[derive(Clone, Copy)]
+enum FormColor {
+    Green,
+    Yellow,
+    Cyan,
+    Magenta,
+}
+
+impl FormColor {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Green => "green",
+            Self::Yellow => "yellow",
+            Self::Cyan => "cyan",
+            Self::Magenta => "magenta",
+        }
+    }
+}
+
+// Цвет подсветки каждой формы; при seed попадает в колонки ma_color, da_color, n_color таблицы verbs.
+const FORM_COLORS: &[(&str, FormColor)] = &[
+    ("elan", FormColor::Cyan),
+    ("rääkima", FormColor::Green), ("rääkida", FormColor::Green), ("räägin", FormColor::Yellow),
+    ("ütlema", FormColor::Green), ("öelda", FormColor::Yellow), ("ütlen", FormColor::Green),
+    ("sööma", FormColor::Green), ("süüa", FormColor::Yellow), ("söön", FormColor::Green),
+    ("jooma", FormColor::Green), ("juua", FormColor::Yellow), ("joon", FormColor::Green),
+    ("kirjutan", FormColor::Cyan),
+    ("lugema", FormColor::Green), ("lugeda", FormColor::Green), ("loen", FormColor::Yellow),
+    ("töötan", FormColor::Cyan),
+    ("mängin", FormColor::Cyan),
+    ("puhkama", FormColor::Green), ("puhata", FormColor::Yellow), ("puhkan", FormColor::Green),
+    ("minema", FormColor::Magenta), ("minna", FormColor::Magenta), ("lähen", FormColor::Magenta),
+    ("vaatama", FormColor::Green), ("vaadata", FormColor::Yellow), ("vaatan", FormColor::Green),
+    ("mõtlema", FormColor::Green), ("mõelda", FormColor::Yellow), ("mõtlen", FormColor::Green),
+    ("istun", FormColor::Cyan),
+    ("jalutan", FormColor::Cyan),
+    ("magan", FormColor::Cyan),
+    ("tantsin", FormColor::Cyan),
+    ("aitama", FormColor::Green), ("aidata", FormColor::Yellow), ("aitan", FormColor::Green),
+    ("otsin", FormColor::Cyan),
+    ("armastan", FormColor::Cyan),
+    ("koristan", FormColor::Cyan),
+    ("küsin", FormColor::Cyan),
+    ("saan", FormColor::Cyan),
+    ("reisin", FormColor::Cyan),
+    ("tõlkima", FormColor::Green), ("tõlkida", FormColor::Green), ("tõlgin", FormColor::Yellow),
+    ("hilinen", FormColor::Cyan),
+    ("helistan", FormColor::Cyan),
+    ("õpetan", FormColor::Cyan),
+    ("õppima", FormColor::Green), ("õppida", FormColor::Green), ("õpin", FormColor::Yellow),
+    ("ootama", FormColor::Green), ("oodata", FormColor::Yellow), ("ootan", FormColor::Green),
+    ("unustan", FormColor::Cyan),
+    ("unistan", FormColor::Cyan),
+    ("ujun", FormColor::Cyan),
+    ("pildistan", FormColor::Cyan),
+    ("kohtun", FormColor::Cyan),
+    ("oskama", FormColor::Green), ("osata", FormColor::Yellow), ("oskan", FormColor::Green),
+    ("kinkima", FormColor::Green), ("kinkida", FormColor::Green), ("kingin", FormColor::Yellow),
+    ("ärkama", FormColor::Green), ("ärgata", FormColor::Green), ("ärkan", FormColor::Yellow),
+    ("pakkuma", FormColor::Green), ("pakkuda", FormColor::Green), ("pakun", FormColor::Green),
 ];
 
 #[derive(Serialize)]
@@ -375,19 +457,6 @@ const UPSERT_ANSWER: &str = "INSERT INTO word_progress (word, correct_count, wro
         last_correct_at = CASE WHEN EXCLUDED.correct_count = 1 THEN now() ELSE word_progress.last_correct_at END,
         last_answered_at = now()";
 
-fn words(rows: &[WordRow]) -> Vec<Word> {
-    rows.iter()
-        .map(|&(id, word, en, ru, difficulty)| Word {
-            id,
-            word: word.into(),
-            translation: en.into(),
-            ru: ru.into(),
-            difficulty: difficulty.into(),
-            picture: None,
-        })
-        .collect()
-}
-
 fn progress_row(row: &tokio_postgres::Row) -> Progress {
     Progress {
         word: row.get("word"),
@@ -409,7 +478,7 @@ fn pool_from_env() -> Result<Pool, String> {
         .map_err(|error| error.to_string())
 }
 
-// Таблицы словаря; их заполняет команда `seed`, API пока отдаёт словарь из констант.
+// Таблицы словаря: API отдаёт слова и цвета отсюда. Команда `seed` заполняет их из констант.
 const CREATE_DICTIONARY: &str = "CREATE TABLE IF NOT EXISTS exercises (
     id INTEGER PRIMARY KEY,
     word TEXT NOT NULL,
@@ -455,7 +524,10 @@ CREATE TABLE IF NOT EXISTS b1_words (
     word TEXT NOT NULL,
     translation TEXT NOT NULL,
     ru TEXT NOT NULL
-)";
+);
+ALTER TABLE verbs ADD COLUMN IF NOT EXISTS ma_color TEXT;
+ALTER TABLE verbs ADD COLUMN IF NOT EXISTS da_color TEXT;
+ALTER TABLE verbs ADD COLUMN IF NOT EXISTS n_color TEXT";
 
 async fn init_schema(pool: &Pool) -> Result<(), String> {
     let client = pool.get().await.map_err(|error| error.to_string())?;
@@ -463,12 +535,13 @@ async fn init_schema(pool: &Pool) -> Result<(), String> {
     client.batch_execute(CREATE_DICTIONARY).await.map_err(|error| error.to_string())
 }
 
-#[derive(Deserialize)]
+// Формат файла data/b1_vocabulary.json; тот же формат отдаёт /vocabulary из таблиц b1_themes и b1_words.
+#[derive(Serialize, Deserialize)]
 struct B1Vocabulary {
     themes: Vec<B1Theme>,
 }
 
-#[derive(Deserialize)]
+#[derive(Serialize, Deserialize)]
 struct B1Theme {
     theme: String,
     ru: String,
@@ -476,11 +549,15 @@ struct B1Theme {
     words: Vec<B1Word>,
 }
 
-#[derive(Deserialize)]
+#[derive(Serialize, Deserialize)]
 struct B1Word {
     word: String,
     en: String,
     ru: String,
+}
+
+fn form_color(form: &str) -> Option<&'static str> {
+    FORM_COLORS.iter().find(|(word, _)| *word == form).map(|(_, color)| color.as_str())
 }
 
 // Копирует весь словарь в базу одной транзакцией. Таблицы очищаются и заполняются заново,
@@ -508,9 +585,11 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
     }
     for &(id, ma, da, n, translation, ru, highlight, picture) in VERBS {
         let id = id as i32;
+        let (ma_color, da_color, n_color) = (form_color(ma), form_color(da), form_color(n));
         tx.execute(
-            "INSERT INTO verbs (id, ma, da, n, translation, ru, highlight, picture) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
-            &[&id, &ma, &da, &n, &translation, &ru, &highlight, &picture],
+            "INSERT INTO verbs (id, ma, da, n, translation, ru, highlight, picture, ma_color, da_color, n_color)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
+            &[&id, &ma, &da, &n, &translation, &ru, &highlight, &picture, &ma_color, &da_color, &n_color],
         )
         .await?;
     }
@@ -550,65 +629,124 @@ async fn health_check() -> impl Responder {
     HttpResponse::Ok().body("Backend is healthy!")
 }
 
+// Словарь отдаётся из базы: исправления в таблицах сразу видны на сайте.
+const SELECT_EXERCISES: &str = "SELECT id, word, translation, ru, difficulty FROM exercises ORDER BY id";
+const SELECT_COLORS: &str = "SELECT id, word, translation, ru, swatch FROM colors ORDER BY id";
+const SELECT_VERBS: &str = "SELECT id, ma, da, n, translation, ru, highlight, picture, ma_color, da_color, n_color
+    FROM verbs ORDER BY id";
+const SELECT_GRADATION: &str = "SELECT id, grp, sg, pl, translation, ru, picture FROM gradation ORDER BY id";
+const SELECT_THEMES: &str = "SELECT id, theme, ru, translation FROM b1_themes ORDER BY id";
+const SELECT_THEME_WORDS: &str = "SELECT theme_id, word, translation, ru FROM b1_words ORDER BY id";
+
 #[get("/exercises")]
-async fn get_exercises() -> impl Responder {
-    HttpResponse::Ok().json(words(EXERCISES))
+async fn get_exercises(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Error> {
+    let client = pool.get().await.map_err(db_error)?;
+    let rows = client.query(SELECT_EXERCISES, &[]).await.map_err(db_error)?;
+    let words: Vec<Word> = rows
+        .iter()
+        .map(|row| Word {
+            id: row.get::<_, i32>("id") as u32,
+            word: row.get("word"),
+            translation: row.get("translation"),
+            ru: row.get("ru"),
+            difficulty: row.get("difficulty"),
+            picture: None,
+        })
+        .collect();
+    Ok(HttpResponse::Ok().json(words))
 }
 
 #[get("/colors")]
-async fn get_colors() -> impl Responder {
-    let colors: Vec<Word> = COLORS
+async fn get_colors(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Error> {
+    let client = pool.get().await.map_err(db_error)?;
+    let rows = client.query(SELECT_COLORS, &[]).await.map_err(db_error)?;
+    let colors: Vec<Word> = rows
         .iter()
-        .map(|&(id, word, en, ru, swatch)| Word {
-            id,
-            word: word.into(),
-            translation: en.into(),
-            ru: ru.into(),
+        .map(|row| Word {
+            id: row.get::<_, i32>("id") as u32,
+            word: row.get("word"),
+            translation: row.get("translation"),
+            ru: row.get("ru"),
             difficulty: "Beginner".into(),
-            picture: Some(swatch.into()),
+            picture: Some(row.get("swatch")),
         })
         .collect();
-    HttpResponse::Ok().json(colors)
+    Ok(HttpResponse::Ok().json(colors))
 }
 
 #[get("/verbs")]
-async fn get_verbs() -> impl Responder {
-    let verbs: Vec<Verb> = VERBS
+async fn get_verbs(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Error> {
+    let client = pool.get().await.map_err(db_error)?;
+    let rows = client.query(SELECT_VERBS, &[]).await.map_err(db_error)?;
+    let verbs: Vec<Verb> = rows
         .iter()
-        .map(|&(id, ma, da, n, en, ru, highlight, picture)| Verb {
-            id,
-            ma: ma.into(),
-            da: da.into(),
-            n: n.into(),
-            en: en.into(),
-            ru: ru.into(),
-            highlight: highlight.into(),
-            picture: picture.map(String::from),
+        .map(|row| Verb {
+            id: row.get::<_, i32>("id") as u32,
+            ma: row.get("ma"),
+            da: row.get("da"),
+            n: row.get("n"),
+            en: row.get("translation"),
+            ru: row.get("ru"),
+            highlight: row.get("highlight"),
+            picture: row.get("picture"),
+            ma_color: row.get("ma_color"),
+            da_color: row.get("da_color"),
+            n_color: row.get("n_color"),
         })
         .collect();
-    HttpResponse::Ok().json(verbs)
+    Ok(HttpResponse::Ok().json(verbs))
 }
 
 #[get("/gradation")]
-async fn get_gradation() -> impl Responder {
-    let pairs: Vec<Gradation> = GRADATION
+async fn get_gradation(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Error> {
+    let client = pool.get().await.map_err(db_error)?;
+    let rows = client.query(SELECT_GRADATION, &[]).await.map_err(db_error)?;
+    let pairs: Vec<Gradation> = rows
         .iter()
-        .map(|&(id, group, sg, pl, en, ru, picture)| Gradation {
-            id,
-            group: group.into(),
-            sg: sg.into(),
-            pl: pl.into(),
-            en: en.into(),
-            ru: ru.into(),
-            picture: picture.map(String::from),
+        .map(|row| Gradation {
+            id: row.get::<_, i32>("id") as u32,
+            group: row.get("grp"),
+            sg: row.get("sg"),
+            pl: row.get("pl"),
+            en: row.get("translation"),
+            ru: row.get("ru"),
+            picture: row.get("picture"),
         })
         .collect();
-    HttpResponse::Ok().json(pairs)
+    Ok(HttpResponse::Ok().json(pairs))
 }
 
 #[get("/vocabulary")]
-async fn get_vocabulary() -> impl Responder {
-    HttpResponse::Ok().content_type("application/json").body(B1_VOCABULARY_JSON)
+async fn get_vocabulary(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Error> {
+    let client = pool.get().await.map_err(db_error)?;
+    let theme_rows = client.query(SELECT_THEMES, &[]).await.map_err(db_error)?;
+    let word_rows = client.query(SELECT_THEME_WORDS, &[]).await.map_err(db_error)?;
+    let mut themes: Vec<(i32, B1Theme)> = theme_rows
+        .iter()
+        .map(|row| {
+            let theme = B1Theme {
+                theme: row.get("theme"),
+                ru: row.get("ru"),
+                en: row.get("translation"),
+                words: Vec::new(),
+            };
+            (row.get::<_, i32>("id"), theme)
+        })
+        .collect();
+    for row in &word_rows {
+        let theme_id: i32 = row.get("theme_id");
+        if let Some((_, theme)) = themes.iter_mut().find(|(id, _)| *id == theme_id) {
+            theme.words.push(B1Word {
+                word: row.get("word"),
+                en: row.get("translation"),
+                ru: row.get("ru"),
+            });
+        }
+    }
+    let vocabulary = B1Vocabulary {
+        themes: themes.into_iter().map(|(_, theme)| theme).collect(),
+    };
+    Ok(HttpResponse::Ok().json(vocabulary))
 }
 
 #[get("/progress")]
@@ -688,13 +826,15 @@ async fn main() -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
     use std::collections::HashSet;
 
-    #[actix_web::test]
-    async fn exercises_cover_every_estonian_word_from_dialogue() {
-        let app = actix_web::test::init_service(App::new().service(get_exercises)).await;
-        let request = actix_web::test::TestRequest::get().uri("/exercises").to_request();
-        let rows: Vec<serde_json::Value> = actix_web::test::call_and_read_body_json(&app, request).await;
+    #[test]
+    fn exercises_cover_every_estonian_word_from_dialogue() {
+        let rows: Vec<serde_json::Value> = EXERCISES
+            .iter()
+            .map(|&(id, word, translation, ru, difficulty)| json!({"id": id, "word": word, "translation": translation, "ru": ru, "difficulty": difficulty}))
+            .collect();
         let vocabulary: HashSet<String> = rows.iter()
             .map(|row| row["word"].as_str().unwrap().to_lowercase())
             .collect();
@@ -716,14 +856,18 @@ mod tests {
         }), "Каждому слову нужны английский и русский переводы");
     }
 
-    #[actix_web::test]
-    async fn verbs_include_pakkuma_with_all_three_forms() {
-        let app = actix_web::test::init_service(App::new().service(get_verbs)).await;
-        let request = actix_web::test::TestRequest::get().uri("/verbs").to_request();
-        let rows: Vec<serde_json::Value> = actix_web::test::call_and_read_body_json(&app, request).await;
-        let verb = rows.iter().find(|row| row["ma"] == "pakkuma").expect("Нужен глагол pakkuma");
-        assert_eq!(verb["da"], "pakkuda");
-        assert_eq!(verb["n"], "pakun");
-        assert_eq!(verb["ru"], "предлагать");
+    #[test]
+    fn verbs_include_pakkuma_with_all_three_forms() {
+        let verb = VERBS.iter().find(|row| row.1 == "pakkuma").expect("Нужен глагол pakkuma");
+        assert_eq!(verb.2, "pakkuda");
+        assert_eq!(verb.3, "pakun");
+        assert_eq!(verb.5, "предлагать");
+    }
+
+    #[test]
+    fn form_colors_name_existing_verb_forms_and_known_colors() {
+        let forms: HashSet<&str> = VERBS.iter().flat_map(|verb| [verb.1, verb.2, verb.3]).collect();
+        let unknown: Vec<&str> = FORM_COLORS.iter().map(|(form, _)| *form).filter(|form| !forms.contains(form)).collect();
+        assert!(unknown.is_empty(), "Цвета заданы для несуществующих форм: {unknown:?}");
     }
 }

@@ -11,6 +11,7 @@
   import GradationTable from './lib/GradationTable.svelte';
   import MaDaInfographic from './lib/MaDaInfographic.svelte';
   import MaDaTrainer from './lib/MaDaTrainer.svelte';
+  import ReadingTrainer from './lib/ReadingTrainer.svelte';
   import VerbFormRecall from './lib/VerbFormRecall.svelte';
   import WordTrainer from './lib/WordTrainer.svelte';
   import ColorTrainer from './lib/ColorTrainer.svelte';
@@ -57,7 +58,7 @@
 
   <nav>
     <a href="#kaardid">Sõnakaardid</a> |
-    <a href="#harjutused">Harjutused</a> | <a href="#verbid">Verbid</a> | <a href="#meeldib">Meeldib</a> | <a href="#ajavormid">Ajavormid</a> | <a href="#minevik">Minevik</a> | <a href="#astmevaheldus">Astmevaheldus</a> | <a href="#ma-da">MA / DA</a> | <a href="#kirjutamine">Kirjutamine</a> | <a href="#varvid">Värvid</a> | <a href="#arvud">Arvud</a> | <a href="#edusammud">Edusammud</a> | <a href="#koik">Kõik sõnad</a> | <a href="#fraasid">Fraasid</a> | <a href="#b1">B1</a>
+    <a href="#harjutused">Harjutused</a> | <a href="#verbid">Verbid</a> | <a href="#meeldib">Meeldib</a> | <a href="#ajavormid">Ajavormid</a> | <a href="#minevik">Minevik</a> | <a href="#astmevaheldus">Astmevaheldus</a> | <a href="#ma-da">MA / DA</a> | <a href="#kirjutamine">Kirjutamine</a> | <a href="#varvid">Värvid</a> | <a href="#arvud">Arvud</a> | <a href="#edusammud">Edusammud</a> | <a href="#koik">Kõik sõnad</a> | <a href="#fraasid">Fraasid</a> | <a href="#b1">B1</a> | <a href="#lugemine">Lugemine</a>
   </nav>
 
   {#if hash === '#kaardid'}
@@ -94,6 +95,8 @@
     <AllWordsTrainer kind="phrases" />
   {:else if hash === '#b1'}
     <B1Vocabulary />
+  {:else if hash === '#lugemine'}
+    <ReadingTrainer />
   {:else if errorMessage}
     <p style="color: red;">{errorMessage}</p>
   {:else if exercises.length === 0}
