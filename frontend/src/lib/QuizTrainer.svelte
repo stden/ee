@@ -64,7 +64,7 @@
   }
 
   function isCorrect(index: number): boolean {
-    return normalize(answers[index] ?? '') === normalize(current.blanks[index].answer);
+    return normalize(answers[index]) === normalize(current.blanks[index].answer);
   }
 
   async function check() {

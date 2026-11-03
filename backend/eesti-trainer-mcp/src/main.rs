@@ -2,68 +2,16 @@ use rmcp::{
     handler::server::wrapper::Parameters,
     model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig},
     tool, tool_handler, tool_router,
-    transport::stdio,
     ErrorData, ServerHandler, ServiceExt,
 };
 use schemars::JsonSchema;
 use serde::Deserialize;
 use serde_json::{json, Value};
+use eesti_trainer_core::schema::{Table, TABLES};
+use eesti_trainer_core::{normalize, FormColor, HIGHLIGHTS, LEARNED_STREAK};
 use std::collections::HashSet;
 use tokio_postgres::{types::ToSql, NoTls};
 
-// Порог серии, с которого слово считается выученным; то же значение, что LEARNED_STREAK во фронтенде (quiz.ts).
-const LEARNED_STREAK: i64 = 3;
-
-// Цвета подсветки форм и значения поля highlight; должны совпадать с проверками в eesti-trainer-backend.
-const COLORS: &[&str] = &["green", "yellow", "cyan", "magenta"];
-const HIGHLIGHTS: &[&str] = &["forms", "n", ""];
-
-// Таблицы словаря, которые можно менять через MCP: имя, колонка-ключ, редактируемые колонки и те, что могут быть пустыми.
-struct Table {
-    name: &'static str,
-    key: &'static str,
-    columns: &'static [&'static str],
-    nullable: &'static [&'static str],
-}
-
-const TABLES: &[Table] = &[
-    Table {
-        name: "exercises",
-        key: "id",
-        columns: &["word", "translation", "ru", "difficulty"],
-        nullable: &[],
-    },
-    Table {
-        name: "colors",
-        key: "id",
-        columns: &["word", "translation", "ru", "swatch"],
-        nullable: &[],
-    },
-    Table {
-        name: "verbs",
-        key: "id",
-        columns: &["ma", "da", "n", "translation", "ru", "highlight", "picture", "ma_color", "da_color", "n_color"],
-        nullable: &["picture", "ma_color", "da_color", "n_color"],
-    },
-    Table {
-        name: "gradation",
-        key: "id",
-        columns: &["grp", "sg", "pl", "translation", "ru", "picture"],
-        nullable: &["picture"],
-    },
-    Table {
-        name: "b1_themes",
-        key: "id",
-        columns: &["theme", "ru", "translation"],
-        nullable: &[],
-    },
-    Table {
-        name: "b1_words",
-        key: "id",
-        columns: &["theme_id", "word", "translation", "ru"],
-        nullable: &[],
-    },
-];
 
 #[derive(Deserialize, JsonSchema)]
 struct ListArgs {
@@ -182,9 +130,9 @@ fn vocabulary_entries(vocabulary: &Value) -> Vec<VocabularyEntry> {
     entries
 }
 
-// Сравнение как в веб-тренажёре: регистр и лишние пробелы не важны.
-fn normalize(text: &str) -> String {
-    text.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase()
+// Имена цветов подсветки из core: те же, что пишет seed в таблицу verbs.
+fn color_names() -> [&'static str; 4] {
+    FormColor::ALL.map(FormColor::as_str)
 }
 
 // Слова, которые уже выучены по серии верных ответов из /progress.
@@ -234,8 +182,8 @@ fn clean_value(table: &Table, column: &str, value: Option<&str>) -> Result<Optio
         };
     };
     match column {
-        "ma_color" | "da_color" | "n_color" if !COLORS.contains(&text) => {
-            Err(format!("цвет {column}: допустимы {}", COLORS.join(", ")))
+        "ma_color" | "da_color" | "n_color" if !color_names().contains(&text) => {
+            Err(format!("цвет {column}: допустимы {}", color_names().join(", ")))
         }
         "highlight" if !HIGHLIGHTS.contains(&text) => Err("highlight: допустимы forms, n или пустая строка".to_string()),
         "id" | "theme_id" if text.parse::<i32>().is_err() => Err(format!("поле {column} должно быть целым числом")),
@@ -408,7 +356,7 @@ impl TrainerTools {
                 collect_problems(&client, &sql, table.name, &format!("пустое поле {column}"), &mut problems).await?;
             }
         }
-        let color_list = COLORS.iter().map(|color| format!("'{color}'")).collect::<Vec<_>>().join(", ");
+        let color_list = color_names().iter().map(|color| format!("'{color}'")).collect::<Vec<_>>().join(", ");
         for column in ["ma_color", "da_color", "n_color"] {
             let sql = format!("SELECT id::text AS id FROM verbs WHERE {column} IS NOT NULL AND {column} NOT IN ({color_list})");
             collect_problems(&client, &sql, "verbs", &format!("неизвестный цвет в {column}"), &mut problems).await?;
@@ -503,11 +451,25 @@ impl ServerHandler for TrainerTools {
     }
 }
 
+// Обслуживает MCP по паре потоков: в работе это stdin и stdout, в тестах — память.
+async fn serve<R, W>(tools: TrainerTools, reader: R, writer: W) -> Result<(), Box<dyn std::error::Error>>
+where
+    R: tokio::io::AsyncRead + Send + Unpin + 'static,
+    W: tokio::io::AsyncWrite + Send + Unpin + 'static,
+{
+    let service = tools.serve((reader, writer)).await?;
+    service.waiting().await?;
+    Ok(())
+}
+
+// Точка входа не попадает в тесты: её строки только читают окружение и вызывают serve.
+#[cfg(not(test))]
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let api_url = std::env::var("EESTI_API_URL").unwrap_or_else(|_| "http://127.0.0.1:8000".to_string());
     let db_url = std::env::var("EESTI_DATABASE_URL").ok();
-    let service = TrainerTools::new(api_url, db_url).serve(stdio()).await?;
-    service.waiting().await?;
-    Ok(())
+    serve(TrainerTools::new(api_url, db_url), tokio::io::stdin(), tokio::io::stdout()).await
 }
+
+#[cfg(test)]
+mod tests;

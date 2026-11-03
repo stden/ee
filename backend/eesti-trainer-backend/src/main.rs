@@ -1,6 +1,10 @@
+use actix_web::dev::Server;
 use actix_web::{get, post, web, App, HttpResponse, HttpServer, Responder};
 use deadpool_postgres::{Manager, Pool};
 use serde::{Deserialize, Serialize};
+use eesti_trainer_core::schema::CREATE_DICTIONARY;
+use eesti_trainer_core::{FormColor, FORMS, N_ONLY, PLAIN};
+use std::collections::HashMap;
 use tokio_postgres::NoTls;
 
 #[derive(Serialize)]
@@ -214,10 +218,6 @@ struct Verb {
     n_color: Option<String>,
 }
 
-const FORMS: &str = "forms";
-const N_ONLY: &str = "n";
-const PLAIN: &str = "";
-
 // (id, MA, DA, N, английский, русский, выделение, картинка)
 const VERBS: &[(u32, &str, &str, &str, &str, &str, &str, Option<&str>)] = &[
     (1, "olema", "olla", "olen", "to be", "быть", PLAIN, None),
@@ -288,26 +288,6 @@ const VERBS: &[(u32, &str, &str, &str, &str, &str, &str, Option<&str>)] = &[
     (66, "tegema", "teha", "teen", "to do, to make", "делать", PLAIN, None),
     (67, "teadma", "teada", "tean", "to know (a fact)", "знать", PLAIN, None),
 ];
-
-// Цвета подсветки форм на листе учителя; в таблице verbs хранятся их имена (as_str).
-#[derive(Clone, Copy)]
-enum FormColor {
-    Green,
-    Yellow,
-    Cyan,
-    Magenta,
-}
-
-impl FormColor {
-    fn as_str(self) -> &'static str {
-        match self {
-            Self::Green => "green",
-            Self::Yellow => "yellow",
-            Self::Cyan => "cyan",
-            Self::Magenta => "magenta",
-        }
-    }
-}
 
 // Цвет подсветки каждой формы; при seed попадает в колонки ma_color, da_color, n_color таблицы verbs.
 const FORM_COLORS: &[(&str, FormColor)] = &[
@@ -471,63 +451,16 @@ fn progress_row(row: &tokio_postgres::Row) -> Progress {
 // Адрес базы приходит из EnvironmentFile юнита (EESTI_DATABASE_URL), в коде пароля нет.
 fn pool_from_env() -> Result<Pool, String> {
     let url = std::env::var("EESTI_DATABASE_URL").map_err(|_| "EESTI_DATABASE_URL is not set".to_string())?;
-    let config: tokio_postgres::Config = url.parse().map_err(|error| format!("EESTI_DATABASE_URL: {error}"))?;
+    pool_for(&url)
+}
+
+fn pool_for(url: &str) -> Result<Pool, String> {
+    let config: tokio_postgres::Config = url.parse().map_err(|error| format!("адрес базы: {error}"))?;
     Pool::builder(Manager::new(config, NoTls))
         .max_size(4)
         .build()
         .map_err(|error| error.to_string())
 }
-
-// Таблицы словаря: API отдаёт слова и цвета отсюда. Команда `seed` заполняет их из констант.
-const CREATE_DICTIONARY: &str = "CREATE TABLE IF NOT EXISTS exercises (
-    id INTEGER PRIMARY KEY,
-    word TEXT NOT NULL,
-    translation TEXT NOT NULL,
-    ru TEXT NOT NULL,
-    difficulty TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS colors (
-    id INTEGER PRIMARY KEY,
-    word TEXT NOT NULL,
-    translation TEXT NOT NULL,
-    ru TEXT NOT NULL,
-    swatch TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS verbs (
-    id INTEGER PRIMARY KEY,
-    ma TEXT NOT NULL,
-    da TEXT NOT NULL,
-    n TEXT NOT NULL,
-    translation TEXT NOT NULL,
-    ru TEXT NOT NULL,
-    highlight TEXT NOT NULL,
-    picture TEXT
-);
-CREATE TABLE IF NOT EXISTS gradation (
-    id INTEGER PRIMARY KEY,
-    grp TEXT NOT NULL,
-    sg TEXT NOT NULL,
-    pl TEXT NOT NULL,
-    translation TEXT NOT NULL,
-    ru TEXT NOT NULL,
-    picture TEXT
-);
-CREATE TABLE IF NOT EXISTS b1_themes (
-    id INTEGER PRIMARY KEY,
-    theme TEXT NOT NULL,
-    ru TEXT NOT NULL,
-    translation TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS b1_words (
-    id SERIAL PRIMARY KEY,
-    theme_id INTEGER NOT NULL REFERENCES b1_themes (id),
-    word TEXT NOT NULL,
-    translation TEXT NOT NULL,
-    ru TEXT NOT NULL
-);
-ALTER TABLE verbs ADD COLUMN IF NOT EXISTS ma_color TEXT;
-ALTER TABLE verbs ADD COLUMN IF NOT EXISTS da_color TEXT;
-ALTER TABLE verbs ADD COLUMN IF NOT EXISTS n_color TEXT";
 
 async fn init_schema(pool: &Pool) -> Result<(), String> {
     let client = pool.get().await.map_err(|error| error.to_string())?;
@@ -562,58 +495,40 @@ fn form_color(form: &str) -> Option<&'static str> {
 
 // Копирует весь словарь в базу одной транзакцией. Таблицы очищаются и заполняются заново,
 // поэтому повторный запуск даёт тот же результат. Таблицы прогресса не трогаются.
+// Вставки словаря: по одной строке на запись, чтобы каждая ошибка базы возвращалась тем же вызовом.
+const INSERT_EXERCISE: &str = "INSERT INTO exercises (id, word, translation, ru, difficulty) VALUES ($1, $2, $3, $4, $5)";
+const INSERT_COLOR: &str = "INSERT INTO colors (id, word, translation, ru, swatch) VALUES ($1, $2, $3, $4, $5)";
+const INSERT_VERB: &str = "INSERT INTO verbs (id, ma, da, n, translation, ru, highlight, picture, ma_color, da_color, n_color) \
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)";
+const INSERT_GRADATION: &str = "INSERT INTO gradation (id, grp, sg, pl, translation, ru, picture) VALUES ($1, $2, $3, $4, $5, $6, $7)";
+const INSERT_B1_THEME: &str = "INSERT INTO b1_themes (id, theme, ru, translation) VALUES ($1, $2, $3, $4)";
+const INSERT_B1_WORD: &str = "INSERT INTO b1_words (theme_id, word, translation, ru) VALUES ($1, $2, $3, $4)";
+
+// Копирует весь словарь в базу одной транзакцией. Таблицы очищаются и заполняются заново,
+// поэтому повторный запуск даёт тот же результат. Таблицы прогресса не трогаются.
 async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let vocabulary: B1Vocabulary = serde_json::from_str(B1_VOCABULARY_JSON)?;
     let mut client = pool.get().await?;
     let tx = client.transaction().await?;
     tx.batch_execute("TRUNCATE exercises, colors, verbs, gradation, b1_themes, b1_words RESTART IDENTITY").await?;
     for &(id, word, translation, ru, difficulty) in EXERCISES {
-        let id = id as i32;
-        tx.execute(
-            "INSERT INTO exercises (id, word, translation, ru, difficulty) VALUES ($1, $2, $3, $4, $5)",
-            &[&id, &word, &translation, &ru, &difficulty],
-        )
-        .await?;
+        tx.execute(INSERT_EXERCISE, &[&(id as i32), &word, &translation, &ru, &difficulty]).await?;
     }
     for &(id, word, translation, ru, swatch) in COLORS {
-        let id = id as i32;
-        tx.execute(
-            "INSERT INTO colors (id, word, translation, ru, swatch) VALUES ($1, $2, $3, $4, $5)",
-            &[&id, &word, &translation, &ru, &swatch],
-        )
-        .await?;
+        tx.execute(INSERT_COLOR, &[&(id as i32), &word, &translation, &ru, &swatch]).await?;
     }
     for &(id, ma, da, n, translation, ru, highlight, picture) in VERBS {
-        let id = id as i32;
         let (ma_color, da_color, n_color) = (form_color(ma), form_color(da), form_color(n));
-        tx.execute(
-            "INSERT INTO verbs (id, ma, da, n, translation, ru, highlight, picture, ma_color, da_color, n_color)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
-            &[&id, &ma, &da, &n, &translation, &ru, &highlight, &picture, &ma_color, &da_color, &n_color],
-        )
-        .await?;
+        tx.execute(INSERT_VERB, &[&(id as i32), &ma, &da, &n, &translation, &ru, &highlight, &picture, &ma_color, &da_color, &n_color]).await?;
     }
     for &(id, group, sg, pl, translation, ru, picture) in GRADATION {
-        let id = id as i32;
-        tx.execute(
-            "INSERT INTO gradation (id, grp, sg, pl, translation, ru, picture) VALUES ($1, $2, $3, $4, $5, $6, $7)",
-            &[&id, &group, &sg, &pl, &translation, &ru, &picture],
-        )
-        .await?;
+        tx.execute(INSERT_GRADATION, &[&(id as i32), &group, &sg, &pl, &translation, &ru, &picture]).await?;
     }
     for (index, theme) in vocabulary.themes.iter().enumerate() {
         let theme_id = index as i32 + 1;
-        tx.execute(
-            "INSERT INTO b1_themes (id, theme, ru, translation) VALUES ($1, $2, $3, $4)",
-            &[&theme_id, &theme.theme, &theme.ru, &theme.en],
-        )
-        .await?;
+        tx.execute(INSERT_B1_THEME, &[&theme_id, &theme.theme, &theme.ru, &theme.en]).await?;
         for word in &theme.words {
-            tx.execute(
-                "INSERT INTO b1_words (theme_id, word, translation, ru) VALUES ($1, $2, $3, $4)",
-                &[&theme_id, &word.word, &word.en, &word.ru],
-            )
-            .await?;
+            tx.execute(INSERT_B1_WORD, &[&theme_id, &word.word, &word.en, &word.ru]).await?;
         }
     }
     tx.commit().await?;
@@ -721,32 +636,21 @@ async fn get_vocabulary(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web
     let client = pool.get().await.map_err(db_error)?;
     let theme_rows = client.query(SELECT_THEMES, &[]).await.map_err(db_error)?;
     let word_rows = client.query(SELECT_THEME_WORDS, &[]).await.map_err(db_error)?;
-    let mut themes: Vec<(i32, B1Theme)> = theme_rows
+    let mut words_by_theme: HashMap<i32, Vec<B1Word>> = HashMap::new();
+    for row in &word_rows {
+        let word = B1Word { word: row.get("word"), en: row.get("translation"), ru: row.get("ru") };
+        words_by_theme.entry(row.get("theme_id")).or_default().push(word);
+    }
+    let themes = theme_rows
         .iter()
-        .map(|row| {
-            let theme = B1Theme {
-                theme: row.get("theme"),
-                ru: row.get("ru"),
-                en: row.get("translation"),
-                words: Vec::new(),
-            };
-            (row.get::<_, i32>("id"), theme)
+        .map(|row| B1Theme {
+            theme: row.get("theme"),
+            ru: row.get("ru"),
+            en: row.get("translation"),
+            words: words_by_theme.remove(&row.get::<_, i32>("id")).unwrap_or_default(),
         })
         .collect();
-    for row in &word_rows {
-        let theme_id: i32 = row.get("theme_id");
-        if let Some((_, theme)) = themes.iter_mut().find(|(id, _)| *id == theme_id) {
-            theme.words.push(B1Word {
-                word: row.get("word"),
-                en: row.get("translation"),
-                ru: row.get("ru"),
-            });
-        }
-    }
-    let vocabulary = B1Vocabulary {
-        themes: themes.into_iter().map(|(_, theme)| theme).collect(),
-    };
-    Ok(HttpResponse::Ok().json(vocabulary))
+    Ok(HttpResponse::Ok().json(B1Vocabulary { themes }))
 }
 
 #[get("/progress")]
@@ -796,78 +700,47 @@ async fn list_answers(pool: web::Data<Pool>, query: web::Query<AnswersQuery>) ->
     Ok(HttpResponse::Ok().json(answers))
 }
 
+fn server(pool: Pool, bind: &str) -> std::io::Result<Server> {
+    let pool = web::Data::new(pool);
+    Ok(HttpServer::new(move || App::new().app_data(pool.clone()).configure(configure))
+        .bind(bind)?
+        .run())
+}
+
+// Маршруты отдельно от запуска сервера, чтобы их можно было проверить в тестах.
+fn configure(cfg: &mut web::ServiceConfig) {
+    cfg.service(health_check)
+        .service(get_exercises)
+        .service(get_colors)
+        .service(get_verbs)
+        .service(get_gradation)
+        .service(get_vocabulary)
+        .service(list_progress)
+        .service(record_answer)
+        .service(list_answers);
+}
+
+// Схема создаётся при каждом запуске. Команда `seed` копирует словарь в базу и завершается, сервер не запускается.
+async fn run(pool: Pool, command: Option<&str>, bind: &str) -> std::io::Result<()> {
+    init_schema(&pool).await.map_err(std::io::Error::other)?;
+    match command {
+        Some("seed") => seed_dictionary(&pool).await.map_err(std::io::Error::other),
+        _ => server(pool, bind)?.await,
+    }
+}
+
+// Точка входа не попадает в тесты: её строки только читают окружение и вызывают run.
+#[cfg(not(test))]
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     let pool = pool_from_env().map_err(std::io::Error::other)?;
-    init_schema(&pool).await.map_err(std::io::Error::other)?;
-    // `eesti-trainer-backend seed` копирует словарь в базу и завершается, сервер не запускается.
-    if std::env::args().nth(1).as_deref() == Some("seed") {
-        return seed_dictionary(&pool).await.map_err(std::io::Error::other);
-    }
-    let pool = web::Data::new(pool);
-    HttpServer::new(move || {
-        App::new()
-            .app_data(pool.clone())
-            .service(health_check)
-            .service(get_exercises)
-            .service(get_colors)
-            .service(get_verbs)
-            .service(get_gradation)
-            .service(get_vocabulary)
-            .service(list_progress)
-            .service(record_answer)
-            .service(list_answers)
-    })
-    .bind(std::env::var("EESTI_BIND").unwrap_or_else(|_| "127.0.0.1:8000".to_string()))?
-    .run()
-    .await
+    run(pool, std::env::args().nth(1).as_deref(), &bind_address()).await
+}
+
+// Адрес сервера из EESTI_BIND; по умолчанию — локальный порт, за которым смотрит Caddy.
+fn bind_address() -> String {
+    std::env::var("EESTI_BIND").unwrap_or_else(|_| "127.0.0.1:8000".to_string())
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-    use std::collections::HashSet;
-
-    #[test]
-    fn exercises_cover_every_estonian_word_from_dialogue() {
-        let rows: Vec<serde_json::Value> = EXERCISES
-            .iter()
-            .map(|&(id, word, translation, ru, difficulty)| json!({"id": id, "word": word, "translation": translation, "ru": ru, "difficulty": difficulty}))
-            .collect();
-        let vocabulary: HashSet<String> = rows.iter()
-            .map(|row| row["word"].as_str().unwrap().to_lowercase())
-            .collect();
-        let ids: HashSet<u64> = rows.iter().map(|row| row["id"].as_u64().unwrap()).collect();
-        assert_eq!(vocabulary.len(), rows.len(), "В словаре не должно быть дублей");
-        assert_eq!(ids.len(), rows.len(), "Идентификаторы слов должны быть уникальными");
-
-        let source = include_str!("../../../content/dialogues/2026-10-29-visiting-friends.et.txt");
-        let missing: HashSet<String> = source
-            .split(|character: char| !character.is_alphabetic() && character != '-')
-            .map(|word| word.trim_matches('-').to_lowercase())
-            // Английское offer — перевод строки pakkuma/pakkuda/pakun, не эстонское слово.
-            .filter(|word| !word.is_empty() && word != "offer" && !vocabulary.contains(word))
-            .collect();
-        assert!(missing.is_empty(), "Не добавлены слова: {missing:?}");
-        assert!(rows.iter().all(|row| {
-            !row["translation"].as_str().unwrap_or("").is_empty()
-                && !row["ru"].as_str().unwrap_or("").is_empty()
-        }), "Каждому слову нужны английский и русский переводы");
-    }
-
-    #[test]
-    fn verbs_include_pakkuma_with_all_three_forms() {
-        let verb = VERBS.iter().find(|row| row.1 == "pakkuma").expect("Нужен глагол pakkuma");
-        assert_eq!(verb.2, "pakkuda");
-        assert_eq!(verb.3, "pakun");
-        assert_eq!(verb.5, "предлагать");
-    }
-
-    #[test]
-    fn form_colors_name_existing_verb_forms_and_known_colors() {
-        let forms: HashSet<&str> = VERBS.iter().flat_map(|verb| [verb.1, verb.2, verb.3]).collect();
-        let unknown: Vec<&str> = FORM_COLORS.iter().map(|(form, _)| *form).filter(|form| !forms.contains(form)).collect();
-        assert!(unknown.is_empty(), "Цвета заданы для несуществующих форм: {unknown:?}");
-    }
-}
+mod tests;

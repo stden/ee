@@ -11,7 +11,7 @@ ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gra
 | Path | What it is |
 |---|---|
 | `frontend/` | Svelte 5 + TypeScript + Vite single-page app. `src/App.svelte` is the shell and hash router (`#kaardid`, `#verbid`, ...). Trainers live in `src/lib/`. |
-| `backend/eesti-trainer-backend/` | Rust actix-web API on PostgreSQL. Dictionaries are Rust constants in `src/main.rs` (`EXERCISES`, `COLORS`, `VERBS`, `GRADATION`); the B1 list is `data/b1_vocabulary.json`. |
+| `backend/` | Cargo workspace (`backend/Cargo.toml`, one `Cargo.lock`) with three members: `core/` (shared colors, highlight values, dictionary schema and allow-list, answer normalization), `eesti-trainer-backend/` (Rust actix-web API on PostgreSQL; dictionaries are Rust constants in `src/main.rs`, the B1 list is `data/b1_vocabulary.json`) and `eesti-trainer-mcp/` (MCP server). |
 | `backend/eesti-trainer-mcp/` | Rust MCP server (stdio) with trainer and dictionary tools. Reads and checks through `EESTI_API_URL`, default `http://127.0.0.1:8000`; edits the dictionary directly in PostgreSQL via `EESTI_DATABASE_URL`. `run.sh` loads that address from `/etc/eesti-trainer.env`. |
 | `content/dialogues/` | Source texts for vocabulary. A backend test checks that every Estonian word in the dialogue exists in `EXERCISES`. |
 | `docs/superpowers/plans/` | Dated implementation plans for past features. They describe how a feature was built, not current behaviour. |
@@ -23,7 +23,7 @@ ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gra
 - Backend endpoints: `GET /health`, `/exercises`, `/colors`, `/verbs`, `/gradation`, `/vocabulary`, `/progress`, `/answers`; `POST /progress`.
 - Progress is stored only in PostgreSQL (`word_progress`, `answers`). There are no migrations: `init_schema` runs `CREATE ... IF NOT EXISTS` at startup. Change the schema deliberately and say so in your summary.
 - The dictionary is served from PostgreSQL tables (`exercises`, `colors`, `verbs`, `gradation`, `b1_themes`, `b1_words`). Rust constants are only the seed source: `eesti-trainer-backend seed` overwrites the tables with them, including any edits made through the MCP dictionary tools, so do not run it on a database that has edits you want to keep.
-- Verb highlight colors are stored per form in `verbs.ma_color`, `da_color`, `n_color` (`green`, `yellow`, `cyan`, `magenta`, or null). The backend enum `FormColor` and the frontend type `VerbColor` mirror these names; the CSS classes `form-*` live in `frontend/src/lib/formColors.css`.
+- Verb highlight colors are stored per form in `verbs.ma_color`, `da_color`, `n_color` (`green`, `yellow`, `cyan`, `magenta`, or null). The shared enum `FormColor` (crate `backend/core`) and the frontend type `VerbColor` mirror these names; the CSS classes `form-*` live in `frontend/src/lib/formColors.css`.
 - Word cards (`#kaardid`) use local data from `frontend/src/lib/wordCards.ts` and need no API.
 
 ## Commands
@@ -34,10 +34,13 @@ Frontend (run inside `frontend/`):
 - `npm run dev`, `npm run build`, `npm run preview`.
 - `npm run check`: svelte-check plus `tsc` for the Node config. It must report 0 errors.
 - `node --test tests/wordCards.test.mjs tests/estonianSpeech.test.mjs`: list the files. `node --test tests/` fails on Node 24 because it treats the directory as a file.
+- `npm test`: all four existing Node test files plus Vitest helper/component tests. `npm run test:unit` and `npm run test:components` run them separately.
+- `npm run test:coverage`: V8 coverage with 100% thresholds for the 11 MA/DA/shared files listed in `frontend/vitest.config.ts`. Reports are gitignored under `frontend/coverage/`. See `frontend/tests/README.md` for source-aware filtering of Svelte-generated branches, raw coverage diagnostics and expected-failure regressions.
 
 Backend (from the repository root):
 
-- `cargo test --locked --offline --manifest-path backend/eesti-trainer-backend/Cargo.toml`: unit tests for dictionary coverage and the `pakkuma` verb. They need no database.
+- `cargo test --locked --offline --manifest-path backend/Cargo.toml --workspace --lib --bins --tests`: unit tests of all workspace members. Doc tests are excluded: the toolchain here has no `rustdoc`. Database tests run only with `EESTI_TEST_DATABASE_URL` set and skip otherwise.
+- Line coverage of the Rust workspace: `cargo llvm-cov --locked --offline --manifest-path backend/Cargo.toml --workspace --lib --bins --tests --summary-only`, with `EESTI_TEST_DATABASE_URL` set so the database tests run.
 - BDD tests (`cargo test --test bdd`, same manifest): they need `EESTI_DATABASE_URL` from `/etc/eesti-trainer.env`. The database name must end in `_test` (`eesti_trainer_test` by default, or set `EESTI_TEST_DATABASE_URL`), and the test clears it before each run. Without a URL the tests skip.
 - Run the API locally: `EESTI_DATABASE_URL=... EESTI_BIND=127.0.0.1:8000 cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml`. `EESTI_BIND` defaults to `127.0.0.1:8000`.
 
@@ -52,7 +55,7 @@ Backend (from the repository root):
 
 ## Verification before reporting done
 
-- Frontend change: `npm run check` and the Node tests. Run `npm run build` if you touch the shell, CSS or build config.
+- Frontend change: `npm run check` and `npm test`; use `npm run test:coverage` when changing the MA/DA/shared files in its scope. Run `npm run build` if you touch the shell, CSS or build config.
 - Backend change: the offline `cargo test` command. Run the BDD suite when you change endpoints or progress logic and a test database is available.
 - UI change: check it in a browser at mobile and desktop widths and in dark theme. The plans use Playwright, which is not a project dependency.
 - Report what you ran and what you could not run. For example, say so if the BDD suite was skipped for lack of a database.
