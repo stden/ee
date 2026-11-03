@@ -13,6 +13,7 @@
   import MaDaTrainer from './lib/MaDaTrainer.svelte';
   import ReadingTrainer from './lib/ReadingTrainer.svelte';
   import VerbFormRecall from './lib/VerbFormRecall.svelte';
+  import MaDaPictureTrainer from './lib/MaDaPictureTrainer.svelte';
   import WordTrainer from './lib/WordTrainer.svelte';
   import ColorTrainer from './lib/ColorTrainer.svelte';
   import NumberTrainer from './lib/NumberTrainer.svelte';
@@ -79,6 +80,7 @@
     <GradationTable />
   {:else if hash === '#ma-da'}
     <MaDaInfographic />
+    <MaDaPictureTrainer />
     <VerbFormRecall />
     <MaDaTrainer />
   {:else if hash === '#kirjutamine'}
