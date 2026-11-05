@@ -1,0 +1,11 @@
+node_modules/
+target/
+dist/
+dist-ssr/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
+.DS_Store
+estonian-trainer.pdf

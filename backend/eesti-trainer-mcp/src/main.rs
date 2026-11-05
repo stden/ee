@@ -1,0 +1,475 @@
+use rmcp::{
+    handler::server::wrapper::Parameters,
+    model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig},
+    tool, tool_handler, tool_router,
+    ErrorData, ServerHandler, ServiceExt,
+};
+use schemars::JsonSchema;
+use serde::Deserialize;
+use serde_json::{json, Value};
+use eesti_trainer_core::schema::{Table, TABLES};
+use eesti_trainer_core::{normalize, FormColor, HIGHLIGHTS, LEARNED_STREAK};
+use std::collections::HashSet;
+use tokio_postgres::{types::ToSql, NoTls};
+
+
+#[derive(Deserialize, JsonSchema)]
+struct ListArgs {
+    /// Точное значение уровня, например "Beginner" или "Elementary". Без него вернутся все упражнения.
+    difficulty: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+struct GetArgs {
+    /// Идентификатор упражнения.
+    id: u64,
+}
+
+#[derive(Deserialize, JsonSchema)]
+struct AnswersArgs {
+    /// Эстонское слово; без него вернутся последние ответы по всем словам.
+    word: Option<String>,
+    /// Сколько последних ответов вернуть (по умолчанию 100, максимум 2000).
+    limit: Option<u32>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+struct ThemeArgs {
+    /// Название темы по-эстонски, как в списке тем (например "Isik ja perekond"). Без него вернутся все темы.
+    theme: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+struct CheckArgs {
+    /// Номер слова, который вернул vocabulary_next.
+    id: u64,
+    /// Эстонское слово, которое написал ученик.
+    answer: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+struct UpdateArgs {
+    /// Таблица словаря: exercises, colors, verbs, gradation, b1_themes или b1_words.
+    table: String,
+    /// Номер записи (поле id).
+    id: i64,
+    /// Имя поля, например "translation" или "ma_color".
+    field: String,
+    /// Новое значение. Пустая строка или null очищают поле, если оно может быть пустым.
+    value: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+struct AddArgs {
+    /// Таблица словаря: exercises, colors, verbs, gradation, b1_themes или b1_words.
+    table: String,
+    /// Значения полей: имя колонки → значение, например {"id": 68, "ma": "...", "da": "...", "n": "..."}.
+    fields: Value,
+}
+
+// Слово из словаря B1; его номер (id) — позиция в списке по всем темам.
+struct VocabularyEntry {
+    theme: String,
+    word: String,
+    en: String,
+    ru: String,
+}
+
+#[derive(Clone)]
+struct TrainerTools {
+    api_url: String,
+    http: reqwest::Client,
+    // Адрес базы для записи в словарь; задаётся EESTI_DATABASE_URL.
+    db_url: Option<String>,
+}
+
+fn internal(error: reqwest::Error) -> ErrorData {
+    ErrorData::internal_error(format!("eesti-trainer API: {error}"), None)
+}
+
+fn db_error(error: tokio_postgres::Error) -> ErrorData {
+    ErrorData::internal_error(format!("база словаря: {error}"), None)
+}
+
+fn invalid(message: String) -> ErrorData {
+    ErrorData::invalid_params(message, None)
+}
+
+// Кодирует слово для query-строки без лишних зависимостей: латиница и цифры как есть, остальное байтами %XX.
+fn urlencoding(text: &str) -> String {
+    text.bytes()
+        .map(|byte| match byte {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => (byte as char).to_string(),
+            _ => format!("%{byte:02X}"),
+        })
+        .collect()
+}
+
+fn json_result(value: &Value) -> Result<CallToolResult, ErrorData> {
+    let json = serde_json::to_string_pretty(value).map_err(|error| ErrorData::internal_error(error.to_string(), None))?;
+    Ok(CallToolResult::success(vec![ContentBlock::text(json)]))
+}
+
+fn text(value: &Value) -> String {
+    value.as_str().unwrap_or_default().to_string()
+}
+
+// Все слова B1 одним списком в порядке тем; тот же порядок, что у номеров в vocabulary_next и vocabulary_check.
+fn vocabulary_entries(vocabulary: &Value) -> Vec<VocabularyEntry> {
+    let mut entries = Vec::new();
+    for theme in vocabulary["themes"].as_array().into_iter().flatten() {
+        for entry in theme["words"].as_array().into_iter().flatten() {
+            entries.push(VocabularyEntry {
+                theme: text(&theme["theme"]),
+                word: text(&entry["word"]),
+                en: text(&entry["en"]),
+                ru: text(&entry["ru"]),
+            });
+        }
+    }
+    entries
+}
+
+// Имена цветов подсветки из core: те же, что пишет seed в таблицу verbs.
+fn color_names() -> [&'static str; 4] {
+    FormColor::ALL.map(FormColor::as_str)
+}
+
+// Слова, которые уже выучены по серии верных ответов из /progress.
+fn learned_words(progress: &Value) -> HashSet<String> {
+    progress
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|row| row["streak"].as_i64().unwrap_or(0) >= LEARNED_STREAK)
+        .map(|row| normalize(&text(&row["word"])))
+        .collect()
+}
+
+// Случайный индекс без внешних зависимостей: для выбора слова на тренировке достаточно наносекунд.
+fn random_index(len: usize) -> usize {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |time| time.subsec_nanos() as usize);
+    nanos % len
+}
+
+fn find_table(name: &str) -> Result<&'static Table, ErrorData> {
+    TABLES
+        .iter()
+        .find(|table| table.name == name)
+        .ok_or_else(|| invalid(format!("таблицы {name} нет в словаре; есть: exercises, colors, verbs, gradation, b1_themes, b1_words")))
+}
+
+// SQL-тип колонки: ключи и theme_id — целые числа, остальные — текст.
+fn sql_type(column: &str) -> &'static str {
+    if column == "id" || column == "theme_id" {
+        "integer"
+    } else {
+        "text"
+    }
+}
+
+// Проверяет значение поля и приводит его к виду для записи; None — поле очищается (NULL).
+fn clean_value(table: &Table, column: &str, value: Option<&str>) -> Result<Option<String>, String> {
+    let nullable = table.nullable.contains(&column);
+    let text = value.map(str::trim).filter(|text| !text.is_empty() || column == "highlight");
+    let Some(text) = text else {
+        return if nullable {
+            Ok(None)
+        } else {
+            Err(format!("поле {column} не может быть пустым"))
+        };
+    };
+    match column {
+        "ma_color" | "da_color" | "n_color" if !color_names().contains(&text) => {
+            Err(format!("цвет {column}: допустимы {}", color_names().join(", ")))
+        }
+        "highlight" if !HIGHLIGHTS.contains(&text) => Err("highlight: допустимы forms, n или пустая строка".to_string()),
+        "id" | "theme_id" if text.parse::<i32>().is_err() => Err(format!("поле {column} должно быть целым числом")),
+        _ => Ok(Some(text.to_string())),
+    }
+}
+
+// Добавляет в список problems строки из запроса: первая колонка — номер записи (или список номеров), problem — текст проблемы.
+async fn collect_problems(
+    client: &tokio_postgres::Client,
+    sql: &str,
+    table: &str,
+    problem: &str,
+    problems: &mut Vec<Value>,
+) -> Result<(), ErrorData> {
+    for row in client.query(sql, &[]).await.map_err(db_error)? {
+        let id: String = row.get("id");
+        problems.push(json!({"table": table, "id": id, "problem": problem}));
+    }
+    Ok(())
+}
+
+// Инструменты отдают ответ бэкенда как есть: словарь описан в одном месте, в eesti-trainer-backend.
+#[tool_router]
+impl TrainerTools {
+    fn new(api_url: String, db_url: Option<String>) -> Self {
+        Self {
+            api_url,
+            http: reqwest::Client::new(),
+            db_url,
+        }
+    }
+
+    async fn fetch(&self, path: &str) -> Result<Value, ErrorData> {
+        let url = format!("{}/{}", self.api_url, path);
+        self.http
+            .get(url)
+            .send()
+            .await
+            .and_then(|response| response.error_for_status())
+            .map_err(internal)?
+            .json()
+            .await
+            .map_err(internal)
+    }
+
+    async fn post(&self, path: &str, body: Value) -> Result<Value, ErrorData> {
+        let url = format!("{}/{}", self.api_url, path);
+        self.http
+            .post(url)
+            .json(&body)
+            .send()
+            .await
+            .and_then(|response| response.error_for_status())
+            .map_err(internal)?
+            .json()
+            .await
+            .map_err(internal)
+    }
+
+    // Подключение к базе словаря на один вызов; без EESTI_DATABASE_URL запись недоступна.
+    async fn db(&self) -> Result<tokio_postgres::Client, ErrorData> {
+        let url = self
+            .db_url
+            .as_deref()
+            .ok_or_else(|| ErrorData::internal_error("EESTI_DATABASE_URL не задан: словарь нельзя менять", None))?;
+        let (client, connection) = tokio_postgres::connect(url, NoTls).await.map_err(db_error)?;
+        tokio::spawn(async move {
+            let _ = connection.await;
+        });
+        Ok(client)
+    }
+
+    #[tool(description = "Упражнения: слово, перевод на английский (translation) и русский (ru), уровень; можно отфильтровать по уровню")]
+    async fn list_exercises(&self, Parameters(args): Parameters<ListArgs>) -> Result<CallToolResult, ErrorData> {
+        let mut exercises = self.fetch("exercises").await?;
+        if let (Some(difficulty), Some(list)) = (args.difficulty, exercises.as_array_mut()) {
+            list.retain(|exercise| exercise["difficulty"] == difficulty);
+        }
+        json_result(&exercises)
+    }
+
+    #[tool(description = "Одно упражнение по идентификатору")]
+    async fn get_exercise(&self, Parameters(args): Parameters<GetArgs>) -> Result<CallToolResult, ErrorData> {
+        let exercises = self.fetch("exercises").await?;
+        let exercise = exercises
+            .as_array()
+            .and_then(|list| list.iter().find(|exercise| exercise["id"] == args.id))
+            .ok_or_else(|| ErrorData::invalid_params(format!("упражнение {} не найдено", args.id), None))?;
+        json_result(exercise)
+    }
+
+    #[tool(description = "Цвета: слово, переводы на английский и русский, образец цвета (picture)")]
+    async fn list_colors(&self) -> Result<CallToolResult, ErrorData> {
+        json_result(&self.fetch("colors").await?)
+    }
+
+    #[tool(description = "Глаголы: формы MA, DA и N (1 лицо ед. ч.), переводы на английский и русский, выделение как в тетради, цвет подсветки каждой формы (ma_color, da_color, n_color), картинка")]
+    async fn list_verbs(&self) -> Result<CallToolResult, ErrorData> {
+        json_result(&self.fetch("verbs").await?)
+    }
+
+    #[tool(description = "Чередование ступеней существительных: единственное (sg) и множественное (pl) число, группа, переводы; квадратные скобки отмечают изменяющуюся часть")]
+    async fn list_gradation(&self) -> Result<CallToolResult, ErrorData> {
+        json_result(&self.fetch("gradation").await?)
+    }
+
+    #[tool(description = "Словарь уровня B1 по темам: theme (эстонское название), ru, en и words со словом и переводами; можно выбрать одну тему")]
+    async fn list_vocabulary(&self, Parameters(args): Parameters<ThemeArgs>) -> Result<CallToolResult, ErrorData> {
+        let mut vocabulary = self.fetch("vocabulary").await?;
+        if let (Some(theme), Some(themes)) = (args.theme, vocabulary["themes"].as_array_mut()) {
+            themes.retain(|entry| entry["theme"] == theme);
+        }
+        json_result(&vocabulary)
+    }
+
+    #[tool(description = "Прогресс по словам: сколько раз отвечено верно и неверно, серия подряд, время последнего верного ответа (UTC)")]
+    async fn list_progress(&self) -> Result<CallToolResult, ErrorData> {
+        json_result(&self.fetch("progress").await?)
+    }
+
+    #[tool(description = "Журнал попыток: слово, что было написано, верно или нет, время (UTC); можно выбрать одно слово")]
+    async fn list_answers(&self, Parameters(args): Parameters<AnswersArgs>) -> Result<CallToolResult, ErrorData> {
+        let mut path = format!("answers?limit={}", args.limit.unwrap_or(100));
+        if let Some(word) = args.word {
+            path.push_str(&format!("&word={}", urlencoding(&word)));
+        }
+        json_result(&self.fetch(&path).await?)
+    }
+
+    #[tool(description = "Слово для тренировки из словаря B1: случайное невыученное (серия верных ответов меньше 3), можно выбрать тему. Возвращает id, тему, русский и английский перевод; эстонское слово не показывает, его нужно угадать — ответ проверяет vocabulary_check")]
+    async fn vocabulary_next(&self, Parameters(args): Parameters<ThemeArgs>) -> Result<CallToolResult, ErrorData> {
+        let entries = vocabulary_entries(&self.fetch("vocabulary").await?);
+        let learned = learned_words(&self.fetch("progress").await?);
+        let candidates: Vec<usize> = (0..entries.len())
+            .filter(|&id| args.theme.as_ref().is_none_or(|theme| entries[id].theme == *theme))
+            .filter(|&id| !learned.contains(&normalize(&entries[id].word)))
+            .collect();
+        if candidates.is_empty() {
+            return json_result(&json!({"message": "Все слова выбранной темы уже выучены"}));
+        }
+        let id = candidates[random_index(candidates.len())];
+        let entry = &entries[id];
+        json_result(&json!({"id": id, "theme": entry.theme, "ru": entry.ru, "en": entry.en}))
+    }
+
+    #[tool(description = "Проверка ответа на слово из vocabulary_next: сравнивает написанное с эстонским словом, записывает ответ в прогресс и возвращает верно ли, правильное слово и переводы")]
+    async fn vocabulary_check(&self, Parameters(args): Parameters<CheckArgs>) -> Result<CallToolResult, ErrorData> {
+        let entries = vocabulary_entries(&self.fetch("vocabulary").await?);
+        let entry = entries
+            .get(args.id as usize)
+            .ok_or_else(|| ErrorData::invalid_params(format!("слово с номером {} не найдено", args.id), None))?;
+        let correct = normalize(&args.answer) == normalize(&entry.word);
+        self.post("progress", json!({"word": entry.word, "correct": correct, "answer": args.answer}))
+            .await?;
+        json_result(&json!({"correct": correct, "word": entry.word, "ru": entry.ru, "en": entry.en, "theme": entry.theme}))
+    }
+
+    #[tool(description = "Проверка словаря в базе, ничего не меняет: пустые поля, неизвестные цвета и подсветка, цвета плашек не в виде #rrggbb, повторы слов упражнений и форм глаголов, темы B1 без слов")]
+    async fn dictionary_check(&self) -> Result<CallToolResult, ErrorData> {
+        let client = self.db().await?;
+        let mut problems = Vec::new();
+        for table in TABLES {
+            for column in table.columns {
+                let skipped = table.nullable.contains(column) || *column == "highlight" || sql_type(column) == "integer";
+                if skipped {
+                    continue;
+                }
+                let sql = format!("SELECT {key}::text AS id FROM {name} WHERE trim({column}) = ''", key = table.key, name = table.name);
+                collect_problems(&client, &sql, table.name, &format!("пустое поле {column}"), &mut problems).await?;
+            }
+        }
+        let color_list = color_names().iter().map(|color| format!("'{color}'")).collect::<Vec<_>>().join(", ");
+        for column in ["ma_color", "da_color", "n_color"] {
+            let sql = format!("SELECT id::text AS id FROM verbs WHERE {column} IS NOT NULL AND {column} NOT IN ({color_list})");
+            collect_problems(&client, &sql, "verbs", &format!("неизвестный цвет в {column}"), &mut problems).await?;
+        }
+        let highlight_list = HIGHLIGHTS.iter().map(|value| format!("'{value}'")).collect::<Vec<_>>().join(", ");
+        let sql = format!("SELECT id::text AS id FROM verbs WHERE highlight NOT IN ({highlight_list})");
+        collect_problems(&client, &sql, "verbs", "неизвестное значение highlight", &mut problems).await?;
+        let sql = "SELECT id::text AS id FROM colors WHERE swatch !~ '^#[0-9A-Fa-f]{6}$'";
+        collect_problems(&client, sql, "colors", "цвет плашки должен быть вида #rrggbb", &mut problems).await?;
+        let sql = "SELECT string_agg(id::text, ', ') AS id FROM exercises GROUP BY lower(word) HAVING count(*) > 1";
+        collect_problems(&client, sql, "exercises", "повтор слова (без учёта регистра)", &mut problems).await?;
+        let sql = "SELECT string_agg(DISTINCT id::text, ', ') AS id FROM (
+                SELECT id, ma AS form FROM verbs UNION ALL SELECT id, da FROM verbs UNION ALL SELECT id, n FROM verbs
+            ) forms GROUP BY form HAVING count(DISTINCT id) > 1";
+        collect_problems(&client, sql, "verbs", "одна форма у нескольких глаголов", &mut problems).await?;
+        let sql = "SELECT id::text AS id FROM b1_themes t WHERE NOT EXISTS (SELECT 1 FROM b1_words w WHERE w.theme_id = t.id)";
+        collect_problems(&client, sql, "b1_themes", "тема без слов", &mut problems).await?;
+        json_result(&json!({"ok": problems.is_empty(), "problems": problems}))
+    }
+
+    #[tool(description = "Исправить одно поле записи словаря в базе: таблица, номер записи (id), имя поля и новое значение. Проверяет допустимые значения: цвета, подсветку, пустые поля")]
+    async fn dictionary_update(&self, Parameters(args): Parameters<UpdateArgs>) -> Result<CallToolResult, ErrorData> {
+        let table = find_table(&args.table)?;
+        if !table.columns.contains(&args.field.as_str()) {
+            return Err(invalid(format!("в таблице {} нет поля {}", table.name, args.field)));
+        }
+        let value = clean_value(table, &args.field, args.value.as_deref()).map_err(invalid)?;
+        let sql = format!(
+            "UPDATE {table} SET {field} = ($1::text)::{ty} WHERE {key} = $2::bigint",
+            table = table.name,
+            field = args.field,
+            ty = sql_type(&args.field),
+            key = table.key,
+        );
+        let changed = self.db().await?.execute(sql.as_str(), &[&value, &args.id]).await.map_err(db_error)?;
+        if changed == 0 {
+            return Err(invalid(format!("в таблице {} нет записи с id {}", table.name, args.id)));
+        }
+        json_result(&json!({"table": table.name, "id": args.id, "field": args.field, "value": value}))
+    }
+
+    #[tool(description = "Добавить запись в словарь в базе. Поля задаются объектом fields (имя колонки → значение); для таблиц с id поле id обязательно, у b1_words id присваивается само. Обязательные поля проверяются")]
+    async fn dictionary_add(&self, Parameters(args): Parameters<AddArgs>) -> Result<CallToolResult, ErrorData> {
+        let table = find_table(&args.table)?;
+        let object = args.fields.as_object().ok_or_else(|| invalid("fields должен быть объектом".to_string()))?;
+        let mut names: Vec<String> = Vec::new();
+        let mut values: Vec<Option<String>> = Vec::new();
+        for (column, value) in object {
+            if column != table.key && !table.columns.contains(&column.as_str()) {
+                return Err(invalid(format!("в таблице {} нет поля {column}", table.name)));
+            }
+            let raw = match value {
+                Value::Null => None,
+                Value::String(text) => Some(text.clone()),
+                other => Some(other.to_string()),
+            };
+            values.push(clean_value(table, column, raw.as_deref()).map_err(invalid)?);
+            names.push(column.clone());
+        }
+        let mut required: Vec<&str> = table.columns.iter().copied().filter(|column| !table.nullable.contains(column)).collect();
+        if table.name != "b1_words" {
+            required.push(table.key);
+        }
+        let missing = required.iter().copied().find(|column| !names.iter().any(|name| name.as_str() == *column));
+        if let Some(missing) = missing {
+            return Err(invalid(format!("не задано обязательное поле {missing}")));
+        }
+        let placeholders: Vec<String> = names
+            .iter()
+            .enumerate()
+            .map(|(index, column)| format!("(${}::text)::{}", index + 1, sql_type(column)))
+            .collect();
+        let sql = format!(
+            "INSERT INTO {} ({}) VALUES ({}) RETURNING {}",
+            table.name,
+            names.join(", "),
+            placeholders.join(", "),
+            table.key,
+        );
+        let params: Vec<&(dyn ToSql + Sync)> = values.iter().map(|value| value as &(dyn ToSql + Sync)).collect();
+        let row = self.db().await?.query_one(sql.as_str(), &params).await.map_err(db_error)?;
+        let id: i32 = row.get(0);
+        json_result(&json!({"table": table.name, "id": id}))
+    }
+}
+
+#[tool_handler]
+impl ServerHandler for TrainerTools {
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
+            .with_server_info(Implementation::new("eesti-trainer", env!("CARGO_PKG_VERSION")))
+    }
+}
+
+// Обслуживает MCP по паре потоков: в работе это stdin и stdout, в тестах — память.
+async fn serve<R, W>(tools: TrainerTools, reader: R, writer: W) -> Result<(), Box<dyn std::error::Error>>
+where
+    R: tokio::io::AsyncRead + Send + Unpin + 'static,
+    W: tokio::io::AsyncWrite + Send + Unpin + 'static,
+{
+    let service = tools.serve((reader, writer)).await?;
+    service.waiting().await?;
+    Ok(())
+}
+
+// Точка входа не попадает в тесты: её строки только читают окружение и вызывают serve.
+#[cfg(not(test))]
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let api_url = std::env::var("EESTI_API_URL").unwrap_or_else(|_| "http://127.0.0.1:8000".to_string());
+    let db_url = std::env::var("EESTI_DATABASE_URL").ok();
+    serve(TrainerTools::new(api_url, db_url), tokio::io::stdin(), tokio::io::stdout()).await
+}
+
+#[cfg(test)]
+mod tests;

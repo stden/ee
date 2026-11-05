@@ -1,0 +1,15 @@
+# Инфинитивы ma для тренажёра «Lihtminevik». По одному на строке, строки с # игнорируются.
+panema
+andma
+saama
+saatma
+naerma
+nutma
+maksma
+pesema
+reisima
+tõlkima
+hilinema
+helistama
+tegema
+rääkima
