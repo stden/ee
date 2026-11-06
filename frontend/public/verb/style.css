@@ -6,7 +6,8 @@ a.back { display: inline-block; margin-bottom: 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 18px; }
 .card { border: 2px solid #222; border-radius: 4px; padding: 14px 16px; break-inside: avoid; }
 .cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; }
-.col p { margin: 0 0 0.85em; line-height: 1.25; white-space: nowrap; text-transform: uppercase; }
+.col p { margin: 0 0 0.85em; line-height: 1.25; white-space: nowrap; }
+.card-title { margin: 0 0 10px; font-size: 1em; letter-spacing: 0.08em; }
 .column-title { display: none; }
 .hl { padding: 0 6px; color: #111; }
 .green { background: var(--green); }
