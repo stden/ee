@@ -1,3 +1,66 @@
 [tools]
 node = "26"
 rust = "1.99.1"
+
+[tasks.check]
+run = "git diff --check"
+
+[tasks."frontend:build"]
+run = "npm run build"
+dir = "frontend"
+
+[tasks."frontend:test"]
+run = "npm run test"
+dir = "frontend"
+
+[tasks."frontend:dev"]
+run = "npm run dev"
+dir = "frontend"
+
+[tasks."backend:check"]
+run = "cargo check"
+dir = "backend"
+
+[tasks."backend:test"]
+run = "cargo test"
+dir = "backend"
+
+[tasks."backend:build"]
+run = "cargo build"
+dir = "backend"
+
+[tasks."backend:core:check"]
+run = "cargo check"
+dir = "backend/core"
+
+[tasks."backend:core:test"]
+run = "cargo test"
+dir = "backend/core"
+
+[tasks."backend:core:build"]
+run = "cargo build"
+dir = "backend/core"
+
+[tasks."backend:eesti-trainer-backend:check"]
+run = "cargo check"
+dir = "backend/eesti-trainer-backend"
+
+[tasks."backend:eesti-trainer-backend:test"]
+run = "cargo test"
+dir = "backend/eesti-trainer-backend"
+
+[tasks."backend:eesti-trainer-backend:build"]
+run = "cargo build"
+dir = "backend/eesti-trainer-backend"
+
+[tasks."backend:eesti-trainer-mcp:check"]
+run = "cargo check"
+dir = "backend/eesti-trainer-mcp"
+
+[tasks."backend:eesti-trainer-mcp:test"]
+run = "cargo test"
+dir = "backend/eesti-trainer-mcp"
+
+[tasks."backend:eesti-trainer-mcp:build"]
+run = "cargo build"
+dir = "backend/eesti-trainer-mcp"
