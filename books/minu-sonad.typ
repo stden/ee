@@ -1,7 +1,127 @@
 // Книга 2 из 3: слова уровня B1 по темам, читаются из b1_vocabulary.json.
 #import "common.typ": book, muted
 
-#show: book.with(title: "Minu sõnad", subtitle: "Слова уровня B1 по темам, с переводами")
+// Страницы из тетради за обложкой. Переводы, которых не было в тетради, добавлены по смыслу.
+#let vocab(rows) = table(
+  columns: (1.2fr, 1fr, 1fr),
+  table.header([Eesti], [English], [Русский]),
+  ..rows.flatten().map(c => [#c]),
+)
+
+#let useful = (
+  ("Tere!", "Hi!", "Привет!"),
+  ("Tere hommikust!", "Good morning!", "Доброе утро!"),
+  ("Tere päevast!", "Good day!", "Добрый день!"),
+  ("Tere õhtust!", "Good evening!", "Добрый вечер!"),
+  ("Head aega! Nägemiseni! (Nägemist!)", "Bye! See you! Goodbye!", "Пока! До свидания! До встречи!"),
+  ("Kõike head! Homseni! Head päeva!", "All the best! See you tomorrow! Have a nice day!", "Всего доброго! До завтра! Хорошего дня!"),
+  ("Head ööd!", "Good night!", "Спокойной ночи!"),
+  ("Ja(h)", "Yes", "Да"),
+  ("Ei", "No", "Нет"),
+  ("Olgu!", "OK!", "Ладно!"),
+  ("Hea küll!", "Fine! All right!", "Хорошо, ладно!"),
+  ("Palun!", "Please! You're welcome!", "Пожалуйста!"),
+  ("Aitäh! Tänan!", "Thank you! Thanks!", "Спасибо!"),
+  ("Vabandust! – Pole viga!", "Sorry! – No problem!", "Извините! – Ничего страшного!"),
+  ("Palun vabandust!", "I'm sorry! Excuse me!", "Простите! Извините!"),
+  ("Head isu! Jätku leiba!", "Enjoy your meal! Bread never ends!", "Приятного аппетита! Пусть хлеба не убывает!"),
+  ("Kuidas läheb?", "How are you?", "Как дела?"),
+  ("Hästi!", "Good! Fine!", "Хорошо!"),
+  ("Pole viga.", "Not bad.", "Неплохо."),
+  ("Kuidas, palun?", "Pardon? What, please?", "Простите? Как?"),
+  ("Kuidas on eesti keeles „…“?", "How do you say „…“ in Estonian?", "Как это по-эстонски „…“?"),
+  ("Mis see on – „…“?", "What is „…“?", "Что это такое „…“?"),
+  ("Tere tulemast!", "Welcome!", "Добро пожаловать!"),
+  ("Ma ei saa aru.", "I don't understand.", "Я не понимаю."),
+  ("Ma saan aru.", "I understand.", "Я понимаю."),
+  ("Ma palun üks …", "I'll ask for one …", "Я попрошу один (одну) …"),
+  ("Must / piimaga kohv ja kook / pirukas / sai.", "Black / with milk coffee and a cake / pie / bun.", "Чёрный / с молоком кофе и торт / пирог / булочка."),
+  ("Palun üks vesi gaasiga / ilma gaasita!", "One water with gas / without gas, please!", "Одну воду с газом / без газа, пожалуйста!"),
+  ("Kas see koht on vaba?", "Is this seat free?", "Это место свободно?"),
+  ("Kas teil on …?", "Do you have …?", "У вас есть …?"),
+  ("Kuidas maitses? – Hästi.", "How was it? – Good.", "Как было? – Хорошо."),
+  ("Kui palju see maksab? Mis see maksab?", "How much does it cost?", "Сколько это стоит?"),
+  ("Palun arve(t)!", "The bill, please!", "Счёт, пожалуйста!"),
+  ("Kas koos või eraldi?", "Together or separately?", "Вместе или отдельно?"),
+  ("Ma maksan kaardiga.", "I'll pay by card.", "Я плачу картой."),
+  ("Kas te soovite tšekki? Jah, palun / Ei, aitäh.", "Would you like a receipt? Yes, please / No, thanks.", "Вам нужен чек? Да, пожалуйста / Нет, спасибо."),
+  ("Palun, kus on WC / tualett?", "Excuse me, where is the toilet?", "Простите, где туалет?"),
+  ("Mul on hea meel.", "I'm glad.", "Я рад(а). Мне приятно."),
+  ("Lahti (avatud)", "Open (opened)", "Открыт(о)"),
+  ("Kinni (suletud)", "Closed (closed)", "Закрыт(о)"),
+  ("Täis", "Full", "Полный, полон"),
+  ("Tühi (tühjad)", "Empty", "Пустой, пуст"),
+  ("Tellin", "I order", "Я заказываю"),
+  ("Kaks kohvi ühe hinnaga", "Two coffees for one price", "Два кофе по цене одного"),
+  ("Tule meile", "Come to us", "Приходи к нам"),
+  ("Kõht tühi", "Empty stomach (hungry)", "Голоден"),
+  ("Kõht täis", "Full stomach (full)", "Сыт"),
+  ("Armastan / kardan", "Love / afraid", "Люблю / боюсь"),
+  ("Silma ma vaatan", "I watch (with the eyes)", "Смотрю (глазами)"),
+  ("Kuulan", "Listen", "Слушаю"),
+  ("Kuulen", "Hear", "Слышу"),
+)
+
+#let questions = (
+  ("Kas?", "Question particle (yes/no)", "Ли? (вопросительная частица)"),
+  ("Kes?", "Who?", "Кто?"),
+  ("Mis?", "What?", "Что?"),
+  ("Kus?", "Where?", "Где?"),
+  ("Millal?", "When?", "Когда?"),
+  ("Kuidas?", "How?", "Как?"),
+  ("Miks?", "Why?", "Почему?"),
+  ("Kuhu?", "Where to?", "Куда?"),
+  ("Kust?", "From where?", "Откуда?"),
+  ("Kelle?", "Whose? Whom?", "Чей? Кого?"),
+  ("Kellel on?", "Who has?", "У кого есть?"),
+  ("Kellele?", "To whom?", "Кому?"),
+  ("Kellelt?", "From whom?", "От кого?"),
+  ("Mitu?", "How many?", "Сколько?"),
+  ("Kui palju?", "How much?", "Сколько?"),
+  ("Keda? / Mida?", "Whom? / What?", "Кого? / Что?"),
+  ("Missugune? / Milline?", "Which? What kind?", "Какой? Какого вида?"),
+  ("Kellest? / Millest?", "About whom? / About what?", "О ком? / О чём?"),
+  ("Kellena?", "As whom? As what?", "Кем? (в качестве кого)"),
+  ("Kelleks?", "To become whom?", "Кем стать?"),
+  ("Kellega?", "With whom?", "С кем?"),
+)
+
+#let examples = (
+  ("Kas sa oled programmeerija?", "Are you a programmer?", "Ты программист?"),
+  ("Kes sa oled?", "Who are you?", "Кто ты?"),
+  ("Kus sa elad?", "Where do you live?", "Где ты живёшь?"),
+  ("Kuidas sul läheb?", "How are you?", "Как у тебя дела?"),
+  ("Miks sa jood nii palju kohvi?", "Why do you drink so much coffee?", "Почему ты пьёшь столько кофе?"),
+  ("Kuhu sa lähed?", "Where are you going?", "Куда ты идёшь?"),
+  ("Kust sa tuled?", "Where are you coming from?", "Откуда ты?"),
+  ("Kellena sa töötad?", "As what do you work?", "Кем ты работаешь?"),
+  ("Kus ma olen? Kus sa oled? Kus ta on?", "Where am I? Where are you? Where is he / she?", "Где я? Где ты? Где он / она?"),
+)
+
+#let front = [
+  #show table: set text(size: 9pt)
+  = Vajalik ja kasulik
+  #text(fill: muted)[Useful things · Полезное]
+  #v(4pt)
+  #vocab(useful)
+
+  = Küsisõnad
+  #text(fill: muted)[Question words · Вопросительные слова]
+  #v(4pt)
+  #vocab(questions)
+
+  = Näited küsisõnadega
+  #text(fill: muted)[Examples · Примеры]
+  #v(4pt)
+  #vocab(examples)
+]
+
+#show: book.with(
+  title: "Minu sõnad",
+  subtitle: "Слова уровня B1 по темам, с переводами",
+  front: front,
+  cover-image: "assets/minu-sonad-cover.jpg",
+)
 
 #let themes = json("../backend/eesti-trainer-backend/data/b1_vocabulary.json").themes
 #show table: set text(size: 9.5pt)

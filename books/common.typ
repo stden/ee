@@ -4,7 +4,7 @@
 #let muted = rgb("#5b6470")
 #let rule = rgb("#c9ced4")
 
-#let book(title: none, subtitle: none, body) = {
+#let book(title: none, subtitle: none, front: none, cover-image: none, body) = {
   set document(title: title, author: "ee.hara.center")
   set page(
     paper: "a5",
@@ -30,14 +30,24 @@
 
   page(numbering: none, footer: none)[
     #v(1fr)
-    #text(size: 11pt, weight: "bold", fill: accent)[EESTI KEEL · ee.hara.center]
-    #v(8pt)
-    #text(size: 30pt, weight: "bold")[#title]
-    #v(6pt)
-    #text(size: 13pt, fill: muted)[#subtitle]
+    #if cover-image != none [
+      #align(center)[#image(cover-image, width: 80%)]
+      #v(10pt)
+      #align(center)[#text(size: 13pt, fill: muted)[#subtitle]]
+    ] else [
+      #text(size: 11pt, weight: "bold", fill: accent)[EESTI KEEL · ee.hara.center]
+      #v(8pt)
+      #text(size: 30pt, weight: "bold")[#title]
+      #v(6pt)
+      #text(size: 13pt, fill: muted)[#subtitle]
+    ]
     #v(1fr)
   ]
 
+  if front != none {
+    front
+    pagebreak(weak: true)
+  }
   outline(title: [Содержание], depth: 1)
   body
 }
