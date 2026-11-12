@@ -4,11 +4,11 @@
 #let muted = rgb("#5b6470")
 #let rule = rgb("#c9ced4")
 
-#let book(title: none, subtitle: none, front: none, cover-image: none, body) = {
+#let book(title: none, subtitle: none, front: none, cover-image: none, margin: (x: 16mm, top: 18mm, bottom: 18mm), body) = {
   set document(title: title, author: "ee.hara.center")
   set page(
     paper: "a5",
-    margin: (x: 16mm, top: 18mm, bottom: 18mm),
+    margin: margin,
     numbering: "1",
     footer: context align(center, text(size: 9pt, fill: muted, counter(page).display())),
   )

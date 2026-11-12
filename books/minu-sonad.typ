@@ -129,6 +129,7 @@
   subtitle: "Слова уровня B1 по темам, с переводами",
   front: front,
   cover-image: "assets/minu-sonad-cover.jpg",
+  margin: (x: 10mm, top: 10mm, bottom: 10mm),
 )
 
 #let themes = json("../backend/eesti-trainer-backend/data/b1_vocabulary.json").themes
@@ -140,12 +141,12 @@
   text(fill: muted)[#theme.ru · #theme.en]
   v(4pt)
   let cells = ()
-  for (i, w) in theme.words.enumerate() {
-    cells += ([#(i + 1)], [#emoji.at(w.word, default: "")], [#w.word], [#w.en], [#w.ru])
+  for w in theme.words {
+    cells += ([#emoji.at(w.word, default: "")], [#w.word], [#w.en], [#w.ru])
   }
   text(size: 9.5pt, table(
-    columns: (9mm, 7mm, 1fr, 1fr, 1fr),
-    table.header([№], [], [Eesti], [English], [Русский]),
+    columns: (7mm, 1fr, 1fr, 1fr),
+    table.header([], [Eesti], [English], [Русский]),
     ..cells,
   ))
 }
