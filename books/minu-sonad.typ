@@ -94,15 +94,15 @@
 )
 
 #let examples = (
-  ("Kas sa oled programmeerija?", "Are you a programmer?", "Ты программист?"),
-  ("Kes sa oled?", "Who are you?", "Кто ты?"),
-  ("Kus sa elad?", "Where do you live?", "Где ты живёшь?"),
-  ("Kuidas sul läheb?", "How are you?", "Как у тебя дела?"),
-  ("Miks sa jood nii palju kohvi?", "Why do you drink so much coffee?", "Почему ты пьёшь столько кофе?"),
-  ("Kuhu sa lähed?", "Where are you going?", "Куда ты идёшь?"),
-  ("Kust sa tuled?", "Where are you coming from?", "Откуда ты?"),
-  ("Kellena sa töötad?", "As what do you work?", "Кем ты работаешь?"),
-  ("Kus ma olen? Kus sa oled? Kus ta on?", "Where am I? Where are you? Where is he / she?", "Где я? Где ты? Где он / она?"),
+  ("💻", "Kas sa oled programmeerija?", "Are you a programmer?", "Ты программист?"),
+  ("👋", "Kes sa oled?", "Who are you?", "Кто ты?"),
+  ("🏠", "Kus sa elad?", "Where do you live?", "Где ты живёшь?"),
+  ("😄", "Kuidas sul läheb?", "How are you?", "Как у тебя дела?"),
+  ("☕", "Miks sa jood nii palju kohvi?", "Why do you drink so much coffee?", "Почему ты пьёшь столько кофе?"),
+  ("🗺️", "Kuhu sa lähed?", "Where are you going?", "Куда ты идёшь?"),
+  ("🏁", "Kust sa tuled?", "Where are you coming from?", "Откуда ты?"),
+  ("💼", "Kellena sa töötad?", "As what do you work?", "Кем ты работаешь?"),
+  ("🔍", "Kus ma olen? Kus sa oled? Kus ta on?", "Where am I? Where are you? Where is he / she?", "Где я? Где ты? Где он / она?"),
 )
 
 #let front = [
@@ -120,7 +120,7 @@
   = Näited küsisõnadega
   #text(fill: muted)[Examples · Примеры]
   #v(4pt)
-  #vocab(examples)
+  #vocab-e(examples)
 ]
 
 #show: book.with(
