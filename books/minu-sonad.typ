@@ -1,11 +1,13 @@
 // Книга 2 из 3: слова уровня B1 по темам, читаются из b1_vocabulary.json.
 #import "common.typ": book, muted
+#let emoji = json("emoji.json")
 
 // Страницы из тетради за обложкой. Переводы, которых не было в тетради, добавлены по смыслу.
+// Эмодзи берутся из emoji.json по эстонской фразе.
 #let vocab(rows) = table(
-  columns: (1.2fr, 1fr, 1fr),
-  table.header([Eesti], [English], [Русский]),
-  ..rows.flatten().map(c => [#c]),
+  columns: (7mm, 1.2fr, 1fr, 1fr),
+  table.header([], [Eesti], [English], [Русский]),
+  ..rows.map(r => ([#emoji.at(r.at(0), default: "")], [#r.at(0)], [#r.at(1)], [#r.at(2)])).flatten(),
 )
 
 #let useful = (
@@ -133,7 +135,6 @@
 )
 
 #let themes = json("../backend/eesti-trainer-backend/data/b1_vocabulary.json").themes
-#let emoji = json("emoji.json")
 #show table: set text(size: 9.5pt)
 
 #for theme in themes {
