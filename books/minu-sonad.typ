@@ -18,6 +18,7 @@
   ("Head ööd!", "Good night!", "Спокойной ночи!"),
   ("Ja(h)", "Yes", "Да"),
   ("Ei", "No", "Нет"),
+  ("minu", "my", "мой / моя / моё / мои"),
   ("Olgu!", "OK!", "Ладно!"),
   ("Hea küll!", "Fine! All right!", "Хорошо, ладно!"),
   ("Palun!", "Please! You're welcome!", "Пожалуйста!"),
