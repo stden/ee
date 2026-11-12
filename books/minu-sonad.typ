@@ -62,28 +62,35 @@
   ("Kuulen", "Hear", "Слышу"),
 )
 
+// Таблица вопросительных слов: эмодзи, эстонское слово, английский и русский перевод.
+#let vocab-e(rows) = table(
+  columns: (7mm, 1.2fr, 1fr, 1fr),
+  table.header([], [Eesti], [English], [Русский]),
+  ..rows.flatten().map(c => [#c]),
+)
+
 #let questions = (
-  ("Kas?", "Question particle (yes/no)", "Ли? (вопросительная частица)"),
-  ("Kes?", "Who?", "Кто?"),
-  ("Mis?", "What?", "Что?"),
-  ("Kus?", "Where?", "Где?"),
-  ("Millal?", "When?", "Когда?"),
-  ("Kuidas?", "How?", "Как?"),
-  ("Miks?", "Why?", "Почему?"),
-  ("Kuhu?", "Where to?", "Куда?"),
-  ("Kust?", "From where?", "Откуда?"),
-  ("Kelle?", "Whose? Whom?", "Чей? Кого?"),
-  ("Kellel on?", "Who has?", "У кого есть?"),
-  ("Kellele?", "To whom?", "Кому?"),
-  ("Kellelt?", "From whom?", "От кого?"),
-  ("Mitu?", "How many?", "Сколько?"),
-  ("Kui palju?", "How much?", "Сколько?"),
-  ("Keda? / Mida?", "Whom? / What?", "Кого? / Что?"),
-  ("Missugune? / Milline?", "Which? What kind?", "Какой? Какого вида?"),
-  ("Kellest? / Millest?", "About whom? / About what?", "О ком? / О чём?"),
-  ("Kellena?", "As whom? As what?", "Кем? (в качестве кого)"),
-  ("Kelleks?", "To become whom?", "Кем стать?"),
-  ("Kellega?", "With whom?", "С кем?"),
+  ("❓", "Kas?", "Question particle (yes/no)", "Ли? (вопросительная частица)"),
+  ("🧑", "Kes?", "Who?", "Кто?"),
+  ("🤷", "Mis?", "What?", "Что?"),
+  ("📍", "Kus?", "Where?", "Где?"),
+  ("📅", "Millal?", "When?", "Когда?"),
+  ("🤔", "Kuidas?", "How?", "Как?"),
+  ("🤨", "Miks?", "Why?", "Почему?"),
+  ("👉", "Kuhu?", "Where to?", "Куда?"),
+  ("🚩", "Kust?", "From where?", "Откуда?"),
+  ("🙋", "Kelle?", "Whose? Whom?", "Чей? Кого?"),
+  ("🎒", "Kellel on?", "Who has?", "У кого есть?"),
+  ("🎁", "Kellele?", "To whom?", "Кому?"),
+  ("🤲", "Kellelt?", "From whom?", "От кого?"),
+  ("🔢", "Mitu?", "How many?", "Сколько?"),
+  ("🧮", "Kui palju?", "How much?", "Сколько?"),
+  ("🧐", "Keda? / Mida?", "Whom? / What?", "Кого? / Что?"),
+  ("🎨", "Missugune? / Milline?", "Which? What kind?", "Какой? Какого вида?"),
+  ("💬", "Kellest? / Millest?", "About whom? / About what?", "О ком? / О чём?"),
+  ("💼", "Kellena?", "As whom? As what?", "Кем? (в качестве кого)"),
+  ("🦋", "Kelleks?", "To become whom?", "Кем стать?"),
+  ("🤝", "Kellega?", "With whom?", "С кем?"),
 )
 
 #let examples = (
@@ -108,7 +115,7 @@
   = Küsisõnad
   #text(fill: muted)[Question words · Вопросительные слова]
   #v(4pt)
-  #vocab(questions)
+  #vocab-e(questions)
 
   = Näited küsisõnadega
   #text(fill: muted)[Examples · Примеры]
