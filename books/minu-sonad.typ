@@ -108,6 +108,33 @@
   ("🔍", "Kus ma olen? Kus sa oled? Kus ta on?", "Where am I? Where are you? Where is he / she?", "Где я? Где ты? Где он / она?"),
 )
 
+#let countries = table(
+  columns: (1.2fr, 1fr, 1fr, 1fr),
+  table.header([Maa], [Keel (näited)], [Elanik], [Elanikud]),
+  [Eesti], [eesti], [eestlane], [eestlased],
+  [Läti], [läti], [lätlane], [lätlased],
+  [Leedu], [leedu], [leedulane], [leedulased],
+  [Venemaa], [vene], [venelane], [venelased],
+  [Prantsusmaa], [prantsuse], [prantslane], [prantslased],
+  [Saksamaa], [saksa], [sakslane], [sakslased],
+  [Inglismaa], [inglise], [inglane], [inglased],
+  [Itaalia], [itaalia], [itaallane], [itaallased],
+  [Hispaania], [hispaania], [hispaanlane], [hispaanlased],
+  [Soome], [soome], [soomlane], [soomlased],
+  [Rootsi], [rootsi], [rootslane], [rootslased],
+  [Hiina], [hiina], [hiinlane], [hiinlased],
+  [Ameerika Ühendriigid (USA)], [inglise], [ameeriklane], [ameeriklased],
+  [Brasiilia], [portugali], [brasiillane], [brasiillased],
+  [Ukraina], [ukraina], [ukrainlane], [ukrainlased],
+  [Poola], [poola], [poolakas], [poolakad],
+  [Egiptus], [araabia], [egiptlane], [egiptlased],
+  [Nigeeria], [inglise], [nigeerlane], [nigeerlased],
+  [India], [hindi, inglise], [indialane], [indialased],
+  [Sri Lanka], [singali, tamili], [srilankalane], [srilankalased],
+  [Bangladesh], [bengali], [bangladeshlane], [bangladeshlased],
+  [Türgi], [türgi], [türklane], [türklased],
+)
+
 #let front = [
   #show table: set text(size: 9pt)
   = Vajalik ja kasulik
@@ -124,6 +151,14 @@
   #text(fill: muted)[Examples · Примеры]
   #v(4pt)
   #vocab-e(examples)
+
+  = Maad, rahvad ja keeled
+  #text(fill: muted)[Countries, peoples and languages · Страны, народы и языки]
+  #v(4pt)
+  #countries
+
+  *rahvas → rahvad* — a people → peoples · народ → народы \
+  *rahvus → rahvused* — nationality → nationalities · национальность → национальности
 ]
 
 #show: book.with(
