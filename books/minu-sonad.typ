@@ -124,6 +124,7 @@
 )
 
 #let themes = json("../backend/eesti-trainer-backend/data/b1_vocabulary.json").themes
+#let emoji = json("emoji.json")
 #show table: set text(size: 9.5pt)
 
 #for theme in themes {
@@ -132,11 +133,11 @@
   v(4pt)
   let cells = ()
   for (i, w) in theme.words.enumerate() {
-    cells += ([#(i + 1)], [#w.word], [#w.en], [#w.ru])
+    cells += ([#(i + 1)], [#emoji.at(w.word, default: "")], [#w.word], [#w.en], [#w.ru])
   }
   text(size: 9.5pt, table(
-    columns: (9mm, 1fr, 1fr, 1fr),
-    table.header([№], [Eesti], [English], [Русский]),
+    columns: (9mm, 7mm, 1fr, 1fr, 1fr),
+    table.header([№], [], [Eesti], [English], [Русский]),
     ..cells,
   ))
 }

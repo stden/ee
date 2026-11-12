@@ -12,7 +12,7 @@
     numbering: "1",
     footer: context align(center, text(size: 9pt, fill: muted, counter(page).display())),
   )
-  set text(font: "DejaVu Sans", size: 10.5pt, lang: "ru", fill: rgb("#1c2430"))
+  set text(font: ("DejaVu Sans", "Noto Color Emoji"), size: 10.5pt, lang: "ru", fill: rgb("#1c2430"))
   set par(leading: 0.7em)
   set table(stroke: 0.5pt + rule, inset: 3pt)
   show table: set text(size: 8pt)
