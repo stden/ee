@@ -1,0 +1,6146 @@
+[
+  {
+    "word": "Tere",
+    "en": "Hello",
+    "ru": "Привет",
+    "tr": "merhaba"
+  },
+  {
+    "word": "Aitäh",
+    "en": "Thank you",
+    "ru": "Спасибо",
+    "tr": "teşekkür ederim"
+  },
+  {
+    "word": "Palun",
+    "en": "Please",
+    "ru": "Пожалуйста",
+    "tr": "lütfen; rica ederim"
+  },
+  {
+    "word": "ma läksin",
+    "en": "I went (minema)",
+    "ru": "я пошёл (minema)",
+    "tr": "gittim (minema)"
+  },
+  {
+    "word": "ma sõin",
+    "en": "I ate (sööma)",
+    "ru": "я ел (sööma)",
+    "tr": "yedim (sööma)"
+  },
+  {
+    "word": "ma ostsin",
+    "en": "I bought (ostma)",
+    "ru": "я купил (ostma)",
+    "tr": "satın aldım (ostma)"
+  },
+  {
+    "word": "ma nägin",
+    "en": "I saw (nägema)",
+    "ru": "я видел (nägema)",
+    "tr": "gördüm (nägema)"
+  },
+  {
+    "word": "sa rääkisid",
+    "en": "you spoke (rääkima)",
+    "ru": "ты говорил (rääkima)",
+    "tr": "konuştun (rääkima)"
+  },
+  {
+    "word": "ta luges",
+    "en": "he/she read (lugema)",
+    "ru": "он/она читал(а) (lugema)",
+    "tr": "okudu (lugema)"
+  },
+  {
+    "word": "ta tuli",
+    "en": "he/she came (tulema)",
+    "ru": "он/она пришёл (-ла) (tulema)",
+    "tr": "geldi (tulema)"
+  },
+  {
+    "word": "ta oli",
+    "en": "he/she was (olema)",
+    "ru": "он/она был(а) (olema)",
+    "tr": "o … idi (olmak)"
+  },
+  {
+    "word": "me tegime",
+    "en": "we did (tegema)",
+    "ru": "мы делали (tegema)",
+    "tr": "yaptık (tegema)"
+  },
+  {
+    "word": "me jõime",
+    "en": "we drank (jooma)",
+    "ru": "мы пили (jooma)",
+    "tr": "içtik (jooma)"
+  },
+  {
+    "word": "me olime",
+    "en": "we were (olema)",
+    "ru": "мы были (olema)",
+    "tr": "biz … idik (olmak)"
+  },
+  {
+    "word": "nad elasid",
+    "en": "they lived (elama)",
+    "ru": "они жили (elama)",
+    "tr": "yaşadılar (elama)"
+  },
+  {
+    "word": "minu",
+    "en": "my",
+    "ru": "мой",
+    "tr": "benim"
+  },
+  {
+    "word": "nimi",
+    "en": "name",
+    "ru": "имя",
+    "tr": "ad; isim"
+  },
+  {
+    "word": "ja",
+    "en": "and",
+    "ru": "и",
+    "tr": "ve"
+  },
+  {
+    "word": "ma",
+    "en": "I",
+    "ru": "я",
+    "tr": "ben"
+  },
+  {
+    "word": "elan",
+    "en": "I live (elama)",
+    "ru": "я живу (elama)",
+    "tr": "yaşıyorum (elama)"
+  },
+  {
+    "word": "räägin",
+    "en": "I talk (rääkima)",
+    "ru": "я говорю (rääkima)",
+    "tr": "konuşuyorum (rääkima)"
+  },
+  {
+    "word": "teile",
+    "en": "to you (polite or plural)",
+    "ru": "вам",
+    "tr": "size"
+  },
+  {
+    "word": "oma",
+    "en": "own",
+    "ru": "свой",
+    "tr": "kendi"
+  },
+  {
+    "word": "perest",
+    "en": "about family (pere)",
+    "ru": "о семье (pere)",
+    "tr": "aile hakkında (pere)"
+  },
+  {
+    "word": "mul on",
+    "en": "I have",
+    "ru": "у меня есть",
+    "tr": "benim … var"
+  },
+  {
+    "word": "on",
+    "en": "is",
+    "ru": "есть (является)",
+    "tr": "…-dır; var"
+  },
+  {
+    "word": "ema",
+    "en": "mother",
+    "ru": "мама",
+    "tr": "anne"
+  },
+  {
+    "word": "isa",
+    "en": "father",
+    "ru": "папа",
+    "tr": "baba"
+  },
+  {
+    "word": "üks",
+    "en": "one",
+    "ru": "один",
+    "tr": "bir"
+  },
+  {
+    "word": "õde",
+    "en": "sister",
+    "ru": "сестра",
+    "tr": "kız kardeş"
+  },
+  {
+    "word": "töötab",
+    "en": "works (töötama)",
+    "ru": "работает (töötama)",
+    "tr": "çalışıyor (töötama)"
+  },
+  {
+    "word": "gümnaasiumis",
+    "en": "at the gymnasium (high school)",
+    "ru": "в гимназии",
+    "tr": "lisede"
+  },
+  {
+    "word": "inglise",
+    "en": "English",
+    "ru": "английский",
+    "tr": "İngilizce"
+  },
+  {
+    "word": "keele",
+    "en": "language (keel, genitive)",
+    "ru": "языка (keel, род. п.)",
+    "tr": "dilin (keel, tamlayan hâli)"
+  },
+  {
+    "word": "õpetaja",
+    "en": "teacher",
+    "ru": "учитель",
+    "tr": "öğretmen"
+  },
+  {
+    "word": "tema",
+    "en": "his / her",
+    "ru": "его / её",
+    "tr": "onun"
+  },
+  {
+    "word": "lossis",
+    "en": "in the castle (loss)",
+    "ru": "в замке (loss)",
+    "tr": "şatoda (loss)"
+  },
+  {
+    "word": "seal",
+    "en": "there",
+    "ru": "там",
+    "tr": "orada"
+  },
+  {
+    "word": "asub",
+    "en": "is located (asuma)",
+    "ru": "находится (asuma)",
+    "tr": "bulunuyor; yer alıyor (asuma)"
+  },
+  {
+    "word": "muuseum",
+    "en": "museum",
+    "ru": "музей",
+    "tr": "müze"
+  },
+  {
+    "word": "mu",
+    "en": "my (informal)",
+    "ru": "мой (разг.)",
+    "tr": "benim (kısa biçim)"
+  },
+  {
+    "word": "töötanud",
+    "en": "worked (töötama)",
+    "ru": "работал (töötama)",
+    "tr": "çalışmış (töötama)"
+  },
+  {
+    "word": "juba",
+    "en": "already",
+    "ru": "уже",
+    "tr": "zaten; çoktan"
+  },
+  {
+    "word": "aastat",
+    "en": "years (aasta)",
+    "ru": "лет (aasta)",
+    "tr": "yıl (süre bildirirken)"
+  },
+  {
+    "word": "nii et",
+    "en": "so",
+    "ru": "так что",
+    "tr": "bu yüzden; dolayısıyla"
+  },
+  {
+    "word": "ta",
+    "en": "he / she",
+    "ru": "он / она",
+    "tr": "o"
+  },
+  {
+    "word": "ise",
+    "en": "himself / herself",
+    "ru": "сам / сама",
+    "tr": "kendisi"
+  },
+  {
+    "word": "ka",
+    "en": "also",
+    "ru": "тоже",
+    "tr": "de; da; ayrıca"
+  },
+  {
+    "word": "nagu",
+    "en": "like",
+    "ru": "как",
+    "tr": "gibi"
+  },
+  {
+    "word": "muuseumieksponaat",
+    "en": "museum exhibit",
+    "ru": "музейный экспонат",
+    "tr": "müze sergi nesnesi"
+  },
+  {
+    "word": "õe",
+    "en": "sister's (õde)",
+    "ru": "сестры (õde, род. п.)",
+    "tr": "kız kardeşin (õde, tamlayan hâli)"
+  },
+  {
+    "word": "õppinud",
+    "en": "studied (õppima)",
+    "ru": "учился (õppima)",
+    "tr": "öğrenmiş; eğitim görmüş (õppima)"
+  },
+  {
+    "word": "psühholoogiat",
+    "en": "psychology",
+    "ru": "психологию",
+    "tr": "psikoloji; psikolojiyi"
+  },
+  {
+    "word": "aga",
+    "en": "but",
+    "ru": "но",
+    "tr": "ama; fakat"
+  },
+  {
+    "word": "praegu",
+    "en": "now",
+    "ru": "сейчас",
+    "tr": "şimdi; şu anda"
+  },
+  {
+    "word": "joogaõpetaja",
+    "en": "yoga teacher",
+    "ru": "учитель йоги",
+    "tr": "yoga öğretmeni"
+  },
+  {
+    "word": "olen",
+    "en": "I am (olema)",
+    "ru": "я есть (olema)",
+    "tr": "ben …-im (olmak)"
+  },
+  {
+    "word": "abielus",
+    "en": "married",
+    "ru": "женат / замужем",
+    "tr": "evli"
+  },
+  {
+    "word": "kes",
+    "en": "who",
+    "ru": "кто",
+    "tr": "kim"
+  },
+  {
+    "word": "on pärit",
+    "en": "is from",
+    "ru": "родом из",
+    "tr": "… kökenli; …-li"
+  },
+  {
+    "word": "meil on",
+    "en": "we have",
+    "ru": "у нас есть",
+    "tr": "bizim … var"
+  },
+  {
+    "word": "väike",
+    "en": "small",
+    "ru": "маленький",
+    "tr": "küçük"
+  },
+  {
+    "word": "armas",
+    "en": "dear / lovely",
+    "ru": "милый",
+    "tr": "sevgili; sevimli"
+  },
+  {
+    "word": "tütar",
+    "en": "daughter",
+    "ru": "дочь",
+    "tr": "kız evlat"
+  },
+  {
+    "word": "ei ole",
+    "en": "is not",
+    "ru": "не является / нет",
+    "tr": "değil; yok"
+  },
+  {
+    "word": "autot",
+    "en": "car (auto)",
+    "ru": "машину (auto)",
+    "tr": "araba; arabayı (auto)"
+  },
+  {
+    "word": "muidugi",
+    "en": "of course",
+    "ru": "конечно",
+    "tr": "elbette; tabii ki"
+  },
+  {
+    "word": "jalgrattad",
+    "en": "bicycles (jalgratas)",
+    "ru": "велосипеды (jalgratas)",
+    "tr": "bisikletler (jalgratas)"
+  },
+  {
+    "word": "nojah",
+    "en": "well, yes",
+    "ru": "ну да",
+    "tr": "evet, öyle; eh, evet"
+  },
+  {
+    "word": "eks",
+    "en": "surely; isn't it? (particle)",
+    "ru": "ведь; не так ли? (частица)",
+    "tr": "elbette; değil mi? (pekiştirme sözcüğü)"
+  },
+  {
+    "word": "ole",
+    "en": "be (form used in ei ole and eks ta ole)",
+    "ru": "быть, есть (форма в ei ole и eks ta ole)",
+    "tr": "olmak; ol (ei ole ve eks ta ole ifadelerinde)"
+  },
+  {
+    "word": "kuule",
+    "en": "listen!; hear (after ei)",
+    "ru": "слушай!; слышать (после ei)",
+    "tr": "dinle!; duymak (ei sonrasında)"
+  },
+  {
+    "word": "tunnen",
+    "en": "I know; I recognise",
+    "ru": "я знаю; я узнаю",
+    "tr": "tanıyorum; tanırım"
+  },
+  {
+    "word": "sind",
+    "en": "you (object)",
+    "ru": "тебя",
+    "tr": "seni"
+  },
+  {
+    "word": "sa",
+    "en": "you (singular, short form)",
+    "ru": "ты (краткая форма)",
+    "tr": "sen (kısa biçim)"
+  },
+  {
+    "word": "töötad",
+    "en": "you work",
+    "ru": "ты работаешь",
+    "tr": "çalışıyorsun"
+  },
+  {
+    "word": "selles",
+    "en": "in this; in that",
+    "ru": "в этом; в том",
+    "tr": "bunda; şunda; onda"
+  },
+  {
+    "word": "kõrges",
+    "en": "in a tall, high (building)",
+    "ru": "в высоком (доме)",
+    "tr": "yüksek (bir binada)"
+  },
+  {
+    "word": "hallis",
+    "en": "in a grey (building)",
+    "ru": "в сером (доме)",
+    "tr": "gri (bir binada)"
+  },
+  {
+    "word": "majas",
+    "en": "in a house; in a building",
+    "ru": "в доме; в здании",
+    "tr": "evde; binada"
+  },
+  {
+    "word": "mina",
+    "en": "I (full, emphatic form)",
+    "ru": "я (полная, ударная форма)",
+    "tr": "ben (tam, vurgulu biçim)"
+  },
+  {
+    "word": "küll",
+    "en": "indeed; certainly (emphasis)",
+    "ru": "уж; действительно (усилительная частица)",
+    "tr": "gerçekten; elbette (pekiştirme)"
+  },
+  {
+    "word": "ei",
+    "en": "not (verb negator)",
+    "ru": "не (отрицание глагола)",
+    "tr": "-ma/-me (fiillerde olumsuzluk eki)"
+  },
+  {
+    "word": "tunne",
+    "en": "know (a person); feel (after ei, from tundma)",
+    "ru": "знать (кого-то); чувствовать (после ei, от tundma)",
+    "tr": "tanımak; hissetmek (ei sonrasında, tundma)"
+  },
+  {
+    "word": "tööta",
+    "en": "work (after ei)",
+    "ru": "работать (после ei)",
+    "tr": "çalışmak (ei sonrasında)"
+  },
+  {
+    "word": "puhkusel",
+    "en": "on holiday; on leave",
+    "ru": "в отпуске",
+    "tr": "tatilde; izinde"
+  },
+  {
+    "word": "saame",
+    "en": "we get; we become",
+    "ru": "мы получаем; мы становимся",
+    "tr": "alıyoruz; oluyoruz"
+  },
+  {
+    "word": "siis",
+    "en": "then; in that case",
+    "ru": "тогда; в таком случае",
+    "tr": "sonra; o zaman"
+  },
+  {
+    "word": "tuttavaks",
+    "en": "acquainted (in saame tuttavaks)",
+    "ru": "знакомыми (в saame tuttavaks)",
+    "tr": "tanışmış; tanışma durumuna (saame tuttavaks ifadesinde)"
+  },
+  {
+    "word": "Mart",
+    "en": "Mart (male given name)",
+    "ru": "Март (мужское имя)",
+    "tr": "Mart (erkek adı)"
+  },
+  {
+    "word": "oo",
+    "en": "oh!",
+    "ru": "о!",
+    "tr": "aa!; ah!"
+  },
+  {
+    "word": "keda",
+    "en": "whom; who (object)",
+    "ru": "кого",
+    "tr": "kimi"
+  },
+  {
+    "word": "näen",
+    "en": "I see",
+    "ru": "я вижу",
+    "tr": "görüyorum"
+  },
+  {
+    "word": "kas",
+    "en": "whether; yes/no question particle",
+    "ru": "ли; вопросительная частица",
+    "tr": "mı; mi; mu; mü (soru sözcüğü)"
+  },
+  {
+    "word": "see",
+    "en": "this; that",
+    "ru": "это; этот; тот",
+    "tr": "bu; şu; o"
+  },
+  {
+    "word": "oled",
+    "en": "you are",
+    "ru": "ты есть; ты являешься",
+    "tr": "sen …-sin (olmak)"
+  },
+  {
+    "word": "sina",
+    "en": "you (singular, full form)",
+    "ru": "ты (полная форма)",
+    "tr": "sen (tam biçim)"
+  },
+  {
+    "word": "tea",
+    "en": "know (after ei)",
+    "ru": "знать (после ei)",
+    "tr": "bilmek (ei sonrasında)"
+  },
+  {
+    "word": "me",
+    "en": "we",
+    "ru": "мы",
+    "tr": "biz"
+  },
+  {
+    "word": "oleme",
+    "en": "we are",
+    "ru": "мы есть; мы являемся",
+    "tr": "biz …-iz (olmak)"
+  },
+  {
+    "word": "tuttavad",
+    "en": "acquainted; familiar (plural)",
+    "ru": "знакомые; знакомы",
+    "tr": "tanıdık; tanışık (çoğul)"
+  },
+  {
+    "word": "oi",
+    "en": "oh!; oops!",
+    "ru": "ой!",
+    "tr": "ay!; eyvah!"
+  },
+  {
+    "word": "vabandust",
+    "en": "sorry; excuse me",
+    "ru": "извините; прошу прощения",
+    "tr": "özür dilerim; affedersiniz"
+  },
+  {
+    "word": "nüüd",
+    "en": "now",
+    "ru": "теперь; сейчас",
+    "tr": "şimdi; artık"
+  },
+  {
+    "word": "et",
+    "en": "that (conjunction)",
+    "ru": "что (союз)",
+    "tr": "ki; diye (bağlaç)"
+  },
+  {
+    "word": "pole",
+    "en": "am/is/are not (ei ole)",
+    "ru": "не является; нет (сокращённое ei ole)",
+    "tr": "değil; yok (ei ole kısaltması)"
+  },
+  {
+    "word": "tõesti",
+    "en": "really; indeed",
+    "ru": "действительно; правда",
+    "tr": "gerçekten; hakikaten"
+  },
+  {
+    "word": "tule",
+    "en": "come!",
+    "ru": "приходи!",
+    "tr": "gel!"
+  },
+  {
+    "word": "mulle",
+    "en": "to me",
+    "ru": "мне",
+    "tr": "bana"
+  },
+  {
+    "word": "külla",
+    "en": "for a visit",
+    "ru": "в гости",
+    "tr": "misafirliğe; ziyarete"
+  },
+  {
+    "word": "mis",
+    "en": "what",
+    "ru": "что",
+    "tr": "ne"
+  },
+  {
+    "word": "räägid",
+    "en": "you speak; you are saying",
+    "ru": "ты говоришь",
+    "tr": "konuşuyorsun; söylüyorsun"
+  },
+  {
+    "word": "ikka",
+    "en": "still; nevertheless",
+    "ru": "всё ещё; по-прежнему; всё равно",
+    "tr": "hâlâ; yine de"
+  },
+  {
+    "word": "sul",
+    "en": "you (in sul on: you have)",
+    "ru": "у тебя (краткая форма sinul)",
+    "tr": "sende; senin (sul on: senin … var)"
+  },
+  {
+    "word": "vana",
+    "en": "old",
+    "ru": "старый",
+    "tr": "eski; yaşlı"
+  },
+  {
+    "word": "telefon",
+    "en": "telephone; phone",
+    "ru": "телефон",
+    "tr": "telefon"
+  },
+  {
+    "word": "mul",
+    "en": "I (in mul on: I have)",
+    "ru": "у меня (краткая форма minul)",
+    "tr": "bende; benim (mul on: benim … var)"
+  },
+  {
+    "word": "tutt-uus",
+    "en": "brand-new (source spelling; standard: tuttuus)",
+    "ru": "совершенно новый (в тексте с дефисом; нормативно: tuttuus)",
+    "tr": "yepyeni (kaynak yazımı tutt-uus; standart biçim tuttuus)"
+  },
+  {
+    "word": "sinu",
+    "en": "your; yours",
+    "ru": "твой; твоего",
+    "tr": "senin"
+  },
+  {
+    "word": "kõrvad",
+    "en": "ears",
+    "ru": "уши",
+    "tr": "kulaklar"
+  },
+  {
+    "word": "vist",
+    "en": "probably; apparently",
+    "ru": "наверное; видимо",
+    "tr": "galiba; muhtemelen"
+  },
+  {
+    "word": "vanad",
+    "en": "old (plural)",
+    "ru": "старые",
+    "tr": "eski; yaşlı (çoğul)"
+  },
+  {
+    "word": "pakun",
+    "en": "I offer",
+    "ru": "я предлагаю",
+    "tr": "teklif ediyorum; ikram ediyorum"
+  },
+  {
+    "word": "sulle",
+    "en": "to you (singular)",
+    "ru": "тебе",
+    "tr": "sana"
+  },
+  {
+    "word": "natuke",
+    "en": "a little; a bit",
+    "ru": "немного; чуть-чуть",
+    "tr": "biraz; azıcık"
+  },
+  {
+    "word": "kooki",
+    "en": "some cake (partitive of kook)",
+    "ru": "торта; пирога (часть; форма kook)",
+    "tr": "biraz pasta; biraz kek (kook, partitif)"
+  },
+  {
+    "word": "kui",
+    "en": "how (in kui palju); when; if",
+    "ru": "как (в kui palju); когда; если",
+    "tr": "ne kadar; ne zaman; eğer (bağlama göre)"
+  },
+  {
+    "word": "palju",
+    "en": "much; many; a lot",
+    "ru": "много",
+    "tr": "çok; birçok"
+  },
+  {
+    "word": "noh",
+    "en": "well (interjection)",
+    "ru": "ну (междометие)",
+    "tr": "eh; yani (ünlem)"
+  },
+  {
+    "word": "mitte",
+    "en": "not (before non-verbs: mitte kunagi, mitte mina)",
+    "ru": "не (не при глаголе: mitte kunagi, mitte mina)",
+    "tr": "değil; hayır (fiil dışındaki sözcükleri olumsuzlaştırır)"
+  },
+  {
+    "word": "liiga",
+    "en": "too; excessively",
+    "ru": "слишком",
+    "tr": "fazla; aşırı"
+  },
+  {
+    "word": "vähe",
+    "en": "little; few; not much",
+    "ru": "мало",
+    "tr": "az"
+  },
+  {
+    "word": "ära",
+    "en": "do not (prohibitive particle)",
+    "ru": "не (запрет)",
+    "tr": "yapma; etme (olumsuz emir sözcüğü)"
+  },
+  {
+    "word": "parem",
+    "en": "better",
+    "ru": "лучше",
+    "tr": "daha iyi"
+  },
+  {
+    "word": "paku",
+    "en": "offer!; in ära paku: do not offer",
+    "ru": "предлагай!; в ära paku: не предлагай",
+    "tr": "teklif et!; ikram et! (ära paku: teklif etme)"
+  },
+  {
+    "word": "suur",
+    "en": "big; large; great",
+    "ru": "большой",
+    "tr": "büyük"
+  },
+  {
+    "word": "koogisõber",
+    "en": "cake lover; fan of cake",
+    "ru": "любитель торта; любитель пирогов",
+    "tr": "pasta sever; kek sever"
+  },
+  {
+    "word": "pakkuma",
+    "en": "to offer (MA form)",
+    "ru": "предлагать (форма MA)",
+    "tr": "teklif etmek; ikram etmek (MA biçimi)"
+  },
+  {
+    "word": "pakkuda",
+    "en": "to offer (DA form)",
+    "ru": "предлагать (форма DA)",
+    "tr": "teklif etmek; ikram etmek (DA biçimi)"
+  },
+  {
+    "word": "tahad",
+    "en": "you want",
+    "ru": "ты хочешь",
+    "tr": "istiyorsun"
+  },
+  {
+    "word": "eks ta ole",
+    "en": "that's how it is; indeed",
+    "ru": "так оно и есть; ну да",
+    "tr": "öyle işte; gerçekten öyle"
+  },
+  {
+    "word": "saame tuttavaks",
+    "en": "let's get acquainted",
+    "ru": "давай(те) познакомимся",
+    "tr": "tanışalım"
+  },
+  {
+    "word": "ei tunne",
+    "en": "do not know; do not recognise",
+    "ru": "не знаю; не узнаю",
+    "tr": "tanımıyorum; tanıyamıyorum"
+  },
+  {
+    "word": "ei tööta",
+    "en": "do not work",
+    "ru": "не работаю",
+    "tr": "çalışmıyorum"
+  },
+  {
+    "word": "olen puhkusel",
+    "en": "I am on holiday; I am on leave",
+    "ru": "я в отпуске",
+    "tr": "tatildeyim; izindeyim"
+  },
+  {
+    "word": "ei tea",
+    "en": "do not know",
+    "ru": "не знаю",
+    "tr": "bilmiyorum"
+  },
+  {
+    "word": "tule külla",
+    "en": "come and visit",
+    "ru": "приходи в гости",
+    "tr": "ziyarete gel; misafirliğe gel"
+  },
+  {
+    "word": "tule mulle külla",
+    "en": "come and visit me",
+    "ru": "приходи ко мне в гости",
+    "tr": "beni ziyarete gel; bana misafirliğe gel"
+  },
+  {
+    "word": "ei kuule",
+    "en": "cannot hear",
+    "ru": "не слышу",
+    "tr": "duymuyorum; duyamıyorum"
+  },
+  {
+    "word": "kui palju",
+    "en": "how much; how many",
+    "ru": "сколько",
+    "tr": "ne kadar; kaç tane"
+  },
+  {
+    "word": "liiga palju",
+    "en": "too much; too many",
+    "ru": "слишком много",
+    "tr": "çok fazla"
+  },
+  {
+    "word": "liiga vähe",
+    "en": "too little; too few",
+    "ru": "слишком мало",
+    "tr": "çok az"
+  },
+  {
+    "word": "ära paku",
+    "en": "do not offer",
+    "ru": "не предлагай",
+    "tr": "teklif etme; ikram etme"
+  },
+  {
+    "word": "ära parem paku",
+    "en": "you'd better not offer",
+    "ru": "лучше не предлагай",
+    "tr": "en iyisi teklif etme; ikram etmesen daha iyi"
+  },
+  {
+    "word": "äia",
+    "en": "father-in-law's (äi)",
+    "ru": "тестя / свёкра (äi, род. п.)",
+    "tr": "kayınpederin (äi, tamlayan hâli)"
+  },
+  {
+    "word": "oa",
+    "en": "bean (uba, genitive)",
+    "ru": "боба / фасоли (uba, род. п.)",
+    "tr": "fasulyenin (uba, tamlayan hâli)"
+  },
+  {
+    "word": "aia",
+    "en": "garden's (aed)",
+    "ru": "сада (aed, род. п.)",
+    "tr": "bahçenin (aed, tamlayan hâli)"
+  },
+  {
+    "word": "õie",
+    "en": "flower's (õis)",
+    "ru": "цветка (õis, род. п.)",
+    "tr": "çiçeğin (õis, tamlayan hâli)"
+  },
+  {
+    "word": "au",
+    "en": "honour",
+    "ru": "честь",
+    "tr": "onur; şeref"
+  },
+  {
+    "word": "välimus",
+    "en": "appearance",
+    "ru": "внешность",
+    "tr": "dış görünüş"
+  },
+  {
+    "word": "välja nägema",
+    "en": "to look (like)",
+    "ru": "выглядеть",
+    "tr": "görünmek"
+  },
+  {
+    "word": "sarnanema",
+    "en": "to resemble",
+    "ru": "быть похожим",
+    "tr": "benzemek"
+  },
+  {
+    "word": "keskmist kasvu",
+    "en": "of medium height",
+    "ru": "среднего роста",
+    "tr": "orta boylu"
+  },
+  {
+    "word": "sale",
+    "en": "slim",
+    "ru": "стройный",
+    "tr": "ince yapılı"
+  },
+  {
+    "word": "lokkis",
+    "en": "curly",
+    "ru": "кудрявый",
+    "tr": "kıvırcık"
+  },
+  {
+    "word": "habe",
+    "en": "beard",
+    "ru": "борода",
+    "tr": "sakal"
+  },
+  {
+    "word": "iseloom",
+    "en": "character",
+    "ru": "характер",
+    "tr": "karakter"
+  },
+  {
+    "word": "kirjeldama",
+    "en": "to describe",
+    "ru": "описывать",
+    "tr": "betimlemek, tarif etmek"
+  },
+  {
+    "word": "käituma",
+    "en": "to behave",
+    "ru": "вести себя",
+    "tr": "davranmak"
+  },
+  {
+    "word": "aus",
+    "en": "honest",
+    "ru": "честный",
+    "tr": "dürüst"
+  },
+  {
+    "word": "kannatlik",
+    "en": "patient",
+    "ru": "терпеливый",
+    "tr": "sabırlı"
+  },
+  {
+    "word": "häbelik",
+    "en": "shy",
+    "ru": "застенчивый",
+    "tr": "utangaç"
+  },
+  {
+    "word": "seltskondlik",
+    "en": "sociable",
+    "ru": "общительный",
+    "tr": "sosyal, girişken"
+  },
+  {
+    "word": "enesekindel",
+    "en": "self-confident",
+    "ru": "уверенный в себе",
+    "tr": "kendine güvenen"
+  },
+  {
+    "word": "töökas",
+    "en": "hard-working",
+    "ru": "трудолюбивый",
+    "tr": "çalışkan"
+  },
+  {
+    "word": "helde",
+    "en": "generous",
+    "ru": "щедрый",
+    "tr": "cömert"
+  },
+  {
+    "word": "abivalmis",
+    "en": "helpful",
+    "ru": "отзывчивый",
+    "tr": "yardımsever"
+  },
+  {
+    "word": "usaldusväärne",
+    "en": "reliable; trustworthy",
+    "ru": "достоверный, надёжный; надёжный",
+    "tr": "güvenilir; itimat edilir"
+  },
+  {
+    "word": "täiskasvanu",
+    "en": "adult",
+    "ru": "взрослый",
+    "tr": "yetişkin"
+  },
+  {
+    "word": "teismeline",
+    "en": "teenager",
+    "ru": "подросток",
+    "tr": "ergen"
+  },
+  {
+    "word": "eakas",
+    "en": "elderly",
+    "ru": "пожилой",
+    "tr": "yaşlı"
+  },
+  {
+    "word": "lapsepõlv",
+    "en": "childhood",
+    "ru": "детство",
+    "tr": "çocukluk"
+  },
+  {
+    "word": "põlvkond",
+    "en": "generation",
+    "ru": "поколение",
+    "tr": "nesil, kuşak"
+  },
+  {
+    "word": "üles kasvama",
+    "en": "to grow up",
+    "ru": "вырасти",
+    "tr": "büyümek"
+  },
+  {
+    "word": "perekonnaseis",
+    "en": "marital status",
+    "ru": "семейное положение",
+    "tr": "medeni durum"
+  },
+  {
+    "word": "vallaline",
+    "en": "single, unmarried",
+    "ru": "холостой / незамужняя",
+    "tr": "bekâr"
+  },
+  {
+    "word": "abielluma",
+    "en": "to get married",
+    "ru": "вступить в брак",
+    "tr": "evlenmek"
+  },
+  {
+    "word": "lahutatud",
+    "en": "divorced",
+    "ru": "разведённый",
+    "tr": "boşanmış"
+  },
+  {
+    "word": "lesk",
+    "en": "widow, widower",
+    "ru": "вдова, вдовец",
+    "tr": "dul"
+  },
+  {
+    "word": "elukaaslane",
+    "en": "life partner",
+    "ru": "спутник жизни, партнёр",
+    "tr": "hayat arkadaşı"
+  },
+  {
+    "word": "vabaabielu",
+    "en": "common-law marriage",
+    "ru": "гражданский брак",
+    "tr": "nikâhsız birliktelik"
+  },
+  {
+    "word": "lahku minema",
+    "en": "to break up, separate",
+    "ru": "расстаться",
+    "tr": "ayrılmak"
+  },
+  {
+    "word": "sugulane",
+    "en": "relative",
+    "ru": "родственник",
+    "tr": "akraba"
+  },
+  {
+    "word": "nõbu",
+    "en": "cousin",
+    "ru": "двоюродный брат / сестра",
+    "tr": "kuzen"
+  },
+  {
+    "word": "ämm",
+    "en": "mother-in-law",
+    "ru": "свекровь, тёща",
+    "tr": "kayınvalide"
+  },
+  {
+    "word": "äi",
+    "en": "father-in-law",
+    "ru": "свёкор, тесть",
+    "tr": "kayınpeder"
+  },
+  {
+    "word": "väimees",
+    "en": "son-in-law",
+    "ru": "зять",
+    "tr": "damat"
+  },
+  {
+    "word": "kasuema",
+    "en": "stepmother",
+    "ru": "мачеха",
+    "tr": "üvey anne"
+  },
+  {
+    "word": "kasvatama",
+    "en": "to raise, bring up",
+    "ru": "воспитывать",
+    "tr": "çocuk yetiştirmek"
+  },
+  {
+    "word": "hoolitsema",
+    "en": "to take care of",
+    "ru": "заботиться",
+    "tr": "bakmak, ilgilenmek"
+  },
+  {
+    "word": "läbi saama",
+    "en": "to get along",
+    "ru": "ладить",
+    "tr": "iyi geçinmek"
+  },
+  {
+    "word": "tülitsema",
+    "en": "to quarrel",
+    "ru": "ссориться",
+    "tr": "kavga etmek, tartışmak"
+  },
+  {
+    "word": "elulugu",
+    "en": "biography",
+    "ru": "биография",
+    "tr": "yaşam öyküsü, biyografi"
+  },
+  {
+    "word": "päritolu",
+    "en": "origin",
+    "ru": "происхождение",
+    "tr": "köken"
+  },
+  {
+    "word": "kodakondsus",
+    "en": "citizenship",
+    "ru": "гражданство",
+    "tr": "vatandaşlık"
+  },
+  {
+    "word": "mälestus",
+    "en": "memory, recollection",
+    "ru": "воспоминание",
+    "tr": "anı"
+  },
+  {
+    "word": "sündmus",
+    "en": "event",
+    "ru": "событие",
+    "tr": "olay"
+  },
+  {
+    "word": "pensionile jääma",
+    "en": "to retire",
+    "ru": "выйти на пенсию; выходить на пенсию",
+    "tr": "emekli olmak"
+  },
+  {
+    "word": "eluase",
+    "en": "housing, dwelling",
+    "ru": "жильё",
+    "tr": "konut"
+  },
+  {
+    "word": "kortermaja",
+    "en": "apartment building",
+    "ru": "многоквартирный дом",
+    "tr": "apartman"
+  },
+  {
+    "word": "eramu",
+    "en": "detached house",
+    "ru": "частный дом",
+    "tr": "müstakil ev"
+  },
+  {
+    "word": "ridaelamu",
+    "en": "terraced house",
+    "ru": "таунхаус, рядный дом",
+    "tr": "bitişik nizam ev"
+  },
+  {
+    "word": "trepikoda",
+    "en": "stairwell",
+    "ru": "подъезд, лестничная клетка",
+    "tr": "apartman girişi, merdiven boşluğu"
+  },
+  {
+    "word": "pööning",
+    "en": "attic",
+    "ru": "чердак",
+    "tr": "çatı katı"
+  },
+  {
+    "word": "panipaik",
+    "en": "storage room",
+    "ru": "кладовая",
+    "tr": "depo odası"
+  },
+  {
+    "word": "planeering",
+    "en": "layout, floor plan",
+    "ru": "планировка",
+    "tr": "yerleşim planı"
+  },
+  {
+    "word": "asukoht",
+    "en": "location",
+    "ru": "местоположение",
+    "tr": "konum"
+  },
+  {
+    "word": "seisukord",
+    "en": "condition",
+    "ru": "состояние",
+    "tr": "durum"
+  },
+  {
+    "word": "avar",
+    "en": "roomy, loose; spacious",
+    "ru": "просторный",
+    "tr": "geniş; ferah; bol"
+  },
+  {
+    "word": "hubane",
+    "en": "cosy",
+    "ru": "уютный",
+    "tr": "rahat, sıcak bir ortamı olan"
+  },
+  {
+    "word": "möbleeritud",
+    "en": "furnished",
+    "ru": "меблированный",
+    "tr": "eşyalı"
+  },
+  {
+    "word": "renoveeritud",
+    "en": "renovated",
+    "ru": "отремонтированный",
+    "tr": "yenilenmiş, tadilat yapılmış"
+  },
+  {
+    "word": "niiske",
+    "en": "damp; damp, humid",
+    "ru": "влажный, сырой; сырой, влажный",
+    "tr": "nemli; rutubetli"
+  },
+  {
+    "word": "sisustus",
+    "en": "furnishings, interior",
+    "ru": "обстановка, интерьер",
+    "tr": "ev eşyaları, iç dekorasyon"
+  },
+  {
+    "word": "sisustama",
+    "en": "to furnish",
+    "ru": "обставлять",
+    "tr": "mobilyalarla döşemek"
+  },
+  {
+    "word": "riidekapp",
+    "en": "wardrobe",
+    "ru": "платяной шкаф",
+    "tr": "gardırop"
+  },
+  {
+    "word": "kodumasin",
+    "en": "household appliance",
+    "ru": "бытовой прибор",
+    "tr": "ev aleti"
+  },
+  {
+    "word": "nõudepesumasin",
+    "en": "dishwasher",
+    "ru": "посудомоечная машина",
+    "tr": "bulaşık makinesi"
+  },
+  {
+    "word": "tolmuimeja",
+    "en": "vacuum cleaner",
+    "ru": "пылесос",
+    "tr": "elektrikli süpürge"
+  },
+  {
+    "word": "üürima",
+    "en": "to rent",
+    "ru": "снимать, арендовать",
+    "tr": "kiralamak"
+  },
+  {
+    "word": "välja üürima",
+    "en": "to rent out",
+    "ru": "сдавать в аренду",
+    "tr": "kiraya vermek"
+  },
+  {
+    "word": "üür",
+    "en": "rent",
+    "ru": "арендная плата",
+    "tr": "kira"
+  },
+  {
+    "word": "üürnik",
+    "en": "tenant",
+    "ru": "квартиросъёмщик, арендатор",
+    "tr": "kiracı"
+  },
+  {
+    "word": "üürileandja",
+    "en": "landlord",
+    "ru": "арендодатель",
+    "tr": "ev sahibi, kiraya veren"
+  },
+  {
+    "word": "üürileping",
+    "en": "tenancy agreement",
+    "ru": "договор аренды",
+    "tr": "kira sözleşmesi"
+  },
+  {
+    "word": "tagatisraha",
+    "en": "security deposit",
+    "ru": "залог (депозит при аренде)",
+    "tr": "depozito"
+  },
+  {
+    "word": "kinnisvara",
+    "en": "real estate",
+    "ru": "недвижимость",
+    "tr": "gayrimenkul"
+  },
+  {
+    "word": "kinnisvaramaakler",
+    "en": "estate agent",
+    "ru": "риелтор",
+    "tr": "emlakçı"
+  },
+  {
+    "word": "lepingut sõlmima",
+    "en": "to conclude a contract",
+    "ru": "заключать договор",
+    "tr": "sözleşme yapmak"
+  },
+  {
+    "word": "sisse kolima",
+    "en": "to move in",
+    "ru": "въезжать",
+    "tr": "yeni eve taşınmak"
+  },
+  {
+    "word": "kodulaen",
+    "en": "mortgage, home loan",
+    "ru": "ипотека",
+    "tr": "konut kredisi"
+  },
+  {
+    "word": "kommunaalkulud",
+    "en": "utility costs",
+    "ru": "коммунальные расходы",
+    "tr": "elektrik, su ve ısınma giderleri"
+  },
+  {
+    "word": "küte",
+    "en": "heating",
+    "ru": "отопление",
+    "tr": "ısıtma"
+  },
+  {
+    "word": "arvet tasuma",
+    "en": "to pay a bill",
+    "ru": "оплачивать счёт",
+    "tr": "fatura ödemek"
+  },
+  {
+    "word": "näit",
+    "en": "meter reading",
+    "ru": "показание счётчика",
+    "tr": "sayaç değeri"
+  },
+  {
+    "word": "korteriühistu",
+    "en": "apartment association",
+    "ru": "квартирное товарищество",
+    "tr": "kat malikleri birliği"
+  },
+  {
+    "word": "remontima",
+    "en": "to renovate, to repair",
+    "ru": "ремонтировать",
+    "tr": "tadilat yapmak, onarmak"
+  },
+  {
+    "word": "parandama",
+    "en": "to fix; to repair",
+    "ru": "чинить",
+    "tr": "onarmak; tamir etmek"
+  },
+  {
+    "word": "katki minema",
+    "en": "to break down",
+    "ru": "ломаться",
+    "tr": "bozulmak"
+  },
+  {
+    "word": "lekkima",
+    "en": "to leak",
+    "ru": "протекать",
+    "tr": "sızdırmak"
+  },
+  {
+    "word": "torumees",
+    "en": "plumber",
+    "ru": "сантехник",
+    "tr": "su tesisatçısı"
+  },
+  {
+    "word": "paigaldama",
+    "en": "to install",
+    "ru": "устанавливать",
+    "tr": "kurmak, monte etmek"
+  },
+  {
+    "word": "müra",
+    "en": "noise",
+    "ru": "шум",
+    "tr": "gürültü"
+  },
+  {
+    "word": "kaebama",
+    "en": "to complain",
+    "ru": "жаловаться",
+    "tr": "şikâyet etmek"
+  },
+  {
+    "word": "öörahu",
+    "en": "night-time quiet",
+    "ru": "ночная тишина",
+    "tr": "gece sessizliği"
+  },
+  {
+    "word": "kodukord",
+    "en": "house rules",
+    "ru": "правила внутреннего распорядка",
+    "tr": "bina kuralları"
+  },
+  {
+    "word": "päevakava",
+    "en": "daily schedule",
+    "ru": "распорядок дня",
+    "tr": "günlük program"
+  },
+  {
+    "word": "harjumus",
+    "en": "habit",
+    "ru": "привычка",
+    "tr": "alışkanlık"
+  },
+  {
+    "word": "äratuskell",
+    "en": "alarm clock",
+    "ru": "будильник",
+    "tr": "çalar saat"
+  },
+  {
+    "word": "unine",
+    "en": "sleepy",
+    "ru": "сонный",
+    "tr": "uykulu"
+  },
+  {
+    "word": "kiirustama",
+    "en": "to hurry",
+    "ru": "спешить",
+    "tr": "acele etmek"
+  },
+  {
+    "word": "hiljaks jääma",
+    "en": "to be late",
+    "ru": "опаздывать",
+    "tr": "geç kalmak"
+  },
+  {
+    "word": "jõudma",
+    "en": "to make it in time",
+    "ru": "успевать",
+    "tr": "zamanında yetişmek"
+  },
+  {
+    "word": "lõõgastuma",
+    "en": "to relax",
+    "ru": "расслабляться",
+    "tr": "rahatlamak"
+  },
+  {
+    "word": "igapäevane",
+    "en": "everyday, daily",
+    "ru": "повседневный",
+    "tr": "günlük, gündelik"
+  },
+  {
+    "word": "hommikuti",
+    "en": "in the mornings",
+    "ru": "по утрам",
+    "tr": "sabahları"
+  },
+  {
+    "word": "majapidamine",
+    "en": "housekeeping",
+    "ru": "домашнее хозяйство",
+    "tr": "ev işleri"
+  },
+  {
+    "word": "kohustus",
+    "en": "duty, obligation; obligation",
+    "ru": "обязанность",
+    "tr": "görev; yükümlülük"
+  },
+  {
+    "word": "koristama",
+    "en": "to clean, to tidy up",
+    "ru": "убирать",
+    "tr": "temizlik yapmak, ortalığı toplamak"
+  },
+  {
+    "word": "tolmu võtma",
+    "en": "to dust",
+    "ru": "вытирать пыль",
+    "tr": "toz almak"
+  },
+  {
+    "word": "pesumasin",
+    "en": "washing machine",
+    "ru": "стиральная машина",
+    "tr": "çamaşır makinesi"
+  },
+  {
+    "word": "triikima",
+    "en": "to iron",
+    "ru": "гладить",
+    "tr": "ütü yapmak"
+  },
+  {
+    "word": "nõusid pesema",
+    "en": "to wash the dishes",
+    "ru": "мыть посуду",
+    "tr": "bulaşık yıkamak"
+  },
+  {
+    "word": "prügi välja viima",
+    "en": "to take out the rubbish",
+    "ru": "выносить мусор",
+    "tr": "çöpü dışarı çıkarmak"
+  },
+  {
+    "word": "sisseoste tegema",
+    "en": "to do the shopping",
+    "ru": "делать покупки",
+    "tr": "alışveriş yapmak"
+  },
+  {
+    "word": "ajakava",
+    "en": "schedule, timetable",
+    "ru": "расписание",
+    "tr": "zaman çizelgesi, program"
+  },
+  {
+    "word": "tähtaeg",
+    "en": "deadline",
+    "ru": "срок; срок сдачи",
+    "tr": "son tarih; teslim tarihi"
+  },
+  {
+    "word": "ajavahemik",
+    "en": "period of time",
+    "ru": "промежуток времени",
+    "tr": "zaman aralığı"
+  },
+  {
+    "word": "ööpäev",
+    "en": "24 hours, day and night",
+    "ru": "сутки",
+    "tr": "yirmi dört saat, bir tam gün"
+  },
+  {
+    "word": "keskpäev",
+    "en": "noon",
+    "ru": "полдень",
+    "tr": "öğle"
+  },
+  {
+    "word": "õhtupoolik",
+    "en": "afternoon",
+    "ru": "вторая половина дня",
+    "tr": "öğleden sonra"
+  },
+  {
+    "word": "kestma",
+    "en": "to last",
+    "ru": "длиться",
+    "tr": "sürmek"
+  },
+  {
+    "word": "mööduma",
+    "en": "to pass (of time)",
+    "ru": "проходить (о времени)",
+    "tr": "geçmek (zaman)"
+  },
+  {
+    "word": "veetma",
+    "en": "to spend (time)",
+    "ru": "проводить (время)",
+    "tr": "vakit geçirmek"
+  },
+  {
+    "word": "edasi lükkama",
+    "en": "to postpone",
+    "ru": "откладывать",
+    "tr": "ertelemek"
+  },
+  {
+    "word": "ära jätma",
+    "en": "to cancel",
+    "ru": "отменять",
+    "tr": "iptal etmek"
+  },
+  {
+    "word": "kokku leppima",
+    "en": "to agree on; to agree on, to arrange",
+    "ru": "договариваться",
+    "tr": "anlaşmak; kararlaştırmak"
+  },
+  {
+    "word": "täpne",
+    "en": "punctual, precise",
+    "ru": "точный",
+    "tr": "dakik, kesin"
+  },
+  {
+    "word": "õigel ajal",
+    "en": "on time",
+    "ru": "вовремя",
+    "tr": "zamanında"
+  },
+  {
+    "word": "varajane",
+    "en": "early",
+    "ru": "ранний",
+    "tr": "erken"
+  },
+  {
+    "word": "hiline",
+    "en": "late",
+    "ru": "поздний",
+    "tr": "geç"
+  },
+  {
+    "word": "ajutine",
+    "en": "temporary",
+    "ru": "временный",
+    "tr": "geçici"
+  },
+  {
+    "word": "praegune",
+    "en": "current",
+    "ru": "нынешний",
+    "tr": "şimdiki, mevcut"
+  },
+  {
+    "word": "argipäev",
+    "en": "weekday",
+    "ru": "будний день",
+    "tr": "hafta içi günü"
+  },
+  {
+    "word": "riigipüha",
+    "en": "public holiday",
+    "ru": "государственный праздник",
+    "tr": "resmî tatil"
+  },
+  {
+    "word": "tähtpäev",
+    "en": "anniversary, special date; special day, anniversary",
+    "ru": "знаменательная дата; памятная дата",
+    "tr": "yıl dönümü; özel gün"
+  },
+  {
+    "word": "aastakümme",
+    "en": "decade",
+    "ru": "десятилетие",
+    "tr": "on yıl"
+  },
+  {
+    "word": "kord nädalas",
+    "en": "once a week",
+    "ru": "раз в неделю",
+    "tr": "haftada bir"
+  },
+  {
+    "word": "igakuine",
+    "en": "monthly",
+    "ru": "ежемесячный",
+    "tr": "aylık, her ay yapılan"
+  },
+  {
+    "word": "iga-aastane",
+    "en": "annual",
+    "ru": "ежегодный",
+    "tr": "yıllık, her yıl yapılan"
+  },
+  {
+    "word": "regulaarselt",
+    "en": "regularly",
+    "ru": "регулярно",
+    "tr": "düzenli olarak"
+  },
+  {
+    "word": "aeg-ajalt",
+    "en": "from time to time",
+    "ru": "время от времени",
+    "tr": "zaman zaman"
+  },
+  {
+    "word": "hiljuti",
+    "en": "recently",
+    "ru": "недавно",
+    "tr": "geçenlerde, yakın zamanda"
+  },
+  {
+    "word": "edaspidi",
+    "en": "from now on",
+    "ru": "впредь",
+    "tr": "bundan böyle"
+  },
+  {
+    "word": "harrastus",
+    "en": "hobby",
+    "ru": "увлечение",
+    "tr": "hobi"
+  },
+  {
+    "word": "meelelahutus",
+    "en": "entertainment",
+    "ru": "развлечение",
+    "tr": "eğlence"
+  },
+  {
+    "word": "huviring",
+    "en": "hobby club",
+    "ru": "кружок",
+    "tr": "hobi kulübü"
+  },
+  {
+    "word": "üritus",
+    "en": "event",
+    "ru": "мероприятие",
+    "tr": "etkinlik"
+  },
+  {
+    "word": "tegelema",
+    "en": "to be engaged in",
+    "ru": "заниматься",
+    "tr": "uğraşmak"
+  },
+  {
+    "word": "huvi tundma",
+    "en": "to be interested in",
+    "ru": "интересоваться",
+    "tr": "ilgi duymak"
+  },
+  {
+    "word": "osalema",
+    "en": "to take part",
+    "ru": "участвовать",
+    "tr": "katılmak"
+  },
+  {
+    "word": "treenima",
+    "en": "to train",
+    "ru": "тренироваться",
+    "tr": "antrenman yapmak"
+  },
+  {
+    "word": "võistlus",
+    "en": "competition",
+    "ru": "соревнование",
+    "tr": "yarışma"
+  },
+  {
+    "word": "võistkond",
+    "en": "team (sports)",
+    "ru": "команда (спортивная)",
+    "tr": "spor takımı"
+  },
+  {
+    "word": "spordiala",
+    "en": "sport (discipline)",
+    "ru": "вид спорта",
+    "tr": "spor dalı"
+  },
+  {
+    "word": "võitma",
+    "en": "to win",
+    "ru": "побеждать",
+    "tr": "kazanmak"
+  },
+  {
+    "word": "kaotama",
+    "en": "to lose",
+    "ru": "проигрывать",
+    "tr": "kaybetmek"
+  },
+  {
+    "word": "kaasa elama",
+    "en": "to root for (a team)",
+    "ru": "болеть (за команду)",
+    "tr": "takımını desteklemek"
+  },
+  {
+    "word": "matkama",
+    "en": "to hike",
+    "ru": "ходить в поход",
+    "tr": "doğa yürüyüşüne çıkmak"
+  },
+  {
+    "word": "esinema",
+    "en": "to perform",
+    "ru": "выступать",
+    "tr": "sahneye çıkmak, gösteri yapmak"
+  },
+  {
+    "word": "pilli mängima",
+    "en": "to play an instrument",
+    "ru": "играть на инструменте",
+    "tr": "müzik aleti çalmak"
+  },
+  {
+    "word": "koor",
+    "en": "choir",
+    "ru": "хор",
+    "tr": "koro"
+  },
+  {
+    "word": "laulupidu",
+    "en": "song festival",
+    "ru": "певческий праздник",
+    "tr": "şarkı festivali"
+  },
+  {
+    "word": "publik",
+    "en": "audience",
+    "ru": "публика",
+    "tr": "seyirciler"
+  },
+  {
+    "word": "dokumentaalfilm",
+    "en": "documentary",
+    "ru": "документальный фильм",
+    "tr": "belgesel"
+  },
+  {
+    "word": "põnevik",
+    "en": "thriller",
+    "ru": "триллер",
+    "tr": "gerilim filmi"
+  },
+  {
+    "word": "seriaal",
+    "en": "TV series",
+    "ru": "сериал",
+    "tr": "dizi"
+  },
+  {
+    "word": "etendus",
+    "en": "performance (stage)",
+    "ru": "спектакль",
+    "tr": "tiyatro gösterisi, oyun"
+  },
+  {
+    "word": "näitleja",
+    "en": "actor",
+    "ru": "актёр",
+    "tr": "oyuncu"
+  },
+  {
+    "word": "kirjanik",
+    "en": "writer",
+    "ru": "писатель",
+    "tr": "yazar"
+  },
+  {
+    "word": "romaan",
+    "en": "novel",
+    "ru": "роман",
+    "tr": "roman"
+  },
+  {
+    "word": "luuletus",
+    "en": "poem",
+    "ru": "стихотворение",
+    "tr": "şiir"
+  },
+  {
+    "word": "peategelane",
+    "en": "main character",
+    "ru": "главный герой",
+    "tr": "başkarakter"
+  },
+  {
+    "word": "tähistama",
+    "en": "to celebrate",
+    "ru": "отмечать (праздник); праздновать",
+    "tr": "kutlamak"
+  },
+  {
+    "word": "traditsioon",
+    "en": "tradition",
+    "ru": "традиция",
+    "tr": "gelenek"
+  },
+  {
+    "word": "kutse",
+    "en": "invitation",
+    "ru": "приглашение",
+    "tr": "davet"
+  },
+  {
+    "word": "külla minema",
+    "en": "to go visiting",
+    "ru": "идти в гости",
+    "tr": "misafirliğe gitmek"
+  },
+  {
+    "word": "puhkepäev",
+    "en": "day off",
+    "ru": "выходной день",
+    "tr": "izin günü, tatil günü"
+  },
+  {
+    "word": "väljasõit",
+    "en": "outing",
+    "ru": "вылазка, выезд",
+    "tr": "gezi"
+  },
+  {
+    "word": "suvila",
+    "en": "summer cottage",
+    "ru": "дача",
+    "tr": "yazlık ev"
+  },
+  {
+    "word": "grillima",
+    "en": "to grill",
+    "ru": "жарить на гриле",
+    "tr": "ızgarada pişirmek"
+  },
+  {
+    "word": "seenel käima",
+    "en": "to go mushrooming",
+    "ru": "ходить за грибами",
+    "tr": "mantar toplamaya gitmek"
+  },
+  {
+    "word": "lauamäng",
+    "en": "board game",
+    "ru": "настольная игра",
+    "tr": "kutu oyunu"
+  },
+  {
+    "word": "käsitöö",
+    "en": "handicraft",
+    "ru": "рукоделие",
+    "tr": "el işi"
+  },
+  {
+    "word": "pildistama",
+    "en": "to take photos",
+    "ru": "фотографировать",
+    "tr": "fotoğraf çekmek"
+  },
+  {
+    "word": "näitus",
+    "en": "exhibition",
+    "ru": "выставка",
+    "tr": "sergi"
+  },
+  {
+    "word": "nautima",
+    "en": "to enjoy",
+    "ru": "наслаждаться",
+    "tr": "keyfini çıkarmak"
+  },
+  {
+    "word": "põnev",
+    "en": "exciting",
+    "ru": "захватывающий",
+    "tr": "heyecan verici, sürükleyici"
+  },
+  {
+    "word": "andekas",
+    "en": "talented",
+    "ru": "одарённый; талантливый",
+    "tr": "yetenekli"
+  },
+  {
+    "word": "loominguline",
+    "en": "creative",
+    "ru": "творческий",
+    "tr": "yaratıcı"
+  },
+  {
+    "word": "edasi-tagasipilet",
+    "en": "return ticket",
+    "ru": "билет туда и обратно",
+    "tr": "gidiş dönüş bileti"
+  },
+  {
+    "word": "piletikassa",
+    "en": "ticket office",
+    "ru": "билетная касса",
+    "tr": "bilet gişesi"
+  },
+  {
+    "word": "soodustus",
+    "en": "concession, discount",
+    "ru": "льгота, скидка",
+    "tr": "indirim, ayrıcalık"
+  },
+  {
+    "word": "kehtiv",
+    "en": "valid",
+    "ru": "действительный",
+    "tr": "geçerli"
+  },
+  {
+    "word": "broneerima",
+    "en": "to book",
+    "ru": "бронировать",
+    "tr": "rezervasyon yapmak"
+  },
+  {
+    "word": "tühistama",
+    "en": "to cancel",
+    "ru": "отменять",
+    "tr": "iptal etmek"
+  },
+  {
+    "word": "sõiduplaan",
+    "en": "timetable",
+    "ru": "расписание",
+    "tr": "sefer saatleri"
+  },
+  {
+    "word": "lõpp-peatus",
+    "en": "terminus",
+    "ru": "конечная остановка",
+    "tr": "son durak"
+  },
+  {
+    "word": "perroon",
+    "en": "platform",
+    "ru": "перрон",
+    "tr": "peron"
+  },
+  {
+    "word": "reisija",
+    "en": "passenger",
+    "ru": "пассажир",
+    "tr": "yolcu"
+  },
+  {
+    "word": "väljuma",
+    "en": "to depart",
+    "ru": "отправляться",
+    "tr": "hareket etmek, yola çıkmak"
+  },
+  {
+    "word": "hilinema",
+    "en": "to be late",
+    "ru": "опаздывать",
+    "tr": "gecikmek"
+  },
+  {
+    "word": "ümber istuma",
+    "en": "to change (trains, buses)",
+    "ru": "пересаживаться",
+    "tr": "aktarma yapmak"
+  },
+  {
+    "word": "maha jääma",
+    "en": "to miss (a bus, train)",
+    "ru": "не успеть на (автобус, поезд)",
+    "tr": "otobüsü veya treni kaçırmak"
+  },
+  {
+    "word": "lend",
+    "en": "flight",
+    "ru": "полёт, авиарейс",
+    "tr": "uçuş"
+  },
+  {
+    "word": "pardakaart",
+    "en": "boarding pass",
+    "ru": "посадочный талон",
+    "tr": "biniş kartı"
+  },
+  {
+    "word": "käsipagas",
+    "en": "hand luggage",
+    "ru": "ручная кладь",
+    "tr": "el bagajı"
+  },
+  {
+    "word": "sihtkoht",
+    "en": "destination",
+    "ru": "пункт назначения",
+    "tr": "varış noktası"
+  },
+  {
+    "word": "maanduma",
+    "en": "to land",
+    "ru": "приземляться",
+    "tr": "iniş yapmak"
+  },
+  {
+    "word": "õhku tõusma",
+    "en": "to take off",
+    "ru": "взлетать",
+    "tr": "havalanmak"
+  },
+  {
+    "word": "majutus",
+    "en": "accommodation",
+    "ru": "проживание",
+    "tr": "konaklama"
+  },
+  {
+    "word": "vastuvõtt",
+    "en": "appointment (with a doctor); reception; reception (hours)",
+    "ru": "приём; приём (у врача); ресепшен",
+    "tr": "doktor randevusu; resepsiyon; kabul saatleri"
+  },
+  {
+    "word": "ööbima",
+    "en": "to stay overnight",
+    "ru": "ночевать",
+    "tr": "gecelemek"
+  },
+  {
+    "word": "hõivatud",
+    "en": "occupied",
+    "ru": "занятый",
+    "tr": "dolu, kullanımda"
+  },
+  {
+    "word": "reisikindlustus",
+    "en": "travel insurance",
+    "ru": "туристическая страховка",
+    "tr": "seyahat sigortası"
+  },
+  {
+    "word": "vaatamisväärsus",
+    "en": "sight, tourist attraction",
+    "ru": "достопримечательность",
+    "tr": "görülmeye değer yer"
+  },
+  {
+    "word": "ühistransport",
+    "en": "public transport",
+    "ru": "общественный транспорт",
+    "tr": "toplu taşıma"
+  },
+  {
+    "word": "liiklus",
+    "en": "traffic",
+    "ru": "дорожное движение",
+    "tr": "trafik"
+  },
+  {
+    "word": "ummik",
+    "en": "traffic jam",
+    "ru": "пробка (дорожная); пробка (на дороге)",
+    "tr": "trafik sıkışıklığı"
+  },
+  {
+    "word": "liiklusõnnetus",
+    "en": "road accident",
+    "ru": "ДТП",
+    "tr": "trafik kazası"
+  },
+  {
+    "word": "foor",
+    "en": "traffic lights",
+    "ru": "светофор",
+    "tr": "trafik ışıkları"
+  },
+  {
+    "word": "ristmik",
+    "en": "crossroads",
+    "ru": "перекрёсток",
+    "tr": "kavşak"
+  },
+  {
+    "word": "jalakäija",
+    "en": "pedestrian",
+    "ru": "пешеход",
+    "tr": "yaya"
+  },
+  {
+    "word": "juhiluba",
+    "en": "driving licence",
+    "ru": "водительские права",
+    "tr": "sürücü belgesi, ehliyet"
+  },
+  {
+    "word": "praam",
+    "en": "ferry",
+    "ru": "паром",
+    "tr": "feribot"
+  },
+  {
+    "word": "parkima",
+    "en": "to park",
+    "ru": "парковаться",
+    "tr": "park etmek"
+  },
+  {
+    "word": "rentima",
+    "en": "to rent",
+    "ru": "арендовать",
+    "tr": "kiralamak"
+  },
+  {
+    "word": "ohtlik",
+    "en": "dangerous",
+    "ru": "опасный",
+    "tr": "tehlikeli"
+  },
+  {
+    "word": "turvaline",
+    "en": "safe; safe, secure",
+    "ru": "безопасный",
+    "tr": "güvenli"
+  },
+  {
+    "word": "suund",
+    "en": "direction",
+    "ru": "направление",
+    "tr": "yön"
+  },
+  {
+    "word": "orienteeruma",
+    "en": "to find one's way",
+    "ru": "ориентироваться",
+    "tr": "yönünü bulmak"
+  },
+  {
+    "word": "ära eksima",
+    "en": "to get lost",
+    "ru": "заблудиться",
+    "tr": "kaybolmak"
+  },
+  {
+    "word": "pöörama",
+    "en": "to turn",
+    "ru": "поворачивать",
+    "tr": "dönmek"
+  },
+  {
+    "word": "teed küsima",
+    "en": "to ask the way",
+    "ru": "спрашивать дорогу",
+    "tr": "yol sormak"
+  },
+  {
+    "word": "kohale jõudma",
+    "en": "to get there",
+    "ru": "добраться",
+    "tr": "varmak, ulaşmak"
+  },
+  {
+    "word": "väljapääs",
+    "en": "exit",
+    "ru": "выход",
+    "tr": "çıkış"
+  },
+  {
+    "word": "lähim",
+    "en": "nearest",
+    "ru": "ближайший",
+    "tr": "en yakın"
+  },
+  {
+    "word": "jalgsi",
+    "en": "on foot",
+    "ru": "пешком",
+    "tr": "yürüyerek"
+  },
+  {
+    "word": "sõprus",
+    "en": "friendship",
+    "ru": "дружба",
+    "tr": "arkadaşlık, dostluk"
+  },
+  {
+    "word": "sõbralik",
+    "en": "friendly",
+    "ru": "дружелюбный",
+    "tr": "arkadaş canlısı"
+  },
+  {
+    "word": "suhe",
+    "en": "relationship",
+    "ru": "отношения",
+    "tr": "ilişki"
+  },
+  {
+    "word": "suhtlema",
+    "en": "to communicate",
+    "ru": "общаться",
+    "tr": "iletişim kurmak"
+  },
+  {
+    "word": "usaldama",
+    "en": "to trust",
+    "ru": "доверять",
+    "tr": "güvenmek"
+  },
+  {
+    "word": "lähedane",
+    "en": "close",
+    "ru": "близкий",
+    "tr": "yakın"
+  },
+  {
+    "word": "toetama",
+    "en": "to support",
+    "ru": "поддерживать",
+    "tr": "desteklemek"
+  },
+  {
+    "word": "austama",
+    "en": "to respect",
+    "ru": "уважать",
+    "tr": "saygı duymak"
+  },
+  {
+    "word": "ära leppima",
+    "en": "to make up",
+    "ru": "мириться",
+    "tr": "barışmak"
+  },
+  {
+    "word": "solvama",
+    "en": "to offend",
+    "ru": "обижать",
+    "tr": "gücendirmek, kırmak"
+  },
+  {
+    "word": "seltsiv",
+    "en": "sociable",
+    "ru": "общительный",
+    "tr": "sosyal, insanlarla kolay kaynaşan"
+  },
+  {
+    "word": "tutvuma",
+    "en": "to get acquainted",
+    "ru": "знакомиться",
+    "tr": "tanışmak"
+  },
+  {
+    "word": "tutvustama",
+    "en": "to introduce",
+    "ru": "знакомить",
+    "tr": "tanıştırmak"
+  },
+  {
+    "word": "tuttav",
+    "en": "acquaintance",
+    "ru": "знакомый",
+    "tr": "tanıdık"
+  },
+  {
+    "word": "mulje",
+    "en": "impression",
+    "ru": "впечатление",
+    "tr": "izlenim"
+  },
+  {
+    "word": "vestlema",
+    "en": "to converse",
+    "ru": "беседовать",
+    "tr": "sohbet etmek"
+  },
+  {
+    "word": "juttu ajama",
+    "en": "to chat",
+    "ru": "болтать",
+    "tr": "sohbet etmek"
+  },
+  {
+    "word": "ühendust võtma",
+    "en": "to get in touch",
+    "ru": "связаться",
+    "tr": "iletişime geçmek"
+  },
+  {
+    "word": "kutsuma",
+    "en": "to invite",
+    "ru": "приглашать",
+    "tr": "davet etmek"
+  },
+  {
+    "word": "külaline",
+    "en": "guest",
+    "ru": "гость",
+    "tr": "misafir"
+  },
+  {
+    "word": "külas käima",
+    "en": "to visit",
+    "ru": "ходить в гости",
+    "tr": "ziyarete gitmek"
+  },
+  {
+    "word": "külalislahke",
+    "en": "hospitable",
+    "ru": "гостеприимный",
+    "tr": "misafirperver"
+  },
+  {
+    "word": "vastu võtma",
+    "en": "to accept",
+    "ru": "принимать",
+    "tr": "kabul etmek"
+  },
+  {
+    "word": "arvamus",
+    "en": "opinion",
+    "ru": "мнение",
+    "tr": "fikir, görüş"
+  },
+  {
+    "word": "minu arvates",
+    "en": "in my opinion",
+    "ru": "по-моему",
+    "tr": "bence"
+  },
+  {
+    "word": "seisukoht",
+    "en": "point of view",
+    "ru": "точка зрения",
+    "tr": "bakış açısı"
+  },
+  {
+    "word": "ettepanek",
+    "en": "suggestion",
+    "ru": "предложение",
+    "tr": "öneri"
+  },
+  {
+    "word": "soovitama",
+    "en": "to recommend",
+    "ru": "рекомендовать",
+    "tr": "tavsiye etmek"
+  },
+  {
+    "word": "arutama",
+    "en": "to discuss",
+    "ru": "обсуждать",
+    "tr": "görüşmek, tartışmak"
+  },
+  {
+    "word": "veenma",
+    "en": "to convince",
+    "ru": "убеждать",
+    "tr": "ikna etmek"
+  },
+  {
+    "word": "ausalt öeldes",
+    "en": "to be honest",
+    "ru": "честно говоря",
+    "tr": "dürüst olmak gerekirse"
+  },
+  {
+    "word": "nõustuma",
+    "en": "to agree",
+    "ru": "соглашаться",
+    "tr": "aynı fikirde olmak, kabul etmek"
+  },
+  {
+    "word": "vaidlema",
+    "en": "to argue",
+    "ru": "спорить",
+    "tr": "tartışmak"
+  },
+  {
+    "word": "vastu vaidlema",
+    "en": "to object",
+    "ru": "возражать",
+    "tr": "itiraz etmek"
+  },
+  {
+    "word": "keelduma",
+    "en": "to refuse",
+    "ru": "отказываться",
+    "tr": "reddetmek"
+  },
+  {
+    "word": "eriarvamus",
+    "en": "dissenting opinion",
+    "ru": "особое мнение",
+    "tr": "farklı görüş, karşı görüş"
+  },
+  {
+    "word": "vabandama",
+    "en": "to apologize",
+    "ru": "извиняться",
+    "tr": "özür dilemek"
+  },
+  {
+    "word": "andeks paluma",
+    "en": "to ask for forgiveness",
+    "ru": "просить прощения",
+    "tr": "af dilemek"
+  },
+  {
+    "word": "andeks andma",
+    "en": "to forgive",
+    "ru": "прощать",
+    "tr": "affetmek"
+  },
+  {
+    "word": "kahetsema",
+    "en": "to regret",
+    "ru": "сожалеть",
+    "tr": "pişman olmak, üzülmek"
+  },
+  {
+    "word": "süüdi olema",
+    "en": "to be guilty",
+    "ru": "быть виноватым",
+    "tr": "suçlu olmak"
+  },
+  {
+    "word": "tänama",
+    "en": "to thank",
+    "ru": "благодарить",
+    "tr": "teşekkür etmek"
+  },
+  {
+    "word": "tänulik",
+    "en": "grateful",
+    "ru": "благодарный",
+    "tr": "minnettar"
+  },
+  {
+    "word": "kiitma",
+    "en": "to praise",
+    "ru": "хвалить",
+    "tr": "övmek"
+  },
+  {
+    "word": "viisakas",
+    "en": "polite",
+    "ru": "вежливый",
+    "tr": "kibar"
+  },
+  {
+    "word": "kurk",
+    "en": "throat",
+    "ru": "горло",
+    "tr": "boğaz"
+  },
+  {
+    "word": "kõht",
+    "en": "stomach",
+    "ru": "живот",
+    "tr": "karın"
+  },
+  {
+    "word": "selg",
+    "en": "back (body part)",
+    "ru": "спина",
+    "tr": "sırt"
+  },
+  {
+    "word": "süda",
+    "en": "heart",
+    "ru": "сердце",
+    "tr": "kalp"
+  },
+  {
+    "word": "nahk",
+    "en": "skin",
+    "ru": "кожа",
+    "tr": "cilt, deri"
+  },
+  {
+    "word": "lihas",
+    "en": "muscle",
+    "ru": "мышца",
+    "tr": "kas"
+  },
+  {
+    "word": "külmetus",
+    "en": "common cold",
+    "ru": "простуда",
+    "tr": "soğuk algınlığı"
+  },
+  {
+    "word": "palavik",
+    "en": "fever",
+    "ru": "жар (температура)",
+    "tr": "ateş"
+  },
+  {
+    "word": "köha",
+    "en": "cough",
+    "ru": "кашель",
+    "tr": "öksürük"
+  },
+  {
+    "word": "nohu",
+    "en": "runny nose",
+    "ru": "насморк",
+    "tr": "burun akıntısı"
+  },
+  {
+    "word": "peavalu",
+    "en": "headache",
+    "ru": "головная боль",
+    "tr": "baş ağrısı"
+  },
+  {
+    "word": "põletik",
+    "en": "inflammation",
+    "ru": "воспаление",
+    "tr": "iltihap"
+  },
+  {
+    "word": "vigastus",
+    "en": "injury",
+    "ru": "травма",
+    "tr": "yaralanma"
+  },
+  {
+    "word": "iiveldus",
+    "en": "nausea",
+    "ru": "тошнота",
+    "tr": "mide bulantısı"
+  },
+  {
+    "word": "vererõhk",
+    "en": "blood pressure",
+    "ru": "кровяное давление",
+    "tr": "tansiyon"
+  },
+  {
+    "word": "perearst",
+    "en": "family doctor",
+    "ru": "семейный врач",
+    "tr": "aile hekimi"
+  },
+  {
+    "word": "kiirabi",
+    "en": "ambulance",
+    "ru": "скорая помощь",
+    "tr": "ambulans, acil yardım"
+  },
+  {
+    "word": "haigusleht",
+    "en": "sick leave; sick leave certificate",
+    "ru": "больничный лист",
+    "tr": "hastalık izni; istirahat raporu"
+  },
+  {
+    "word": "saatekiri",
+    "en": "referral",
+    "ru": "направление (к врачу)",
+    "tr": "sevk belgesi"
+  },
+  {
+    "word": "ravikindlustus",
+    "en": "health insurance",
+    "ru": "медицинская страховка",
+    "tr": "sağlık sigortası"
+  },
+  {
+    "word": "ravim",
+    "en": "medicine",
+    "ru": "лекарство",
+    "tr": "ilaç"
+  },
+  {
+    "word": "retsept",
+    "en": "prescription",
+    "ru": "рецепт",
+    "tr": "reçete"
+  },
+  {
+    "word": "tablett",
+    "en": "tablet",
+    "ru": "таблетка",
+    "tr": "tablet, hap"
+  },
+  {
+    "word": "salv",
+    "en": "ointment",
+    "ru": "мазь",
+    "tr": "merhem"
+  },
+  {
+    "word": "valuvaigisti",
+    "en": "painkiller",
+    "ru": "обезболивающее",
+    "tr": "ağrı kesici"
+  },
+  {
+    "word": "kõrvaltoime",
+    "en": "side effect",
+    "ru": "побочный эффект",
+    "tr": "yan etki"
+  },
+  {
+    "word": "eluviis",
+    "en": "lifestyle",
+    "ru": "образ жизни",
+    "tr": "yaşam tarzı"
+  },
+  {
+    "word": "toitumine",
+    "en": "nutrition",
+    "ru": "питание",
+    "tr": "beslenme"
+  },
+  {
+    "word": "liikumine",
+    "en": "movement (physical activity)",
+    "ru": "движение (физическая активность)",
+    "tr": "fiziksel hareket"
+  },
+  {
+    "word": "enesetunne",
+    "en": "how one feels",
+    "ru": "самочувствие",
+    "tr": "kişinin kendini nasıl hissettiği"
+  },
+  {
+    "word": "valutama",
+    "en": "to ache",
+    "ru": "болеть (о части тела)",
+    "tr": "ağrımak"
+  },
+  {
+    "word": "haigestuma",
+    "en": "to fall ill",
+    "ru": "заболеть",
+    "tr": "hastalanmak"
+  },
+  {
+    "word": "paranema",
+    "en": "to recover",
+    "ru": "выздоравливать",
+    "tr": "iyileşmek"
+  },
+  {
+    "word": "aevastama",
+    "en": "to sneeze",
+    "ru": "чихать",
+    "tr": "hapşırmak"
+  },
+  {
+    "word": "ravima",
+    "en": "to treat",
+    "ru": "лечить",
+    "tr": "tedavi etmek"
+  },
+  {
+    "word": "nakatuma",
+    "en": "to get infected",
+    "ru": "заразиться",
+    "tr": "enfeksiyon kapmak"
+  },
+  {
+    "word": "läbi vaatama",
+    "en": "to examine (a patient)",
+    "ru": "осматривать (пациента)",
+    "tr": "muayene etmek"
+  },
+  {
+    "word": "tervislik",
+    "en": "healthy (good for health)",
+    "ru": "здоровый (полезный для здоровья)",
+    "tr": "sağlığa yararlı, sağlıklı"
+  },
+  {
+    "word": "nõrk",
+    "en": "weak",
+    "ru": "слабый",
+    "tr": "güçsüz"
+  },
+  {
+    "word": "nakkav",
+    "en": "contagious",
+    "ru": "заразный",
+    "tr": "bulaşıcı"
+  },
+  {
+    "word": "kahjulik",
+    "en": "harmful",
+    "ru": "вредный",
+    "tr": "zararlı"
+  },
+  {
+    "word": "kasulik",
+    "en": "useful; useful (beneficial)",
+    "ru": "полезный",
+    "tr": "yararlı; faydalı"
+  },
+  {
+    "word": "paistes",
+    "en": "swollen",
+    "ru": "опухший",
+    "tr": "şişmiş"
+  },
+  {
+    "word": "piisavalt",
+    "en": "enough",
+    "ru": "достаточно",
+    "tr": "yeterince"
+  },
+  {
+    "word": "haridus",
+    "en": "education",
+    "ru": "образование",
+    "tr": "eğitim"
+  },
+  {
+    "word": "keskharidus",
+    "en": "secondary education",
+    "ru": "среднее образование",
+    "tr": "ortaöğretim"
+  },
+  {
+    "word": "kõrgharidus",
+    "en": "higher education",
+    "ru": "высшее образование",
+    "tr": "yükseköğretim"
+  },
+  {
+    "word": "põhikool",
+    "en": "basic school",
+    "ru": "основная школа",
+    "tr": "temel eğitim okulu (ilkokul ve ortaokul)"
+  },
+  {
+    "word": "gümnaasium",
+    "en": "upper secondary school",
+    "ru": "гимназия",
+    "tr": "lise"
+  },
+  {
+    "word": "kutsekool",
+    "en": "vocational school",
+    "ru": "профессиональное училище",
+    "tr": "meslek okulu"
+  },
+  {
+    "word": "üliõpilane",
+    "en": "university student",
+    "ru": "студент",
+    "tr": "üniversite öğrencisi"
+  },
+  {
+    "word": "õppejõud",
+    "en": "lecturer",
+    "ru": "преподаватель вуза",
+    "tr": "öğretim görevlisi"
+  },
+  {
+    "word": "loeng",
+    "en": "lecture",
+    "ru": "лекция",
+    "tr": "üniversite dersi"
+  },
+  {
+    "word": "eriala",
+    "en": "speciality, major",
+    "ru": "специальность",
+    "tr": "uzmanlık alanı, öğrenim dalı"
+  },
+  {
+    "word": "õpingud",
+    "en": "studies",
+    "ru": "учёба",
+    "tr": "öğrenim"
+  },
+  {
+    "word": "koolitus",
+    "en": "training; training course",
+    "ru": "обучение, курсы",
+    "tr": "eğitim; eğitim kursu"
+  },
+  {
+    "word": "keelekursus",
+    "en": "language course",
+    "ru": "языковой курс",
+    "tr": "dil kursu"
+  },
+  {
+    "word": "õppeaine",
+    "en": "school subject",
+    "ru": "учебный предмет",
+    "tr": "ders"
+  },
+  {
+    "word": "tunniplaan",
+    "en": "timetable",
+    "ru": "расписание занятий",
+    "tr": "ders programı"
+  },
+  {
+    "word": "klassijuhataja",
+    "en": "class teacher",
+    "ru": "классный руководитель",
+    "tr": "sınıf rehber öğretmeni"
+  },
+  {
+    "word": "kontrolltöö",
+    "en": "test",
+    "ru": "контрольная работа",
+    "tr": "yazılı sınav"
+  },
+  {
+    "word": "riigieksam",
+    "en": "state exam",
+    "ru": "государственный экзамен",
+    "tr": "devlet sınavı"
+  },
+  {
+    "word": "tasemeeksam",
+    "en": "proficiency exam",
+    "ru": "экзамен на уровень языка",
+    "tr": "dil yeterlilik sınavı"
+  },
+  {
+    "word": "hinne",
+    "en": "grade, mark",
+    "ru": "оценка",
+    "tr": "not"
+  },
+  {
+    "word": "tunnistus",
+    "en": "certificate, school report",
+    "ru": "свидетельство, табель",
+    "tr": "belge, karne"
+  },
+  {
+    "word": "lõputöö",
+    "en": "final thesis",
+    "ru": "выпускная работа",
+    "tr": "bitirme tezi"
+  },
+  {
+    "word": "kodutöö",
+    "en": "homework",
+    "ru": "домашнее задание",
+    "tr": "ev ödevi"
+  },
+  {
+    "word": "õpik",
+    "en": "textbook",
+    "ru": "учебник",
+    "tr": "ders kitabı"
+  },
+  {
+    "word": "oskus",
+    "en": "skill",
+    "ru": "навык, умение",
+    "tr": "beceri"
+  },
+  {
+    "word": "stipendium",
+    "en": "scholarship",
+    "ru": "стипендия",
+    "tr": "burs"
+  },
+  {
+    "word": "omandama",
+    "en": "to acquire",
+    "ru": "приобретать, усваивать",
+    "tr": "edinmek, öğrenip benimsemek"
+  },
+  {
+    "word": "sooritama",
+    "en": "to pass, to take (an exam)",
+    "ru": "сдавать (экзамен)",
+    "tr": "sınava girmek, sınavı geçmek"
+  },
+  {
+    "word": "läbi kukkuma",
+    "en": "to fail (an exam)",
+    "ru": "провалиться (на экзамене)",
+    "tr": "sınavdan kalmak"
+  },
+  {
+    "word": "harjutama",
+    "en": "to practise",
+    "ru": "упражняться",
+    "tr": "alıştırma yapmak"
+  },
+  {
+    "word": "kordama",
+    "en": "to revise, to repeat",
+    "ru": "повторять",
+    "tr": "tekrar etmek"
+  },
+  {
+    "word": "meelde jätma",
+    "en": "to memorise",
+    "ru": "запоминать",
+    "tr": "akılda tutmak"
+  },
+  {
+    "word": "pähe õppima",
+    "en": "to learn by heart",
+    "ru": "учить наизусть",
+    "tr": "ezberlemek"
+  },
+  {
+    "word": "keskenduma",
+    "en": "to concentrate",
+    "ru": "сосредотачиваться",
+    "tr": "odaklanmak"
+  },
+  {
+    "word": "valmistuma",
+    "en": "to prepare",
+    "ru": "готовиться",
+    "tr": "hazırlanmak"
+  },
+  {
+    "word": "ülikooli astuma",
+    "en": "to enter university",
+    "ru": "поступать в университет",
+    "tr": "üniversiteye girmek"
+  },
+  {
+    "word": "edasi õppima",
+    "en": "to continue studying",
+    "ru": "учиться дальше",
+    "tr": "öğrenime devam etmek"
+  },
+  {
+    "word": "hindama",
+    "en": "to assess, to grade",
+    "ru": "оценивать",
+    "tr": "değerlendirmek, not vermek"
+  },
+  {
+    "word": "puuduma",
+    "en": "to be absent",
+    "ru": "отсутствовать",
+    "tr": "devamsızlık yapmak, bulunmamak"
+  },
+  {
+    "word": "katkestama",
+    "en": "to drop out, to interrupt",
+    "ru": "прерывать, бросать (учёбу)",
+    "tr": "öğrenimi yarıda bırakmak, ara vermek"
+  },
+  {
+    "word": "ennast täiendama",
+    "en": "to upgrade one's skills",
+    "ru": "повышать квалификацию",
+    "tr": "mesleki becerilerini geliştirmek"
+  },
+  {
+    "word": "kohustuslik",
+    "en": "compulsory; mandatory",
+    "ru": "обязательный",
+    "tr": "zorunlu; mecburi"
+  },
+  {
+    "word": "vabatahtlik",
+    "en": "optional, voluntary",
+    "ru": "добровольный",
+    "tr": "isteğe bağlı, gönüllü"
+  },
+  {
+    "word": "hoolas",
+    "en": "diligent",
+    "ru": "прилежный",
+    "tr": "özenli, çalışkan"
+  },
+  {
+    "word": "haritud",
+    "en": "educated",
+    "ru": "образованный",
+    "tr": "eğitimli"
+  },
+  {
+    "word": "nõudlik",
+    "en": "demanding",
+    "ru": "требовательный",
+    "tr": "beklentileri yüksek, talepkâr"
+  },
+  {
+    "word": "tasuline",
+    "en": "paid, fee-based",
+    "ru": "платный",
+    "tr": "ücretli"
+  },
+  {
+    "word": "iseseisvalt",
+    "en": "independently",
+    "ru": "самостоятельно",
+    "tr": "kendi başına, bağımsız olarak"
+  },
+  {
+    "word": "tähelepanelikult",
+    "en": "attentively",
+    "ru": "внимательно",
+    "tr": "dikkatle"
+  },
+  {
+    "word": "ametikoht",
+    "en": "position, post",
+    "ru": "должность",
+    "tr": "pozisyon, görev"
+  },
+  {
+    "word": "tööandja",
+    "en": "employer",
+    "ru": "работодатель",
+    "tr": "işveren"
+  },
+  {
+    "word": "töötaja",
+    "en": "employee",
+    "ru": "работник",
+    "tr": "çalışan"
+  },
+  {
+    "word": "ülemus",
+    "en": "boss",
+    "ru": "начальник",
+    "tr": "amir, patron"
+  },
+  {
+    "word": "ettevõtja",
+    "en": "entrepreneur",
+    "ru": "предприниматель",
+    "tr": "girişimci"
+  },
+  {
+    "word": "töökaaslane",
+    "en": "co-worker",
+    "ru": "коллега по работе",
+    "tr": "iş arkadaşı"
+  },
+  {
+    "word": "meeskond",
+    "en": "team",
+    "ru": "команда",
+    "tr": "ekip"
+  },
+  {
+    "word": "ettevõte",
+    "en": "company",
+    "ru": "предприятие",
+    "tr": "şirket, işletme"
+  },
+  {
+    "word": "osakond",
+    "en": "department",
+    "ru": "отдел",
+    "tr": "bölüm, departman"
+  },
+  {
+    "word": "töögraafik",
+    "en": "work schedule",
+    "ru": "график работы",
+    "tr": "çalışma programı"
+  },
+  {
+    "word": "kaugtöö",
+    "en": "remote work",
+    "ru": "удалённая работа",
+    "tr": "uzaktan çalışma"
+  },
+  {
+    "word": "töökuulutus",
+    "en": "job advertisement",
+    "ru": "объявление о вакансии",
+    "tr": "iş ilanı"
+  },
+  {
+    "word": "vaba töökoht",
+    "en": "vacancy",
+    "ru": "вакансия",
+    "tr": "açık iş pozisyonu"
+  },
+  {
+    "word": "elulookirjeldus",
+    "en": "CV, résumé",
+    "ru": "резюме",
+    "tr": "özgeçmiş"
+  },
+  {
+    "word": "motivatsioonikiri",
+    "en": "cover letter",
+    "ru": "мотивационное письмо",
+    "tr": "motivasyon mektubu, ön yazı"
+  },
+  {
+    "word": "töövestlus",
+    "en": "job interview",
+    "ru": "собеседование",
+    "tr": "iş görüşmesi"
+  },
+  {
+    "word": "töökogemus",
+    "en": "work experience",
+    "ru": "опыт работы",
+    "tr": "iş deneyimi"
+  },
+  {
+    "word": "tööleping",
+    "en": "employment contract",
+    "ru": "трудовой договор",
+    "tr": "iş sözleşmesi"
+  },
+  {
+    "word": "katseaeg",
+    "en": "probation period",
+    "ru": "испытательный срок",
+    "tr": "deneme süresi"
+  },
+  {
+    "word": "töötasu",
+    "en": "pay, wages",
+    "ru": "заработная плата",
+    "tr": "ücret, maaş"
+  },
+  {
+    "word": "brutopalk",
+    "en": "gross salary",
+    "ru": "зарплата брутто",
+    "tr": "brüt maaş"
+  },
+  {
+    "word": "netopalk",
+    "en": "net salary",
+    "ru": "зарплата нетто",
+    "tr": "net maaş"
+  },
+  {
+    "word": "palgatõus",
+    "en": "pay rise",
+    "ru": "повышение зарплаты",
+    "tr": "maaş zammı"
+  },
+  {
+    "word": "tööülesanne",
+    "en": "work task",
+    "ru": "рабочее задание",
+    "tr": "iş görevi"
+  },
+  {
+    "word": "vastutus",
+    "en": "responsibility",
+    "ru": "ответственность",
+    "tr": "sorumluluk"
+  },
+  {
+    "word": "ületunnitöö",
+    "en": "overtime",
+    "ru": "сверхурочная работа",
+    "tr": "fazla mesai"
+  },
+  {
+    "word": "lahkumisavaldus",
+    "en": "resignation letter",
+    "ru": "заявление об увольнении",
+    "tr": "istifa dilekçesi"
+  },
+  {
+    "word": "töötu",
+    "en": "unemployed",
+    "ru": "безработный",
+    "tr": "işsiz"
+  },
+  {
+    "word": "kandideerima",
+    "en": "to apply (for a job)",
+    "ru": "подавать заявку на должность",
+    "tr": "iş başvurusunda bulunmak"
+  },
+  {
+    "word": "tööle võtma",
+    "en": "to hire",
+    "ru": "нанимать на работу",
+    "tr": "işe almak"
+  },
+  {
+    "word": "tööle asuma",
+    "en": "to start a job",
+    "ru": "приступать к работе",
+    "tr": "işe başlamak"
+  },
+  {
+    "word": "vastutama",
+    "en": "to be responsible (for)",
+    "ru": "отвечать (за)",
+    "tr": "sorumlu olmak"
+  },
+  {
+    "word": "juhtima",
+    "en": "to manage, to lead",
+    "ru": "руководить",
+    "tr": "yönetmek, liderlik etmek"
+  },
+  {
+    "word": "teenindama",
+    "en": "to serve (customers)",
+    "ru": "обслуживать",
+    "tr": "müşterilere hizmet vermek"
+  },
+  {
+    "word": "edutama",
+    "en": "to promote",
+    "ru": "повышать в должности",
+    "tr": "terfi ettirmek"
+  },
+  {
+    "word": "vallandama",
+    "en": "to fire, to dismiss",
+    "ru": "увольнять",
+    "tr": "işten çıkarmak"
+  },
+  {
+    "word": "koondama",
+    "en": "to lay off",
+    "ru": "сокращать (штат)",
+    "tr": "kadro azaltımı nedeniyle işten çıkarmak"
+  },
+  {
+    "word": "töölt lahkuma",
+    "en": "to quit a job",
+    "ru": "уходить с работы",
+    "tr": "işten ayrılmak"
+  },
+  {
+    "word": "kogenud",
+    "en": "experienced",
+    "ru": "опытный",
+    "tr": "deneyimli"
+  },
+  {
+    "word": "kohusetundlik",
+    "en": "conscientious",
+    "ru": "добросовестный",
+    "tr": "görev bilinci yüksek, sorumluluk sahibi"
+  },
+  {
+    "word": "paindlik",
+    "en": "flexible",
+    "ru": "гибкий",
+    "tr": "esnek"
+  },
+  {
+    "word": "pingeline",
+    "en": "tense, stressful",
+    "ru": "напряжённый",
+    "tr": "gergin, stresli"
+  },
+  {
+    "word": "tähtajaline",
+    "en": "fixed-term",
+    "ru": "срочный (временный); срочный (о договоре)",
+    "tr": "belirli süreli"
+  },
+  {
+    "word": "kauplus",
+    "en": "store",
+    "ru": "магазин",
+    "tr": "mağaza"
+  },
+  {
+    "word": "kaubanduskeskus",
+    "en": "shopping centre",
+    "ru": "торговый центр",
+    "tr": "alışveriş merkezi"
+  },
+  {
+    "word": "kaup",
+    "en": "goods",
+    "ru": "товар",
+    "tr": "mal, ürün"
+  },
+  {
+    "word": "lahtiolekuaeg",
+    "en": "opening hours",
+    "ru": "часы работы",
+    "tr": "açık olduğu saatler"
+  },
+  {
+    "word": "tellima",
+    "en": "to order",
+    "ru": "заказывать",
+    "tr": "sipariş vermek"
+  },
+  {
+    "word": "hinnakiri",
+    "en": "price list",
+    "ru": "прайс-лист",
+    "tr": "fiyat listesi"
+  },
+  {
+    "word": "kulutama",
+    "en": "to spend",
+    "ru": "тратить",
+    "tr": "harcamak"
+  },
+  {
+    "word": "säästma",
+    "en": "to save; to save, to conserve",
+    "ru": "беречь, экономить; экономить",
+    "tr": "tasarruf etmek; korumak"
+  },
+  {
+    "word": "allahindlus",
+    "en": "discount, sale",
+    "ru": "скидка, распродажа",
+    "tr": "indirim, indirimli satış"
+  },
+  {
+    "word": "kliendikaart",
+    "en": "loyalty card",
+    "ru": "карта клиента",
+    "tr": "müşteri kartı"
+  },
+  {
+    "word": "sularaha",
+    "en": "cash",
+    "ru": "наличные",
+    "tr": "nakit"
+  },
+  {
+    "word": "kaardiga maksma",
+    "en": "to pay by card",
+    "ru": "платить картой",
+    "tr": "kartla ödeme yapmak"
+  },
+  {
+    "word": "makse",
+    "en": "payment",
+    "ru": "платёж",
+    "tr": "ödeme"
+  },
+  {
+    "word": "kviitung",
+    "en": "receipt",
+    "ru": "квитанция",
+    "tr": "makbuz"
+  },
+  {
+    "word": "järelmaks",
+    "en": "instalment plan",
+    "ru": "рассрочка",
+    "tr": "taksitli ödeme"
+  },
+  {
+    "word": "garantii",
+    "en": "warranty",
+    "ru": "гарантия",
+    "tr": "garanti"
+  },
+  {
+    "word": "tagastama",
+    "en": "to return",
+    "ru": "возвращать",
+    "tr": "iade etmek"
+  },
+  {
+    "word": "ümber vahetama",
+    "en": "to exchange",
+    "ru": "обменивать",
+    "tr": "değiştirmek"
+  },
+  {
+    "word": "kaebus",
+    "en": "complaint",
+    "ru": "жалоба",
+    "tr": "şikâyet"
+  },
+  {
+    "word": "rõivas",
+    "en": "garment, clothing",
+    "ru": "одежда",
+    "tr": "giysi"
+  },
+  {
+    "word": "proovikabiin",
+    "en": "fitting room",
+    "ru": "примерочная",
+    "tr": "deneme kabini"
+  },
+  {
+    "word": "moodne",
+    "en": "fashionable",
+    "ru": "модный",
+    "tr": "modaya uygun"
+  },
+  {
+    "word": "kvaliteetne",
+    "en": "high-quality",
+    "ru": "качественный",
+    "tr": "kaliteli"
+  },
+  {
+    "word": "selga proovima",
+    "en": "to try on",
+    "ru": "примерять",
+    "tr": "giyip denemek"
+  },
+  {
+    "word": "sobima",
+    "en": "to suit",
+    "ru": "подходить",
+    "tr": "yakışmak, uymak"
+  },
+  {
+    "word": "suurus",
+    "en": "size",
+    "ru": "размер",
+    "tr": "beden, boyut"
+  },
+  {
+    "word": "paras",
+    "en": "just right (size)",
+    "ru": "впору",
+    "tr": "tam uygun, tam bedenine göre"
+  },
+  {
+    "word": "kitsas",
+    "en": "tight",
+    "ru": "тесный",
+    "tr": "dar"
+  },
+  {
+    "word": "pangakonto",
+    "en": "bank account",
+    "ru": "банковский счёт",
+    "tr": "banka hesabı"
+  },
+  {
+    "word": "sularahaautomaat",
+    "en": "ATM",
+    "ru": "банкомат",
+    "tr": "bankamatik"
+  },
+  {
+    "word": "ülekanne",
+    "en": "transfer",
+    "ru": "перевод",
+    "tr": "para transferi"
+  },
+  {
+    "word": "raha välja võtma",
+    "en": "to withdraw money",
+    "ru": "снимать деньги",
+    "tr": "para çekmek"
+  },
+  {
+    "word": "laen",
+    "en": "loan",
+    "ru": "кредит",
+    "tr": "kredi, borç"
+  },
+  {
+    "word": "intress",
+    "en": "interest (on a loan)",
+    "ru": "проценты",
+    "tr": "faiz"
+  },
+  {
+    "word": "postkontor",
+    "en": "post office",
+    "ru": "почтовое отделение",
+    "tr": "postane"
+  },
+  {
+    "word": "postmark",
+    "en": "stamp",
+    "ru": "почтовая марка",
+    "tr": "posta pulu"
+  },
+  {
+    "word": "pakiautomaat",
+    "en": "parcel locker",
+    "ru": "почтомат",
+    "tr": "paket teslim dolabı"
+  },
+  {
+    "word": "saatja",
+    "en": "sender",
+    "ru": "отправитель",
+    "tr": "gönderen"
+  },
+  {
+    "word": "saaja",
+    "en": "recipient",
+    "ru": "получатель",
+    "tr": "alıcı"
+  },
+  {
+    "word": "kätte saama",
+    "en": "to receive",
+    "ru": "получать",
+    "tr": "teslim almak"
+  },
+  {
+    "word": "juuksur",
+    "en": "hairdresser",
+    "ru": "парикмахер",
+    "tr": "kuaför"
+  },
+  {
+    "word": "soeng",
+    "en": "hairstyle",
+    "ru": "причёска",
+    "tr": "saç modeli"
+  },
+  {
+    "word": "aega kinni panema",
+    "en": "to book an appointment",
+    "ru": "записаться на приём",
+    "tr": "randevu almak"
+  },
+  {
+    "word": "teenus",
+    "en": "service",
+    "ru": "услуга",
+    "tr": "hizmet"
+  },
+  {
+    "word": "toiduaine",
+    "en": "foodstuff",
+    "ru": "продукт питания",
+    "tr": "gıda maddesi"
+  },
+  {
+    "word": "koostisosa",
+    "en": "ingredient",
+    "ru": "ингредиент",
+    "tr": "malzeme, içerik"
+  },
+  {
+    "word": "maitseaine",
+    "en": "spice, seasoning",
+    "ru": "приправа",
+    "tr": "baharat, çeşni"
+  },
+  {
+    "word": "hakkliha",
+    "en": "minced meat",
+    "ru": "фарш",
+    "tr": "kıyma"
+  },
+  {
+    "word": "hapukoor",
+    "en": "sour cream",
+    "ru": "сметана",
+    "tr": "ekşi krema"
+  },
+  {
+    "word": "kohupiim",
+    "en": "curd, cottage cheese",
+    "ru": "творог",
+    "tr": "lor peyniri"
+  },
+  {
+    "word": "karastusjook",
+    "en": "soft drink",
+    "ru": "прохладительный напиток",
+    "tr": "meşrubat"
+  },
+  {
+    "word": "toidukord",
+    "en": "meal",
+    "ru": "приём пищи",
+    "tr": "öğün"
+  },
+  {
+    "word": "eelroog",
+    "en": "starter",
+    "ru": "закуска",
+    "tr": "başlangıç yemeği"
+  },
+  {
+    "word": "pearoog",
+    "en": "main course",
+    "ru": "основное блюдо",
+    "tr": "ana yemek"
+  },
+  {
+    "word": "magustoit",
+    "en": "dessert",
+    "ru": "десерт",
+    "tr": "tatlı"
+  },
+  {
+    "word": "päevapraad",
+    "en": "dish of the day",
+    "ru": "блюдо дня",
+    "tr": "günün yemeği"
+  },
+  {
+    "word": "lisand",
+    "en": "side dish",
+    "ru": "гарнир",
+    "tr": "garnitür"
+  },
+  {
+    "word": "küpsetis",
+    "en": "pastry, baked goods",
+    "ru": "выпечка",
+    "tr": "fırın ürünü, hamur işi"
+  },
+  {
+    "word": "vahepala",
+    "en": "snack",
+    "ru": "перекус",
+    "tr": "atıştırmalık, ara öğün"
+  },
+  {
+    "word": "kiirtoit",
+    "en": "fast food",
+    "ru": "фастфуд",
+    "tr": "hazır yemek, fast food"
+  },
+  {
+    "word": "taimetoitlane",
+    "en": "vegetarian",
+    "ru": "вегетарианец",
+    "tr": "vejetaryen"
+  },
+  {
+    "word": "portsjon",
+    "en": "portion",
+    "ru": "порция",
+    "tr": "porsiyon"
+  },
+  {
+    "word": "söögikoht",
+    "en": "eatery",
+    "ru": "заведение общепита",
+    "tr": "yemek yenen yer, lokanta"
+  },
+  {
+    "word": "ettekandja",
+    "en": "waiter",
+    "ru": "официант",
+    "tr": "garson"
+  },
+  {
+    "word": "jootraha",
+    "en": "tip",
+    "ru": "чаевые",
+    "tr": "bahşiş"
+  },
+  {
+    "word": "lauda broneerima",
+    "en": "to book a table",
+    "ru": "бронировать столик",
+    "tr": "masa ayırtmak"
+  },
+  {
+    "word": "valmistama",
+    "en": "to prepare",
+    "ru": "готовить",
+    "tr": "yemek hazırlamak"
+  },
+  {
+    "word": "küpsetama",
+    "en": "to bake",
+    "ru": "печь",
+    "tr": "fırında pişirmek"
+  },
+  {
+    "word": "praadima",
+    "en": "to fry",
+    "ru": "жарить",
+    "tr": "kızartmak"
+  },
+  {
+    "word": "keetma",
+    "en": "to boil",
+    "ru": "варить",
+    "tr": "kaynatmak, haşlamak"
+  },
+  {
+    "word": "hautama",
+    "en": "to stew",
+    "ru": "тушить",
+    "tr": "kısık ateşte pişirmek"
+  },
+  {
+    "word": "koorima",
+    "en": "to peel",
+    "ru": "чистить (от кожуры)",
+    "tr": "kabuğunu soymak"
+  },
+  {
+    "word": "hakkima",
+    "en": "to chop",
+    "ru": "мелко нарезать",
+    "tr": "ince ince doğramak"
+  },
+  {
+    "word": "maitsestama",
+    "en": "to season",
+    "ru": "приправлять",
+    "tr": "baharat eklemek, tatlandırmak"
+  },
+  {
+    "word": "serveerima",
+    "en": "to serve",
+    "ru": "подавать (на стол)",
+    "tr": "servis etmek, sofraya getirmek"
+  },
+  {
+    "word": "külmutama",
+    "en": "to freeze",
+    "ru": "замораживать",
+    "tr": "dondurmak"
+  },
+  {
+    "word": "kõrbema",
+    "en": "to burn (of food)",
+    "ru": "подгорать",
+    "tr": "yanmak (yemek)"
+  },
+  {
+    "word": "maitsma",
+    "en": "to taste (try)",
+    "ru": "пробовать на вкус",
+    "tr": "tadına bakmak"
+  },
+  {
+    "word": "maitsema",
+    "en": "to taste (of); to be to one's liking",
+    "ru": "нравиться (о еде); иметь вкус",
+    "tr": "tadı olmak; hoşuna gitmek (yemek)"
+  },
+  {
+    "word": "riknema",
+    "en": "to go bad",
+    "ru": "портиться",
+    "tr": "bozulmak"
+  },
+  {
+    "word": "vürtsikas",
+    "en": "spicy",
+    "ru": "пряный, острый",
+    "tr": "baharatlı, acılı"
+  },
+  {
+    "word": "mõru",
+    "en": "bitter",
+    "ru": "горький",
+    "tr": "acı (tat)"
+  },
+  {
+    "word": "mahlane",
+    "en": "juicy",
+    "ru": "сочный",
+    "tr": "sulu"
+  },
+  {
+    "word": "krõbe",
+    "en": "crispy",
+    "ru": "хрустящий",
+    "tr": "çıtır"
+  },
+  {
+    "word": "toores",
+    "en": "raw",
+    "ru": "сырой",
+    "tr": "çiğ"
+  },
+  {
+    "word": "küps",
+    "en": "ripe; cooked (done)",
+    "ru": "спелый; готовый (о еде)",
+    "tr": "olgun; pişmiş"
+  },
+  {
+    "word": "rasvane",
+    "en": "fatty",
+    "ru": "жирный",
+    "tr": "yağlı"
+  },
+  {
+    "word": "lahja",
+    "en": "low-fat",
+    "ru": "нежирный",
+    "tr": "az yağlı"
+  },
+  {
+    "word": "maitsetu",
+    "en": "bland",
+    "ru": "безвкусный",
+    "tr": "tatsız"
+  },
+  {
+    "word": "kange",
+    "en": "strong (of coffee, drinks)",
+    "ru": "крепкий (о кофе, напитках)",
+    "tr": "sert, koyu (kahve veya içecek)"
+  },
+  {
+    "word": "gaseeritud",
+    "en": "sparkling",
+    "ru": "газированный",
+    "tr": "gazlı"
+  },
+  {
+    "word": "kõlblik kuni",
+    "en": "use by",
+    "ru": "годен до",
+    "tr": "son tüketim tarihi"
+  },
+  {
+    "word": "ilmateade",
+    "en": "weather forecast",
+    "ru": "прогноз погоды",
+    "tr": "hava tahmini"
+  },
+  {
+    "word": "aastaaeg",
+    "en": "season (of the year)",
+    "ru": "время года",
+    "tr": "mevsim"
+  },
+  {
+    "word": "äike",
+    "en": "thunderstorm",
+    "ru": "гроза",
+    "tr": "gök gürültülü fırtına"
+  },
+  {
+    "word": "udu",
+    "en": "fog",
+    "ru": "туман",
+    "tr": "sis"
+  },
+  {
+    "word": "lörts",
+    "en": "sleet",
+    "ru": "мокрый снег",
+    "tr": "sulu kar"
+  },
+  {
+    "word": "pakane",
+    "en": "hard frost",
+    "ru": "мороз",
+    "tr": "şiddetli don"
+  },
+  {
+    "word": "vikerkaar",
+    "en": "rainbow",
+    "ru": "радуга",
+    "tr": "gökkuşağı"
+  },
+  {
+    "word": "jahe",
+    "en": "cool, chilly",
+    "ru": "прохладный",
+    "tr": "serin"
+  },
+  {
+    "word": "libe",
+    "en": "slippery",
+    "ru": "скользкий",
+    "tr": "kaygan"
+  },
+  {
+    "word": "muutlik",
+    "en": "changeable",
+    "ru": "переменчивый",
+    "tr": "değişken"
+  },
+  {
+    "word": "selgima",
+    "en": "to clear up",
+    "ru": "проясняться",
+    "tr": "açılmak (hava)"
+  },
+  {
+    "word": "sulama",
+    "en": "to melt, to thaw",
+    "ru": "таять",
+    "tr": "erimek, çözülmek"
+  },
+  {
+    "word": "metsloom",
+    "en": "wild animal",
+    "ru": "дикое животное",
+    "tr": "yabani hayvan"
+  },
+  {
+    "word": "putukas",
+    "en": "insect",
+    "ru": "насекомое",
+    "tr": "böcek"
+  },
+  {
+    "word": "puuk",
+    "en": "tick",
+    "ru": "клещ",
+    "tr": "kene"
+  },
+  {
+    "word": "rändlind",
+    "en": "migratory bird",
+    "ru": "перелётная птица",
+    "tr": "göçmen kuş"
+  },
+  {
+    "word": "põder",
+    "en": "elk, moose",
+    "ru": "лось",
+    "tr": "sığın"
+  },
+  {
+    "word": "hüljes",
+    "en": "seal",
+    "ru": "тюлень",
+    "tr": "fok"
+  },
+  {
+    "word": "liik",
+    "en": "species",
+    "ru": "вид (животных, растений)",
+    "tr": "tür"
+  },
+  {
+    "word": "taim",
+    "en": "plant",
+    "ru": "растение",
+    "tr": "bitki"
+  },
+  {
+    "word": "põõsas",
+    "en": "bush, shrub",
+    "ru": "куст",
+    "tr": "çalı"
+  },
+  {
+    "word": "õitsema",
+    "en": "to bloom",
+    "ru": "цвести",
+    "tr": "çiçek açmak"
+  },
+  {
+    "word": "istutama",
+    "en": "to plant",
+    "ru": "сажать (растения)",
+    "tr": "bitki dikmek"
+  },
+  {
+    "word": "korjama",
+    "en": "to pick, to gather",
+    "ru": "собирать (ягоды, грибы)",
+    "tr": "toplamak (meyve, mantar)"
+  },
+  {
+    "word": "saak",
+    "en": "harvest, crop",
+    "ru": "урожай",
+    "tr": "hasat, ürün"
+  },
+  {
+    "word": "maastik",
+    "en": "landscape",
+    "ru": "ландшафт, местность",
+    "tr": "manzara, arazi yapısı"
+  },
+  {
+    "word": "rannik",
+    "en": "coast",
+    "ru": "побережье",
+    "tr": "kıyı"
+  },
+  {
+    "word": "raba",
+    "en": "bog",
+    "ru": "болото",
+    "tr": "turba bataklığı"
+  },
+  {
+    "word": "oja",
+    "en": "stream, brook",
+    "ru": "ручей",
+    "tr": "dere"
+  },
+  {
+    "word": "küngas",
+    "en": "hill",
+    "ru": "холм",
+    "tr": "tepe"
+  },
+  {
+    "word": "matkarada",
+    "en": "hiking trail",
+    "ru": "туристическая тропа",
+    "tr": "doğa yürüyüşü parkuru"
+  },
+  {
+    "word": "rahvuspark",
+    "en": "national park",
+    "ru": "национальный парк",
+    "tr": "millî park"
+  },
+  {
+    "word": "keskkond",
+    "en": "environment",
+    "ru": "окружающая среда",
+    "tr": "çevre"
+  },
+  {
+    "word": "keskkonnasõbralik",
+    "en": "environmentally friendly",
+    "ru": "экологичный",
+    "tr": "çevre dostu"
+  },
+  {
+    "word": "looduskaitse",
+    "en": "nature conservation",
+    "ru": "охрана природы",
+    "tr": "doğayı koruma"
+  },
+  {
+    "word": "reostus",
+    "en": "pollution",
+    "ru": "загрязнение",
+    "tr": "kirlilik"
+  },
+  {
+    "word": "reostama",
+    "en": "to pollute",
+    "ru": "загрязнять",
+    "tr": "kirletmek"
+  },
+  {
+    "word": "sorteerima",
+    "en": "to sort (waste)",
+    "ru": "сортировать (мусор)",
+    "tr": "atıkları ayırmak"
+  },
+  {
+    "word": "taaskasutama",
+    "en": "to reuse, to recycle",
+    "ru": "перерабатывать, использовать повторно",
+    "tr": "yeniden kullanmak, geri dönüştürmek"
+  },
+  {
+    "word": "pakend",
+    "en": "packaging",
+    "ru": "упаковка",
+    "tr": "ambalaj"
+  },
+  {
+    "word": "kliimamuutus",
+    "en": "climate change",
+    "ru": "изменение климата",
+    "tr": "iklim değişikliği"
+  },
+  {
+    "word": "taastuvenergia",
+    "en": "renewable energy",
+    "ru": "возобновляемая энергия",
+    "tr": "yenilenebilir enerji"
+  },
+  {
+    "word": "maapiirkond",
+    "en": "rural area",
+    "ru": "сельская местность",
+    "tr": "kırsal bölge"
+  },
+  {
+    "word": "äärelinn",
+    "en": "suburb",
+    "ru": "пригород",
+    "tr": "banliyö"
+  },
+  {
+    "word": "põllumajandus",
+    "en": "agriculture",
+    "ru": "сельское хозяйство",
+    "tr": "tarım"
+  },
+  {
+    "word": "rahvarohke",
+    "en": "crowded",
+    "ru": "многолюдный",
+    "tr": "kalabalık"
+  },
+  {
+    "word": "emakeel",
+    "en": "mother tongue",
+    "ru": "родной язык",
+    "tr": "ana dil"
+  },
+  {
+    "word": "võõrkeel",
+    "en": "foreign language",
+    "ru": "иностранный язык",
+    "tr": "yabancı dil"
+  },
+  {
+    "word": "riigikeel",
+    "en": "official language",
+    "ru": "государственный язык",
+    "tr": "resmî dil"
+  },
+  {
+    "word": "keeleoskus",
+    "en": "language proficiency",
+    "ru": "владение языком",
+    "tr": "dil yeterliliği"
+  },
+  {
+    "word": "sõnavara",
+    "en": "vocabulary",
+    "ru": "словарный запас",
+    "tr": "kelime dağarcığı"
+  },
+  {
+    "word": "hääldus",
+    "en": "pronunciation",
+    "ru": "произношение",
+    "tr": "telaffuz"
+  },
+  {
+    "word": "kakskeelne",
+    "en": "bilingual",
+    "ru": "двуязычный",
+    "tr": "iki dilli"
+  },
+  {
+    "word": "tõlkima",
+    "en": "to translate",
+    "ru": "переводить",
+    "tr": "çevirmek, tercüme etmek"
+  },
+  {
+    "word": "väljendama",
+    "en": "to express",
+    "ru": "выражать",
+    "tr": "ifade etmek"
+  },
+  {
+    "word": "sujuvalt",
+    "en": "smoothly; fluently",
+    "ru": "плавно; бегло",
+    "tr": "akıcı bir şekilde, sorunsuzca"
+  },
+  {
+    "word": "komme",
+    "en": "custom",
+    "ru": "обычай",
+    "tr": "görenek, âdet"
+  },
+  {
+    "word": "rahvatants",
+    "en": "folk dance",
+    "ru": "народный танец",
+    "tr": "halk dansı"
+  },
+  {
+    "word": "rahvuslik",
+    "en": "national",
+    "ru": "национальный",
+    "tr": "ulusal, millî"
+  },
+  {
+    "word": "ajakirjanik",
+    "en": "journalist",
+    "ru": "журналист",
+    "tr": "gazeteci"
+  },
+  {
+    "word": "artikkel",
+    "en": "article",
+    "ru": "статья",
+    "tr": "makale"
+  },
+  {
+    "word": "pealkiri",
+    "en": "headline",
+    "ru": "заголовок",
+    "tr": "başlık"
+  },
+  {
+    "word": "intervjuu",
+    "en": "interview",
+    "ru": "интервью",
+    "tr": "röportaj"
+  },
+  {
+    "word": "allikas",
+    "en": "source",
+    "ru": "источник",
+    "tr": "kaynak"
+  },
+  {
+    "word": "avaldama",
+    "en": "to publish",
+    "ru": "публиковать",
+    "tr": "yayımlamak"
+  },
+  {
+    "word": "ilmuma",
+    "en": "to come out, to be published",
+    "ru": "выходить (в печати)",
+    "tr": "yayımlanmak, çıkmak"
+  },
+  {
+    "word": "teatama",
+    "en": "to inform, to report; to notify, to report",
+    "ru": "сообщать",
+    "tr": "bildirmek; haber vermek"
+  },
+  {
+    "word": "mõjutama",
+    "en": "to influence",
+    "ru": "влиять",
+    "tr": "etkilemek"
+  },
+  {
+    "word": "jälgima",
+    "en": "to follow (news), to monitor",
+    "ru": "следить (за)",
+    "tr": "takip etmek, izlemek"
+  },
+  {
+    "word": "saade",
+    "en": "programme, show",
+    "ru": "передача",
+    "tr": "program"
+  },
+  {
+    "word": "saatejuht",
+    "en": "presenter, host",
+    "ru": "ведущий",
+    "tr": "sunucu"
+  },
+  {
+    "word": "otseülekanne",
+    "en": "live broadcast",
+    "ru": "прямая трансляция",
+    "tr": "canlı yayın"
+  },
+  {
+    "word": "veebileht",
+    "en": "web page",
+    "ru": "веб-страница",
+    "tr": "web sayfası"
+  },
+  {
+    "word": "sotsiaalmeedia",
+    "en": "social media",
+    "ru": "социальные сети",
+    "tr": "sosyal medya"
+  },
+  {
+    "word": "kasutaja",
+    "en": "user",
+    "ru": "пользователь",
+    "tr": "kullanıcı"
+  },
+  {
+    "word": "alla laadima",
+    "en": "to download",
+    "ru": "скачивать",
+    "tr": "indirmek"
+  },
+  {
+    "word": "jagama",
+    "en": "to share",
+    "ru": "делиться",
+    "tr": "paylaşmak"
+  },
+  {
+    "word": "sisse logima",
+    "en": "to log in",
+    "ru": "входить в систему",
+    "tr": "oturum açmak, giriş yapmak"
+  },
+  {
+    "word": "levi",
+    "en": "network coverage",
+    "ru": "связь (покрытие сети)",
+    "tr": "şebeke kapsama alanı"
+  },
+  {
+    "word": "vastamata kõne",
+    "en": "missed call",
+    "ru": "пропущенный звонок",
+    "tr": "cevapsız arama"
+  },
+  {
+    "word": "kättesaadav",
+    "en": "reachable, available",
+    "ru": "доступный (на связи)",
+    "tr": "ulaşılabilir"
+  },
+  {
+    "word": "tagasi helistama",
+    "en": "to call back",
+    "ru": "перезвонить",
+    "tr": "geri aramak"
+  },
+  {
+    "word": "kuulutus",
+    "en": "advertisement, classified ad",
+    "ru": "объявление",
+    "tr": "ilan"
+  },
+  {
+    "word": "teadaanne",
+    "en": "announcement",
+    "ru": "извещение",
+    "tr": "duyuru"
+  },
+  {
+    "word": "lisainfo",
+    "en": "further information",
+    "ru": "дополнительная информация",
+    "tr": "ek bilgi"
+  },
+  {
+    "word": "kehtima",
+    "en": "to be valid",
+    "ru": "быть действительным; действовать (быть в силе)",
+    "tr": "geçerli olmak; yürürlükte olmak"
+  },
+  {
+    "word": "toimuma",
+    "en": "to take place",
+    "ru": "состояться",
+    "tr": "gerçekleşmek"
+  },
+  {
+    "word": "isikutunnistus",
+    "en": "ID card",
+    "ru": "удостоверение личности",
+    "tr": "kimlik kartı"
+  },
+  {
+    "word": "tõend",
+    "en": "certificate",
+    "ru": "справка",
+    "tr": "belge"
+  },
+  {
+    "word": "allkiri",
+    "en": "signature",
+    "ru": "подпись",
+    "tr": "imza"
+  },
+  {
+    "word": "allkirjastama",
+    "en": "to sign",
+    "ru": "подписывать",
+    "tr": "imzalamak"
+  },
+  {
+    "word": "aegunud",
+    "en": "expired",
+    "ru": "просроченный",
+    "tr": "süresi dolmuş"
+  },
+  {
+    "word": "pikendama",
+    "en": "to extend",
+    "ru": "продлевать",
+    "tr": "süresini uzatmak"
+  },
+  {
+    "word": "elamisluba",
+    "en": "residence permit",
+    "ru": "вид на жительство",
+    "tr": "oturma izni"
+  },
+  {
+    "word": "kodanik",
+    "en": "citizen",
+    "ru": "гражданин",
+    "tr": "vatandaş"
+  },
+  {
+    "word": "välismaalane",
+    "en": "foreigner",
+    "ru": "иностранец",
+    "tr": "yabancı"
+  },
+  {
+    "word": "elukoht",
+    "en": "place of residence",
+    "ru": "место жительства",
+    "tr": "ikamet yeri"
+  },
+  {
+    "word": "registreerima",
+    "en": "to register",
+    "ru": "регистрировать",
+    "tr": "kaydetmek, kayıt yaptırmak"
+  },
+  {
+    "word": "avaldus",
+    "en": "application",
+    "ru": "заявление",
+    "tr": "dilekçe, başvuru"
+  },
+  {
+    "word": "taotlus",
+    "en": "application, request",
+    "ru": "ходатайство",
+    "tr": "başvuru, talep"
+  },
+  {
+    "word": "taotlema",
+    "en": "to apply for",
+    "ru": "ходатайствовать",
+    "tr": "başvurmak, talep etmek"
+  },
+  {
+    "word": "esitama",
+    "en": "to submit",
+    "ru": "подавать (заявление)",
+    "tr": "sunmak, teslim etmek"
+  },
+  {
+    "word": "riigilõiv",
+    "en": "state fee",
+    "ru": "госпошлина",
+    "tr": "devlet harcı"
+  },
+  {
+    "word": "ametnik",
+    "en": "civil servant",
+    "ru": "чиновник",
+    "tr": "memur"
+  },
+  {
+    "word": "ametiasutus",
+    "en": "government agency",
+    "ru": "государственное учреждение",
+    "tr": "kamu kurumu"
+  },
+  {
+    "word": "maks",
+    "en": "tax",
+    "ru": "налог",
+    "tr": "vergi"
+  },
+  {
+    "word": "tulumaks",
+    "en": "income tax",
+    "ru": "подоходный налог",
+    "tr": "gelir vergisi"
+  },
+  {
+    "word": "maksuamet",
+    "en": "tax office",
+    "ru": "налоговый департамент",
+    "tr": "vergi dairesi"
+  },
+  {
+    "word": "tuludeklaratsioon",
+    "en": "income tax return",
+    "ru": "декларация о доходах",
+    "tr": "gelir vergisi beyannamesi"
+  },
+  {
+    "word": "deklareerima",
+    "en": "to declare",
+    "ru": "декларировать",
+    "tr": "beyan etmek"
+  },
+  {
+    "word": "toetus",
+    "en": "benefit, allowance",
+    "ru": "пособие",
+    "tr": "sosyal yardım, ödenek"
+  },
+  {
+    "word": "trahv",
+    "en": "fine",
+    "ru": "штраф",
+    "tr": "para cezası"
+  },
+  {
+    "word": "kuritegu",
+    "en": "crime",
+    "ru": "преступление",
+    "tr": "suç"
+  },
+  {
+    "word": "rikkuma",
+    "en": "to violate",
+    "ru": "нарушать",
+    "tr": "ihlal etmek"
+  },
+  {
+    "word": "kohus",
+    "en": "court",
+    "ru": "суд",
+    "tr": "mahkeme"
+  },
+  {
+    "word": "karistus",
+    "en": "punishment",
+    "ru": "наказание",
+    "tr": "ceza"
+  },
+  {
+    "word": "valimised",
+    "en": "elections",
+    "ru": "выборы",
+    "tr": "seçimler"
+  },
+  {
+    "word": "hääletama",
+    "en": "to vote",
+    "ru": "голосовать",
+    "tr": "oy kullanmak"
+  },
+  {
+    "word": "kandidaat",
+    "en": "candidate",
+    "ru": "кандидат",
+    "tr": "aday"
+  },
+  {
+    "word": "erakond",
+    "en": "political party",
+    "ru": "партия",
+    "tr": "siyasi parti"
+  },
+  {
+    "word": "valitsus",
+    "en": "government",
+    "ru": "правительство",
+    "tr": "hükûmet"
+  },
+  {
+    "word": "omavalitsus",
+    "en": "local government",
+    "ru": "самоуправление",
+    "tr": "yerel yönetim"
+  },
+  {
+    "word": "seadus",
+    "en": "law",
+    "ru": "закон",
+    "tr": "kanun, yasa"
+  },
+  {
+    "word": "õigus",
+    "en": "right",
+    "ru": "право",
+    "tr": "hak"
+  },
+  {
+    "word": "järgima",
+    "en": "to comply with",
+    "ru": "соблюдать",
+    "tr": "uymak, riayet etmek"
+  },
+  {
+    "word": "ametlik",
+    "en": "official",
+    "ru": "официальный",
+    "tr": "resmî"
+  },
+  {
+    "word": "seaduslik",
+    "en": "legal",
+    "ru": "законный",
+    "tr": "yasal"
+  },
+  {
+    "word": "oluline",
+    "en": "important",
+    "ru": "важный",
+    "tr": "önemli"
+  },
+  {
+    "word": "erinev",
+    "en": "different",
+    "ru": "разный, отличающийся",
+    "tr": "farklı"
+  },
+  {
+    "word": "sarnane",
+    "en": "similar",
+    "ru": "похожий",
+    "tr": "benzer"
+  },
+  {
+    "word": "tavaline",
+    "en": "usual, ordinary",
+    "ru": "обычный",
+    "tr": "olağan, sıradan"
+  },
+  {
+    "word": "võimalik",
+    "en": "possible",
+    "ru": "возможный",
+    "tr": "mümkün"
+  },
+  {
+    "word": "vajalik",
+    "en": "necessary",
+    "ru": "необходимый",
+    "tr": "gerekli"
+  },
+  {
+    "word": "keeruline",
+    "en": "complicated",
+    "ru": "сложный",
+    "tr": "karmaşık"
+  },
+  {
+    "word": "kindel",
+    "en": "sure, certain",
+    "ru": "уверенный, определённый",
+    "tr": "emin, kesin"
+  },
+  {
+    "word": "sobiv",
+    "en": "suitable",
+    "ru": "подходящий",
+    "tr": "uygun"
+  },
+  {
+    "word": "peamine",
+    "en": "main",
+    "ru": "главный",
+    "tr": "ana, başlıca"
+  },
+  {
+    "word": "tavaliselt",
+    "en": "usually",
+    "ru": "обычно",
+    "tr": "genellikle"
+  },
+  {
+    "word": "kahjuks",
+    "en": "unfortunately",
+    "ru": "к сожалению",
+    "tr": "ne yazık ki"
+  },
+  {
+    "word": "õnneks",
+    "en": "fortunately",
+    "ru": "к счастью",
+    "tr": "neyse ki"
+  },
+  {
+    "word": "kindlasti",
+    "en": "certainly",
+    "ru": "обязательно, наверняка",
+    "tr": "kesinlikle, mutlaka"
+  },
+  {
+    "word": "tõenäoliselt",
+    "en": "probably",
+    "ru": "вероятно",
+    "tr": "muhtemelen"
+  },
+  {
+    "word": "eriti",
+    "en": "especially",
+    "ru": "особенно",
+    "tr": "özellikle"
+  },
+  {
+    "word": "peaaegu",
+    "en": "almost",
+    "ru": "почти",
+    "tr": "neredeyse"
+  },
+  {
+    "word": "tegelikult",
+    "en": "actually",
+    "ru": "на самом деле",
+    "tr": "aslında"
+  },
+  {
+    "word": "kuigi",
+    "en": "although",
+    "ru": "хотя",
+    "tr": "her ne kadar, olsa da"
+  },
+  {
+    "word": "kuna",
+    "en": "because, since",
+    "ru": "поскольку, так как",
+    "tr": "çünkü, zira"
+  },
+  {
+    "word": "kuid",
+    "en": "but, however",
+    "ru": "но, однако",
+    "tr": "ama, ancak"
+  },
+  {
+    "word": "seega",
+    "en": "thus, so",
+    "ru": "следовательно, итак",
+    "tr": "dolayısıyla, öyleyse"
+  },
+  {
+    "word": "seetõttu",
+    "en": "therefore",
+    "ru": "поэтому",
+    "tr": "bu nedenle"
+  },
+  {
+    "word": "siiski",
+    "en": "nevertheless",
+    "ru": "всё-таки, всё же",
+    "tr": "yine de"
+  },
+  {
+    "word": "vaid",
+    "en": "but (after negation)",
+    "ru": "а (после отрицания)",
+    "tr": "değil de (olumsuz ifadeden sonra)"
+  },
+  {
+    "word": "ega",
+    "en": "nor, and not",
+    "ru": "и не, ни",
+    "tr": "ne de"
+  },
+  {
+    "word": "selleks et",
+    "en": "in order to",
+    "ru": "для того чтобы",
+    "tr": "-mek için"
+  },
+  {
+    "word": "niipea kui",
+    "en": "as soon as",
+    "ru": "как только",
+    "tr": "olur olmaz"
+  },
+  {
+    "word": "muidu",
+    "en": "otherwise",
+    "ru": "иначе, а то",
+    "tr": "yoksa, aksi takdirde"
+  },
+  {
+    "word": "lisaks",
+    "en": "in addition",
+    "ru": "кроме того",
+    "tr": "ayrıca, buna ek olarak"
+  },
+  {
+    "word": "samuti",
+    "en": "also, likewise",
+    "ru": "также",
+    "tr": "ayrıca, aynı şekilde"
+  },
+  {
+    "word": "hulk",
+    "en": "amount, quantity",
+    "ru": "количество",
+    "tr": "miktar"
+  },
+  {
+    "word": "enamik",
+    "en": "most, majority",
+    "ru": "большинство",
+    "tr": "çoğunluk"
+  },
+  {
+    "word": "umbes",
+    "en": "approximately",
+    "ru": "примерно",
+    "tr": "yaklaşık"
+  },
+  {
+    "word": "vähemalt",
+    "en": "at least",
+    "ru": "по крайней мере",
+    "tr": "en azından"
+  },
+  {
+    "word": "üsna",
+    "en": "quite, rather",
+    "ru": "довольно",
+    "tr": "oldukça"
+  },
+  {
+    "word": "täiesti",
+    "en": "completely",
+    "ru": "совершенно",
+    "tr": "tamamen"
+  },
+  {
+    "word": "ülejäänud",
+    "en": "the rest, remaining",
+    "ru": "остальной",
+    "tr": "geri kalan"
+  },
+  {
+    "word": "esiteks",
+    "en": "firstly",
+    "ru": "во-первых",
+    "tr": "ilk olarak"
+  },
+  {
+    "word": "kokkuvõtteks",
+    "en": "in conclusion",
+    "ru": "в заключение",
+    "tr": "sonuç olarak"
+  },
+  {
+    "word": "muide",
+    "en": "by the way",
+    "ru": "кстати",
+    "tr": "bu arada"
+  },
+  {
+    "word": "igatahes",
+    "en": "anyway, in any case",
+    "ru": "во всяком случае",
+    "tr": "her hâlükârda"
+  },
+  {
+    "word": "teisisõnu",
+    "en": "in other words",
+    "ru": "другими словами",
+    "tr": "başka bir deyişle"
+  },
+  {
+    "word": "lõpuks",
+    "en": "finally",
+    "ru": "наконец",
+    "tr": "sonunda"
+  },
+  {
+    "word": "tunduma",
+    "en": "to seem",
+    "ru": "казаться",
+    "tr": "gibi görünmek"
+  },
+  {
+    "word": "tähendama",
+    "en": "to mean",
+    "ru": "означать",
+    "tr": "anlamına gelmek"
+  },
+  {
+    "word": "punane",
+    "en": "red",
+    "ru": "красный",
+    "tr": "kırmızı"
+  },
+  {
+    "word": "sinine",
+    "en": "blue",
+    "ru": "синий",
+    "tr": "mavi"
+  },
+  {
+    "word": "kollane",
+    "en": "yellow",
+    "ru": "жёлтый",
+    "tr": "sarı"
+  },
+  {
+    "word": "roheline",
+    "en": "green",
+    "ru": "зелёный",
+    "tr": "yeşil"
+  },
+  {
+    "word": "must",
+    "en": "black",
+    "ru": "чёрный",
+    "tr": "siyah"
+  },
+  {
+    "word": "valge",
+    "en": "white",
+    "ru": "белый",
+    "tr": "beyaz"
+  },
+  {
+    "word": "hall",
+    "en": "grey",
+    "ru": "серый",
+    "tr": "gri"
+  },
+  {
+    "word": "pruun",
+    "en": "brown",
+    "ru": "коричневый",
+    "tr": "kahverengi"
+  },
+  {
+    "word": "oranž",
+    "en": "orange",
+    "ru": "оранжевый",
+    "tr": "turuncu"
+  },
+  {
+    "word": "roosa",
+    "en": "pink",
+    "ru": "розовый",
+    "tr": "pembe"
+  },
+  {
+    "word": "lilla",
+    "en": "purple",
+    "ru": "фиолетовый",
+    "tr": "mor"
+  },
+  {
+    "word": "helesinine",
+    "en": "light blue",
+    "ru": "голубой",
+    "tr": "açık mavi"
+  },
+  {
+    "word": "olema",
+    "en": "to be",
+    "ru": "быть",
+    "tr": "olmak"
+  },
+  {
+    "word": "elama",
+    "en": "to live",
+    "ru": "жить",
+    "tr": "yaşamak"
+  },
+  {
+    "word": "rääkima",
+    "en": "to speak",
+    "ru": "говорить",
+    "tr": "konuşmak"
+  },
+  {
+    "word": "ütlema",
+    "en": "to say",
+    "ru": "сказать",
+    "tr": "söylemek"
+  },
+  {
+    "word": "sööma",
+    "en": "to eat",
+    "ru": "есть",
+    "tr": "yemek"
+  },
+  {
+    "word": "jooma",
+    "en": "to drink",
+    "ru": "пить",
+    "tr": "içmek"
+  },
+  {
+    "word": "kirjutama",
+    "en": "to write",
+    "ru": "писать",
+    "tr": "yazmak"
+  },
+  {
+    "word": "lugema",
+    "en": "to read",
+    "ru": "читать",
+    "tr": "okumak"
+  },
+  {
+    "word": "töötama",
+    "en": "to work",
+    "ru": "работать",
+    "tr": "çalışmak"
+  },
+  {
+    "word": "mängima",
+    "en": "to play",
+    "ru": "играть",
+    "tr": "oynamak"
+  },
+  {
+    "word": "puhkama",
+    "en": "to rest",
+    "ru": "отдыхать",
+    "tr": "dinlenmek"
+  },
+  {
+    "word": "minema",
+    "en": "to go",
+    "ru": "идти",
+    "tr": "gitmek"
+  },
+  {
+    "word": "tulema",
+    "en": "to come",
+    "ru": "приходить",
+    "tr": "gelmek"
+  },
+  {
+    "word": "käima",
+    "en": "to go (regularly), to visit",
+    "ru": "ходить",
+    "tr": "düzenli olarak gitmek; ziyaret etmek"
+  },
+  {
+    "word": "ostma",
+    "en": "to buy",
+    "ru": "покупать",
+    "tr": "satın almak"
+  },
+  {
+    "word": "müüma",
+    "en": "to sell",
+    "ru": "продавать",
+    "tr": "satmak"
+  },
+  {
+    "word": "jooksma",
+    "en": "to run",
+    "ru": "бегать",
+    "tr": "koşmak"
+  },
+  {
+    "word": "nägema",
+    "en": "to see",
+    "ru": "видеть",
+    "tr": "görmek"
+  },
+  {
+    "word": "vaatama",
+    "en": "to watch, to look",
+    "ru": "смотреть",
+    "tr": "izlemek; bakmak"
+  },
+  {
+    "word": "mõtlema",
+    "en": "to think",
+    "ru": "думать",
+    "tr": "düşünmek"
+  },
+  {
+    "word": "istuma",
+    "en": "to sit",
+    "ru": "сидеть",
+    "tr": "oturmak"
+  },
+  {
+    "word": "sõitma",
+    "en": "to drive, to ride",
+    "ru": "ехать",
+    "tr": "araçla gitmek; araç sürmek"
+  },
+  {
+    "word": "jalutama",
+    "en": "to walk, to stroll",
+    "ru": "гулять",
+    "tr": "yürümek; gezintiye çıkmak"
+  },
+  {
+    "word": "magama",
+    "en": "to sleep",
+    "ru": "спать",
+    "tr": "uyumak"
+  },
+  {
+    "word": "tantsima",
+    "en": "to dance",
+    "ru": "танцевать",
+    "tr": "dans etmek"
+  },
+  {
+    "word": "laulma",
+    "en": "to sing",
+    "ru": "петь",
+    "tr": "şarkı söylemek"
+  },
+  {
+    "word": "aitama",
+    "en": "to help",
+    "ru": "помогать",
+    "tr": "yardım etmek"
+  },
+  {
+    "word": "otsima",
+    "en": "to look for, to search",
+    "ru": "искать",
+    "tr": "aramak"
+  },
+  {
+    "word": "armastama",
+    "en": "to love",
+    "ru": "любить",
+    "tr": "sevmek"
+  },
+  {
+    "word": "küsima",
+    "en": "to ask (a question)",
+    "ru": "спрашивать",
+    "tr": "soru sormak"
+  },
+  {
+    "word": "vastama",
+    "en": "to answer",
+    "ru": "отвечать",
+    "tr": "cevap vermek; yanıtlamak"
+  },
+  {
+    "word": "õpetama",
+    "en": "to teach",
+    "ru": "учить (преподавать)",
+    "tr": "öğretmek"
+  },
+  {
+    "word": "õppima",
+    "en": "to learn, to study",
+    "ru": "учиться, изучать",
+    "tr": "öğrenmek; ders çalışmak"
+  },
+  {
+    "word": "ootama",
+    "en": "to wait",
+    "ru": "ждать",
+    "tr": "beklemek"
+  },
+  {
+    "word": "kuulma",
+    "en": "to hear",
+    "ru": "слышать",
+    "tr": "duymak"
+  },
+  {
+    "word": "kuulama",
+    "en": "to listen",
+    "ru": "слушать",
+    "tr": "dinlemek"
+  },
+  {
+    "word": "unustama",
+    "en": "to forget",
+    "ru": "забывать",
+    "tr": "unutmak"
+  },
+  {
+    "word": "unistama",
+    "en": "to dream (of), to daydream",
+    "ru": "мечтать",
+    "tr": "hayal kurmak"
+  },
+  {
+    "word": "ujuma",
+    "en": "to swim",
+    "ru": "плавать",
+    "tr": "yüzmek"
+  },
+  {
+    "word": "pildistama",
+    "en": "to take pictures",
+    "ru": "фотографировать",
+    "tr": "fotoğraf çekmek"
+  },
+  {
+    "word": "kohtuma",
+    "en": "to meet",
+    "ru": "встречаться",
+    "tr": "buluşmak; görüşmek"
+  },
+  {
+    "word": "jääma",
+    "en": "to stay, to remain",
+    "ru": "оставаться",
+    "tr": "kalmak"
+  },
+  {
+    "word": "jätma",
+    "en": "to leave (something)",
+    "ru": "оставлять",
+    "tr": "bırakmak"
+  },
+  {
+    "word": "viima",
+    "en": "to take (somewhere), to carry",
+    "ru": "относить, отвозить",
+    "tr": "götürmek; taşımak"
+  },
+  {
+    "word": "tooma",
+    "en": "to bring",
+    "ru": "приносить",
+    "tr": "getirmek"
+  },
+  {
+    "word": "oskama",
+    "en": "to know how, to be skilled at",
+    "ru": "уметь",
+    "tr": "yapabilmek; bir şeyi yapmayı bilmek"
+  },
+  {
+    "word": "tahtma",
+    "en": "to want",
+    "ru": "хотеть",
+    "tr": "istemek"
+  },
+  {
+    "word": "kinkima",
+    "en": "to give as a present",
+    "ru": "дарить",
+    "tr": "hediye etmek"
+  },
+  {
+    "word": "tundma",
+    "en": "to feel; to know (a person)",
+    "ru": "чувствовать; знать (кого-то)",
+    "tr": "hissetmek; tanımak"
+  },
+  {
+    "word": "ärkama",
+    "en": "to wake up",
+    "ru": "просыпаться",
+    "tr": "uyanmak"
+  },
+  {
+    "word": "pakkuma",
+    "en": "to offer",
+    "ru": "предлагать",
+    "tr": "teklif etmek; ikram etmek"
+  },
+  {
+    "word": "võtama",
+    "en": "to take",
+    "ru": "брать",
+    "tr": "almak"
+  },
+  {
+    "word": "panema",
+    "en": "to put",
+    "ru": "класть",
+    "tr": "koymak"
+  },
+  {
+    "word": "andma",
+    "en": "to give",
+    "ru": "давать",
+    "tr": "vermek"
+  },
+  {
+    "word": "saama",
+    "en": "to get, to receive",
+    "ru": "получать",
+    "tr": "almak; elde etmek"
+  },
+  {
+    "word": "saatma",
+    "en": "to send",
+    "ru": "отправлять",
+    "tr": "göndermek"
+  },
+  {
+    "word": "naerma",
+    "en": "to laugh",
+    "ru": "смеяться",
+    "tr": "gülmek"
+  },
+  {
+    "word": "nutma",
+    "en": "to cry",
+    "ru": "плакать",
+    "tr": "ağlamak"
+  },
+  {
+    "word": "maksma",
+    "en": "to pay",
+    "ru": "платить",
+    "tr": "ödemek"
+  },
+  {
+    "word": "pesema",
+    "en": "to wash",
+    "ru": "мыть",
+    "tr": "yıkamak"
+  },
+  {
+    "word": "reisima",
+    "en": "to travel",
+    "ru": "путешествовать",
+    "tr": "seyahat etmek"
+  },
+  {
+    "word": "helistama",
+    "en": "to call (by phone)",
+    "ru": "звонить",
+    "tr": "telefonla aramak"
+  },
+  {
+    "word": "tegema",
+    "en": "to do, to make",
+    "ru": "делать",
+    "tr": "yapmak"
+  },
+  {
+    "word": "teadma",
+    "en": "to know (a fact)",
+    "ru": "знать",
+    "tr": "bilmek (bir bilgiyi)"
+  },
+  {
+    "word": "tort",
+    "en": "cake",
+    "ru": "торт",
+    "tr": "pasta"
+  },
+  {
+    "word": "kurk",
+    "en": "cucumber",
+    "ru": "огурец",
+    "tr": "salatalık"
+  },
+  {
+    "word": "vaip",
+    "en": "carpet",
+    "ru": "ковёр",
+    "tr": "halı"
+  },
+  {
+    "word": "kapp",
+    "en": "cupboard",
+    "ru": "шкаф",
+    "tr": "dolap"
+  },
+  {
+    "word": "pott",
+    "en": "pot",
+    "ru": "горшок",
+    "tr": "saksı; tencere"
+  },
+  {
+    "word": "tekk",
+    "en": "blanket",
+    "ru": "одеяло",
+    "tr": "battaniye"
+  },
+  {
+    "word": "kukk",
+    "en": "rooster",
+    "ru": "петух",
+    "tr": "horoz"
+  },
+  {
+    "word": "pidu",
+    "en": "party",
+    "ru": "праздник",
+    "tr": "parti; kutlama"
+  },
+  {
+    "word": "tuba",
+    "en": "room",
+    "ru": "комната",
+    "tr": "oda"
+  },
+  {
+    "word": "nuga",
+    "en": "knife",
+    "ru": "нож",
+    "tr": "bıçak"
+  },
+  {
+    "word": "Isik ja perekond",
+    "en": "Personal information and family",
+    "ru": "Человек и семья",
+    "tr": "Kişisel bilgiler ve aile"
+  },
+  {
+    "word": "usaldusväärne",
+    "en": "reliable",
+    "ru": "надёжный",
+    "tr": "güvenilir"
+  },
+  {
+    "word": "pensionile jääma",
+    "en": "to retire",
+    "ru": "выйти на пенсию",
+    "tr": "emekli olmak"
+  },
+  {
+    "word": "Kodu ja eluase",
+    "en": "Home and housing",
+    "ru": "Дом и жильё",
+    "tr": "Ev ve konut"
+  },
+  {
+    "word": "avar",
+    "en": "spacious",
+    "ru": "просторный",
+    "tr": "geniş, ferah"
+  },
+  {
+    "word": "niiske",
+    "en": "damp",
+    "ru": "сырой, влажный",
+    "tr": "rutubetli"
+  },
+  {
+    "word": "parandama",
+    "en": "to fix",
+    "ru": "чинить",
+    "tr": "onarmak"
+  },
+  {
+    "word": "Igapäevaelu ja aeg",
+    "en": "Daily life and time",
+    "ru": "Повседневная жизнь и время",
+    "tr": "Günlük yaşam ve zaman"
+  },
+  {
+    "word": "kohustus",
+    "en": "duty, obligation",
+    "ru": "обязанность",
+    "tr": "görev, yükümlülük"
+  },
+  {
+    "word": "tähtaeg",
+    "en": "deadline",
+    "ru": "срок",
+    "tr": "son tarih"
+  },
+  {
+    "word": "kokku leppima",
+    "en": "to agree on, to arrange",
+    "ru": "договариваться",
+    "tr": "anlaşmak, kararlaştırmak"
+  },
+  {
+    "word": "tähtpäev",
+    "en": "anniversary, special date",
+    "ru": "знаменательная дата",
+    "tr": "yıl dönümü, özel gün"
+  },
+  {
+    "word": "Vaba aeg ja harrastused",
+    "en": "Leisure and hobbies",
+    "ru": "Свободное время и увлечения",
+    "tr": "Boş zaman ve hobiler"
+  },
+  {
+    "word": "tähistama",
+    "en": "to celebrate",
+    "ru": "праздновать",
+    "tr": "kutlamak"
+  },
+  {
+    "word": "andekas",
+    "en": "talented",
+    "ru": "талантливый",
+    "tr": "yetenekli"
+  },
+  {
+    "word": "Reisimine ja transport",
+    "en": "Travel and transport",
+    "ru": "Путешествия и транспорт",
+    "tr": "Seyahat ve ulaşım"
+  },
+  {
+    "word": "vastuvõtt",
+    "en": "reception",
+    "ru": "ресепшен",
+    "tr": "resepsiyon"
+  },
+  {
+    "word": "ummik",
+    "en": "traffic jam",
+    "ru": "пробка (на дороге)",
+    "tr": "trafik sıkışıklığı"
+  },
+  {
+    "word": "turvaline",
+    "en": "safe",
+    "ru": "безопасный",
+    "tr": "güvenli"
+  },
+  {
+    "word": "Suhted ja suhtlemine",
+    "en": "Relationships and communication",
+    "ru": "Отношения и общение",
+    "tr": "İlişkiler ve iletişim"
+  },
+  {
+    "word": "usaldusväärne",
+    "en": "trustworthy",
+    "ru": "надёжный",
+    "tr": "güvenilir"
+  },
+  {
+    "word": "kokku leppima",
+    "en": "to agree on",
+    "ru": "договариваться",
+    "tr": "anlaşmak"
+  },
+  {
+    "word": "Tervis ja heaolu",
+    "en": "Health and well-being",
+    "ru": "Здоровье и самочувствие",
+    "tr": "Sağlık ve esenlik"
+  },
+  {
+    "word": "vastuvõtt",
+    "en": "appointment (with a doctor)",
+    "ru": "приём (у врача)",
+    "tr": "doktor randevusu"
+  },
+  {
+    "word": "haigusleht",
+    "en": "sick leave certificate",
+    "ru": "больничный лист",
+    "tr": "istirahat raporu"
+  },
+  {
+    "word": "kasulik",
+    "en": "useful (beneficial)",
+    "ru": "полезный",
+    "tr": "yararlı, faydalı"
+  },
+  {
+    "word": "Haridus ja õppimine",
+    "en": "Education and learning",
+    "ru": "Образование и учёба",
+    "tr": "Eğitim ve öğrenim"
+  },
+  {
+    "word": "koolitus",
+    "en": "training course",
+    "ru": "обучение, курсы",
+    "tr": "eğitim kursu"
+  },
+  {
+    "word": "kohustuslik",
+    "en": "compulsory",
+    "ru": "обязательный",
+    "tr": "zorunlu"
+  },
+  {
+    "word": "andekas",
+    "en": "talented",
+    "ru": "одарённый",
+    "tr": "yetenekli"
+  },
+  {
+    "word": "Töö ja elukutse",
+    "en": "Work and profession",
+    "ru": "Работа и профессия",
+    "tr": "İş ve meslek"
+  },
+  {
+    "word": "tähtaeg",
+    "en": "deadline",
+    "ru": "срок сдачи",
+    "tr": "son teslim tarihi"
+  },
+  {
+    "word": "haigusleht",
+    "en": "sick leave",
+    "ru": "больничный лист",
+    "tr": "hastalık izni"
+  },
+  {
+    "word": "koolitus",
+    "en": "training",
+    "ru": "обучение, курсы",
+    "tr": "eğitim, kurs"
+  },
+  {
+    "word": "pensionile jääma",
+    "en": "to retire",
+    "ru": "выходить на пенсию",
+    "tr": "emekli olmak"
+  },
+  {
+    "word": "tähtajaline",
+    "en": "fixed-term",
+    "ru": "срочный (о договоре)",
+    "tr": "belirli süreli"
+  },
+  {
+    "word": "Sisseostud ja teenused",
+    "en": "Shopping and services",
+    "ru": "Покупки и услуги",
+    "tr": "Alışveriş ve hizmetler"
+  },
+  {
+    "word": "säästma",
+    "en": "to save",
+    "ru": "экономить",
+    "tr": "tasarruf etmek"
+  },
+  {
+    "word": "avar",
+    "en": "roomy, loose",
+    "ru": "просторный",
+    "tr": "bol, geniş"
+  },
+  {
+    "word": "parandama",
+    "en": "to repair",
+    "ru": "чинить",
+    "tr": "tamir etmek"
+  },
+  {
+    "word": "Toit ja jook",
+    "en": "Food and drink",
+    "ru": "Еда и напитки",
+    "tr": "Yiyecek ve içecek"
+  },
+  {
+    "word": "Keskkond, loodus ja ilm",
+    "en": "Environment, nature and weather",
+    "ru": "Окружающая среда, природа и погода",
+    "tr": "Çevre, doğa ve hava durumu"
+  },
+  {
+    "word": "niiske",
+    "en": "damp, humid",
+    "ru": "влажный, сырой",
+    "tr": "nemli"
+  },
+  {
+    "word": "säästma",
+    "en": "to save, to conserve",
+    "ru": "беречь, экономить",
+    "tr": "korumak, tasarruf etmek"
+  },
+  {
+    "word": "ummik",
+    "en": "traffic jam",
+    "ru": "пробка (дорожная)",
+    "tr": "trafik sıkışıklığı"
+  },
+  {
+    "word": "Keel, kultuur ja meedia",
+    "en": "Language, culture and media",
+    "ru": "Язык, культура и СМИ",
+    "tr": "Dil, kültür ve medya"
+  },
+  {
+    "word": "tähtpäev",
+    "en": "special day, anniversary",
+    "ru": "памятная дата",
+    "tr": "özel gün, yıl dönümü"
+  },
+  {
+    "word": "tähistama",
+    "en": "to celebrate",
+    "ru": "отмечать (праздник)",
+    "tr": "kutlamak"
+  },
+  {
+    "word": "usaldusväärne",
+    "en": "reliable",
+    "ru": "достоверный, надёжный",
+    "tr": "güvenilir"
+  },
+  {
+    "word": "teatama",
+    "en": "to inform, to report",
+    "ru": "сообщать",
+    "tr": "bilgi vermek, bildirmek"
+  },
+  {
+    "word": "turvaline",
+    "en": "safe, secure",
+    "ru": "безопасный",
+    "tr": "güvenli"
+  },
+  {
+    "word": "kehtima",
+    "en": "to be valid",
+    "ru": "действовать (быть в силе)",
+    "tr": "geçerli olmak"
+  },
+  {
+    "word": "Riik ja ametiasutused",
+    "en": "State and institutions",
+    "ru": "Государство и учреждения",
+    "tr": "Devlet ve kurumlar"
+  },
+  {
+    "word": "kehtima",
+    "en": "to be valid",
+    "ru": "быть действительным",
+    "tr": "geçerli olmak"
+  },
+  {
+    "word": "tähtajaline",
+    "en": "fixed-term",
+    "ru": "срочный (временный)",
+    "tr": "belirli süreli"
+  },
+  {
+    "word": "vastuvõtt",
+    "en": "reception (hours)",
+    "ru": "приём",
+    "tr": "kabul saatleri"
+  },
+  {
+    "word": "teatama",
+    "en": "to notify, to report",
+    "ru": "сообщать",
+    "tr": "bildirmek, haber vermek"
+  },
+  {
+    "word": "kohustus",
+    "en": "obligation",
+    "ru": "обязанность",
+    "tr": "yükümlülük"
+  },
+  {
+    "word": "kohustuslik",
+    "en": "mandatory",
+    "ru": "обязательный",
+    "tr": "zorunlu"
+  },
+  {
+    "word": "Üldsõnavara",
+    "en": "General vocabulary",
+    "ru": "Общая лексика",
+    "tr": "Genel kelimeler"
+  },
+  {
+    "word": "kasulik",
+    "en": "useful",
+    "ru": "полезный",
+    "tr": "yararlı, faydalı"
+  },
+  {
+    "word": "aita",
+    "en": "help! (imperative of aitama)",
+    "ru": "помоги! (aitama)",
+    "tr": "yardım et! (aitama)"
+  },
+  {
+    "word": "aitad",
+    "en": "you help (aitama)",
+    "ru": "ты помогаешь (aitama)",
+    "tr": "yardım ediyorsun (aitama)"
+  },
+  {
+    "word": "aitan",
+    "en": "I help (aitama)",
+    "ru": "я помогаю (aitama)",
+    "tr": "yardım ediyorum (aitama)"
+  },
+  {
+    "word": "jälle",
+    "en": "again",
+    "ru": "снова, опять",
+    "tr": "yine; tekrar"
+  },
+  {
+    "word": "kassa",
+    "en": "cash desk, cashier",
+    "ru": "касса, кассир",
+    "tr": "kasa; kasiyer"
+  },
+  {
+    "word": "selline",
+    "en": "such, like this",
+    "ru": "такой",
+    "tr": "böyle; bu tür"
+  },
+  {
+    "word": "Ain",
+    "en": "Ain (given name)",
+    "ru": "Аин (имя)",
+    "tr": "Ain (kişi adı)"
+  },
+  {
+    "word": "arvuti",
+    "en": "computer",
+    "ru": "компьютер",
+    "tr": "bilgisayar"
+  },
+  {
+    "word": "arvutimängu",
+    "en": "computer game (arvutimäng, partitive)",
+    "ru": "компьютерную игру (arvutimäng, партитив)",
+    "tr": "bilgisayar oyunu; bilgisayar oyununu (arvutimäng, partitif)"
+  },
+  {
+    "word": "eesti",
+    "en": "Estonian",
+    "ru": "эстонский",
+    "tr": "Estonca"
+  },
+  {
+    "word": "jooksen",
+    "en": "I run (jooksma)",
+    "ru": "я бегаю (jooksma)",
+    "tr": "koşuyorum (jooksma)"
+  },
+  {
+    "word": "kellele",
+    "en": "to whom (kes)",
+    "ru": "кому (kes)",
+    "tr": "kime (kes)"
+  },
+  {
+    "word": "klassikaaslastelt",
+    "en": "from classmates (klassikaaslane, ablative plural)",
+    "ru": "от одноклассников (klassikaaslane, аблатив мн. ч.)",
+    "tr": "sınıf arkadaşlarından (klassikaaslane, çoğul ablatif)"
+  },
+  {
+    "word": "klassis",
+    "en": "in class (klass, inessive)",
+    "ru": "в классе (klass, инессив)",
+    "tr": "sınıfta (klass, inessif)"
+  },
+  {
+    "word": "kunagi",
+    "en": "ever, once (ma ei ole kunagi = I have never)",
+    "ru": "когда-либо (ma ei ole kunagi = я никогда не)",
+    "tr": "hiç; bir zamanlar (ma ei ole kunagi: ben hiç … yapmadım)"
+  },
+  {
+    "word": "küsisin",
+    "en": "I asked (küsima)",
+    "ru": "я спросил(а) (küsima)",
+    "tr": "sordum (küsima)"
+  },
+  {
+    "word": "lumes",
+    "en": "in snow (lumi, inessive)",
+    "ru": "в снегу (lumi, инессив)",
+    "tr": "karın içinde; karda (lumi, inessif)"
+  },
+  {
+    "word": "meeldib",
+    "en": "likes, is pleasing (meeldima)",
+    "ru": "нравится (meeldima)",
+    "tr": "hoşuna gidiyor (meeldima)"
+  },
+  {
+    "word": "Minecraft",
+    "en": "Minecraft (video game)",
+    "ru": "Minecraft (компьютерная игра)",
+    "tr": "Minecraft (video oyunu)"
+  },
+  {
+    "word": "mängida",
+    "en": "to play (mängima)",
+    "ru": "играть (mängima)",
+    "tr": "oynamak (mängima)"
+  },
+  {
+    "word": "müüsid",
+    "en": "you sold (müüma)",
+    "ru": "ты продал(а) (müüma)",
+    "tr": "sattın (müüma)"
+  },
+  {
+    "word": "nad",
+    "en": "they",
+    "ru": "они",
+    "tr": "onlar"
+  },
+  {
+    "word": "naisele",
+    "en": "to a woman (naine, allative)",
+    "ru": "женщине (naine, аллатив)",
+    "tr": "bir kadına (naine, allatif)"
+  },
+  {
+    "word": "online",
+    "en": "online",
+    "ru": "онлайн",
+    "tr": "çevrim içi"
+  },
+  {
+    "word": "proovinud",
+    "en": "tried (proovima, -nud form)",
+    "ru": "пробовал(а) (proovima)",
+    "tr": "denemiş (proovima, -nud biçimi)"
+  },
+  {
+    "word": "tahavad",
+    "en": "they want (tahtma)",
+    "ru": "они хотят (tahtma)",
+    "tr": "istiyorlar (tahtma)"
+  },
+  {
+    "word": "talvel",
+    "en": "in winter (talv, adessive)",
+    "ru": "зимой (talv, адессив)",
+    "tr": "kışın (talv, adessif)"
+  },
+  {
+    "word": "tanavad",
+    "en": "they want (source typo for tahavad; tänav = street)",
+    "ru": "они хотят (опечатка в источнике от tahavad)",
+    "tr": "istiyorlar (kaynakta tahavad yerine tanavad yazılmış)"
+  },
+  {
+    "word": "Tarmo",
+    "en": "Tarmo (male given name)",
+    "ru": "Тармо (мужское имя)",
+    "tr": "Tarmo (erkek adı)"
+  },
+  {
+    "word": "umbes",
+    "en": "about, approximately",
+    "ru": "около, примерно",
+    "tr": "yaklaşık; aşağı yukarı"
+  },
+  {
+    "word": "unistan",
+    "en": "I dream (unistama)",
+    "ru": "я мечтаю (unistama)",
+    "tr": "hayal kuruyorum (unistama)"
+  },
+  {
+    "word": "või",
+    "en": "or",
+    "ru": "или",
+    "tr": "veya; ya da"
+  },
+  {
+    "word": "ühtegi",
+    "en": "any, not a single (partitive of ükski)",
+    "ru": "никакой, ни одной (партитив ükski)",
+    "tr": "herhangi bir; tek bir … bile (ükski, partitif)"
+  }
+]

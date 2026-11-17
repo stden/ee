@@ -1,0 +1,22 @@
+node_modules/
+target/
+dist/
+dist-ssr/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
+.DS_Store
+estonian-trainer.pdf
+books/build/
+/minu-grammatika-1.pdf
+/minu-sonad.pdf
+/minu-tekstid.pdf
+
+# mise writes mise.lock with checksums for installed tools.
+# It is machine-specific, so it is not stored in git.
+mise.lock
+
+# Python data generators and their tests.
+/tools/__pycache__/

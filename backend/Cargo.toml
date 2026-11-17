@@ -1,0 +1,4 @@
+# Workspace: общий код в core, два бинарника — сервер (eesti-trainer-backend) и MCP-сервер (eesti-trainer-mcp).
+[workspace]
+resolver = "2"
+members = ["core", "eesti-trainer-backend", "eesti-trainer-mcp"]

@@ -1,0 +1,658 @@
+[
+  {
+    "id": "person",
+    "subject": "One friendly adult shown from the waist up, a natural face and short brown hair, wearing a pale blue shirt."
+  },
+  {
+    "id": "people",
+    "subject": "A small group of three friendly adults standing together, with softly colored blue, green and lavender clothing."
+  },
+  {
+    "id": "family",
+    "subject": "Two parents with a small child standing between them, a warm close family portrait."
+  },
+  {
+    "id": "child",
+    "subject": "A smiling young child standing beside a small red balloon, simple yellow clothing."
+  },
+  {
+    "id": "elderly",
+    "subject": "A kind elderly person with silver hair and round eyeglasses, holding a wooden walking cane."
+  },
+  {
+    "id": "face",
+    "subject": "A cheerful human face with light brown hair, rosy cheeks and a clear warm smile, head only."
+  },
+  {
+    "id": "hair",
+    "subject": "The head and shoulders of a woman with long flowing brown hair, showing the hair clearly."
+  },
+  {
+    "id": "beard",
+    "subject": "A friendly man with a full brown beard and moustache, head and shoulders."
+  },
+  {
+    "id": "heart",
+    "subject": "A single plump rose-red heart shape with gentle dimensional shading, the familiar symbol of affection."
+  },
+  {
+    "id": "handshake",
+    "subject": "Two human hands meeting in a firm friendly handshake, with blue and sage green sleeves."
+  },
+  {
+    "id": "argument",
+    "subject": "Two people facing each other in disagreement, each with a small speech bubble, visibly disagreeing without violence."
+  },
+  {
+    "id": "gift",
+    "subject": "A wrapped coral-red gift box with a pale ribbon tied into a generous bow on top."
+  },
+  {
+    "id": "shield",
+    "subject": "A sturdy pale green protective shield with a raised check mark at its center."
+  },
+  {
+    "id": "thought",
+    "subject": "A softly dimensional lavender cloud-shaped thought bubble with two small trailing circles and three dots inside."
+  },
+  {
+    "id": "question",
+    "subject": "A softly dimensional golden circular token with a clearly painted dark question mark at its center."
+  },
+  {
+    "id": "speech",
+    "subject": "A softly dimensional pale blue speech bubble with a short tail and three dark horizontal conversation lines."
+  },
+  {
+    "id": "ear",
+    "subject": "A single human ear seen from the side, naturally shaded and anatomically recognizable."
+  },
+  {
+    "id": "eye",
+    "subject": "A single human eye with a green iris, dark pupil, white sclera and soft upper lashes."
+  },
+  {
+    "id": "hand",
+    "subject": "One upright open human hand, palm facing the viewer, all five fingers clearly visible."
+  },
+  {
+    "id": "home",
+    "subject": "A small cream cottage with a terracotta tiled roof, chimney, blue windows and wooden front door."
+  },
+  {
+    "id": "apartment",
+    "subject": "A modest multistory apartment building, lavender-gray walls with rows of blue windows and a front entrance."
+  },
+  {
+    "id": "room",
+    "subject": "A cozy small room vignette with a window, a simple desk and a floor lamp."
+  },
+  {
+    "id": "door",
+    "subject": "A wooden front door standing partly open in its frame, with a small glass window and a brass handle."
+  },
+  {
+    "id": "stairs",
+    "subject": "A short solid flight of stairs receding upward, each tread and riser clearly visible."
+  },
+  {
+    "id": "sofa",
+    "subject": "A comfortable two-seat lavender sofa with rounded arms and soft cushions."
+  },
+  {
+    "id": "wardrobe",
+    "subject": "A freestanding honey-colored wooden wardrobe with two tall doors and small handles."
+  },
+  {
+    "id": "bed",
+    "subject": "A neatly made wooden double bed with two white pillows and a pale blue blanket."
+  },
+  {
+    "id": "lamp",
+    "subject": "A slender standing floor lamp with a warm yellow fabric shade and a simple round base."
+  },
+  {
+    "id": "key",
+    "subject": "A single brass house key with a round bow and several distinct teeth."
+  },
+  {
+    "id": "tools",
+    "subject": "A steel wrench and a small wooden-handled hammer crossed together, practical hand tools."
+  },
+  {
+    "id": "water",
+    "subject": "One clear blue water droplet with a gentle reflection and dimensional translucent shading."
+  },
+  {
+    "id": "fire",
+    "subject": "A compact warm flame with a coral orange outer flame and a golden yellow center."
+  },
+  {
+    "id": "plug",
+    "subject": "A household electrical plug with two metal pins and a short curving cord."
+  },
+  {
+    "id": "washing",
+    "subject": "A white front-loading washing machine with a round blue glass door and simple controls."
+  },
+  {
+    "id": "vacuum",
+    "subject": "A compact canister vacuum cleaner with wheels, a flexible hose and a floor nozzle."
+  },
+  {
+    "id": "broom",
+    "subject": "A traditional straw sweeping broom with a wooden handle, leaning diagonally."
+  },
+  {
+    "id": "trash",
+    "subject": "A small sage green household rubbish bin with a fitted lid, top handle and two vertical ridges, no lettering."
+  },
+  {
+    "id": "calendar",
+    "subject": "A small desk calendar with a row of binding rings and a clear grid of date squares, no readable words."
+  },
+  {
+    "id": "clock",
+    "subject": "A round wooden analog wall clock with a cream face, dark tick marks and two hands."
+  },
+  {
+    "id": "hourglass",
+    "subject": "A small wooden hourglass with clear glass bulbs and golden sand flowing from top to bottom."
+  },
+  {
+    "id": "sun",
+    "subject": "A bright golden yellow sun disk surrounded by softly painted triangular rays."
+  },
+  {
+    "id": "moon",
+    "subject": "A warm golden crescent moon with one small lavender star beside it."
+  },
+  {
+    "id": "cloud",
+    "subject": "A single soft rounded blue-gray cloud with gentle dimensional volume."
+  },
+  {
+    "id": "rain",
+    "subject": "A soft blue-gray rain cloud with several clear blue raindrops falling below."
+  },
+  {
+    "id": "snow",
+    "subject": "A pale gray cloud with two large delicate snowflakes falling underneath."
+  },
+  {
+    "id": "wind",
+    "subject": "Several curling pale blue gusts of wind carrying a single green leaf sideways."
+  },
+  {
+    "id": "tree",
+    "subject": "A full leafy green deciduous tree with a textured brown trunk and a tiny patch of grass."
+  },
+  {
+    "id": "flower",
+    "subject": "One pink garden flower with a golden center, green stem and two leaves."
+  },
+  {
+    "id": "leaf",
+    "subject": "One fresh green leaf with a curved stem and clearly visible branching veins."
+  },
+  {
+    "id": "earth",
+    "subject": "The blue and green planet Earth as a shaded sphere, with recognizable landmasses and oceans."
+  },
+  {
+    "id": "mountain",
+    "subject": "Two quiet mountain peaks with white snowy caps and a small pale sun beside them."
+  },
+  {
+    "id": "beach",
+    "subject": "A compact beach vignette with golden sand, blue water and a coral beach umbrella."
+  },
+  {
+    "id": "tent",
+    "subject": "A small pitched camping tent with sage green and blue fabric, the triangular doorway slightly open."
+  },
+  {
+    "id": "mushroom",
+    "subject": "A single red-capped mushroom with white spots and a stout cream stem, matching the original mushroom symbol."
+  },
+  {
+    "id": "cat",
+    "subject": "A seated brown-gray tabby cat with white chest and paws, bright green eyes and an upright tail curling beside it."
+  },
+  {
+    "id": "dog",
+    "subject": "A seated friendly golden retriever dog with warm golden fur, floppy ears and an open happy mouth."
+  },
+  {
+    "id": "bird",
+    "subject": "A small great tit songbird in profile, yellow breast, dark head, white cheek and olive-gray wings."
+  },
+  {
+    "id": "fish",
+    "subject": "A freshwater perch fish in side profile, olive green stripes, golden eye and orange-red fins."
+  },
+  {
+    "id": "rooster",
+    "subject": "A proud farm rooster standing in profile, with a red comb, curved tail feathers and orange feet."
+  },
+  {
+    "id": "apple",
+    "subject": "A ripe red apple with a short brown stem and one green leaf, softly shaded and realistic."
+  },
+  {
+    "id": "banana",
+    "subject": "A ripe yellow banana with a gentle curve and a small brown stem."
+  },
+  {
+    "id": "bread",
+    "subject": "A rustic golden-brown loaf of bread with a flour-dusted crust and several diagonal scoring cuts."
+  },
+  {
+    "id": "milk",
+    "subject": "A clear glass milk bottle filled with white milk, capped with a simple pale lid."
+  },
+  {
+    "id": "cake",
+    "subject": "A small celebratory layered cake with pale frosting, a coral filling stripe and one lavender candle."
+  },
+  {
+    "id": "cucumber",
+    "subject": "A fresh green cucumber, one whole cucumber with a small round slice showing its pale center."
+  },
+  {
+    "id": "bean",
+    "subject": "An opened fresh green bean pod with three pale round beans visible inside, following the original pod-shaped symbol."
+  },
+  {
+    "id": "bowl",
+    "subject": "A pale blue ceramic bowl filled with warm soup, with a little steam rising above the rim."
+  },
+  {
+    "id": "pot",
+    "subject": "A round lidded cooking pot with two small side handles, softly shaded metal and a warm reflection."
+  },
+  {
+    "id": "knife",
+    "subject": "A single kitchen knife with a polished steel blade and a simple wooden handle, resting diagonally."
+  },
+  {
+    "id": "cup",
+    "subject": "A pale blue ceramic coffee or tea cup with a handle, a saucer and a little rising steam."
+  },
+  {
+    "id": "fork",
+    "subject": "A single polished metal dinner fork with four clear tines, resting diagonally."
+  },
+  {
+    "id": "food",
+    "subject": "A white dinner plate holding a simple cooked meal with golden food and green vegetables, a fork and knife beside it."
+  },
+  {
+    "id": "shop",
+    "subject": "A small welcoming shopfront with a striped awning, front window and door, no readable sign."
+  },
+  {
+    "id": "basket",
+    "subject": "A woven shopping basket with a curved handle and a few simple grocery shapes inside."
+  },
+  {
+    "id": "money",
+    "subject": "A few paper banknotes with several gold coins beside them, no real currency portrait or readable text."
+  },
+  {
+    "id": "card",
+    "subject": "A pale blue bank payment card with a dark magnetic stripe and a small gold chip, no legible name or numbers."
+  },
+  {
+    "id": "receipt",
+    "subject": "A narrow cream paper shop receipt with a zigzag lower edge and short gray printed lines, no readable text."
+  },
+  {
+    "id": "percent",
+    "subject": "A coral-colored dimensional sale tag with a clear percent symbol at its center."
+  },
+  {
+    "id": "bag",
+    "subject": "A sturdy lavender shopping bag with two loop handles and a small red heart motif."
+  },
+  {
+    "id": "suitcase",
+    "subject": "A small pale blue travel suitcase with a top handle, rounded corners, two fastening straps and a tiny blank luggage label."
+  },
+  {
+    "id": "ticket",
+    "subject": "A warm yellow admission or travel ticket with a torn perforated end and a small star emblem, no readable text."
+  },
+  {
+    "id": "bus",
+    "subject": "A small city bus seen in three-quarter view, pale blue body, large front window and clear wheels."
+  },
+  {
+    "id": "train",
+    "subject": "The front of a compact passenger train with a blue body, large windows and visible tracks beneath."
+  },
+  {
+    "id": "car",
+    "subject": "A small red compact hatchback car in side view, black tires and gray-blue windows."
+  },
+  {
+    "id": "bicycle",
+    "subject": "A classic blue bicycle in side view with two thin wheels, handlebars, black saddle and pedals."
+  },
+  {
+    "id": "plane",
+    "subject": "A small passenger airplane with clear wings, tail and rounded nose, viewed diagonally from above."
+  },
+  {
+    "id": "boat",
+    "subject": "A small wooden sailboat with a tall mast and two simple blue and coral sails on a little blue water."
+  },
+  {
+    "id": "road",
+    "subject": "A short stretch of gray road receding into the distance, with a dashed white center line."
+  },
+  {
+    "id": "traffic",
+    "subject": "Two small cars one behind the other on a road, clearly suggesting moving traffic or a traffic queue."
+  },
+  {
+    "id": "map",
+    "subject": "A folded paper map with green areas, pale roads and one small red location marker, no readable place names."
+  },
+  {
+    "id": "compass",
+    "subject": "A round brass compass with a cream face and a red and blue directional needle."
+  },
+  {
+    "id": "pin",
+    "subject": "One coral-red teardrop-shaped map location marker with a circular hole, standing upright with a soft shadow."
+  },
+  {
+    "id": "book",
+    "subject": "A substantial blue hardcover book with cream pages, presented as a tangible reading object in three-quarter view."
+  },
+  {
+    "id": "pencil",
+    "subject": "One sharpened yellow wooden pencil with a pink eraser and a dark graphite tip."
+  },
+  {
+    "id": "school",
+    "subject": "A friendly cream school building with windows, a small central clock and a tiny flag on the roof, no signage."
+  },
+  {
+    "id": "graduation",
+    "subject": "A dark blue academic mortarboard graduation cap with a golden tassel."
+  },
+  {
+    "id": "briefcase",
+    "subject": "A sturdy brown leather office briefcase with a top handle and a small brass clasp."
+  },
+  {
+    "id": "computer",
+    "subject": "A desktop computer monitor on a small stand, softly blue reflective screen and simple gray casing."
+  },
+  {
+    "id": "phone",
+    "subject": "A simple modern smartphone standing at a slight angle, dark bezel and pale blue reflective screen."
+  },
+  {
+    "id": "mail",
+    "subject": "A closed cream paper envelope with a softly visible triangular folded flap."
+  },
+  {
+    "id": "camera",
+    "subject": "A compact black and silver camera with a round glass lens and a small top button."
+  },
+  {
+    "id": "news",
+    "subject": "A folded newspaper with a small picture block and columns of gray lines, no readable headlines."
+  },
+  {
+    "id": "film",
+    "subject": "A short strip of movie film with square sprocket holes and a small triangular play motif."
+  },
+  {
+    "id": "music",
+    "subject": "Two joined musical eighth notes, painted with softly dimensional blue and coral shading."
+  },
+  {
+    "id": "guitar",
+    "subject": "A warm honey-colored acoustic guitar with six strings, a dark sound hole and a wooden neck."
+  },
+  {
+    "id": "theatre",
+    "subject": "Two classic theatre masks together, one smiling golden mask and one sad lavender mask."
+  },
+  {
+    "id": "palette",
+    "subject": "An oval wooden artist palette with a thumb hole and several small dabs of colorful paint."
+  },
+  {
+    "id": "game",
+    "subject": "A comfortable lavender video game controller with a directional pad and several colored buttons."
+  },
+  {
+    "id": "ball",
+    "subject": "A classic round football with white and soft blue patterned panels and natural spherical shading."
+  },
+  {
+    "id": "trophy",
+    "subject": "A golden trophy cup with two curled handles, a small star emblem and a short pedestal base."
+  },
+  {
+    "id": "swim",
+    "subject": "A person swimming a clear front-crawl stroke through a small patch of blue water, head and one arm visible."
+  },
+  {
+    "id": "run",
+    "subject": "A friendly adult in simple green sports clothes running in side view, one leg extended and arms bent."
+  },
+  {
+    "id": "walk",
+    "subject": "A friendly adult walking at an easy pace in side view, wearing simple blue clothing."
+  },
+  {
+    "id": "dance",
+    "subject": "A joyful dancer in a coral dress with one arm lifted and one leg extended, clearly in a dancing pose."
+  },
+  {
+    "id": "sleep",
+    "subject": "A person sleeping peacefully in a wooden bed under a blue blanket, head on a white pillow."
+  },
+  {
+    "id": "sit",
+    "subject": "A friendly adult sitting upright on a simple wooden chair, knees bent and feet on the ground."
+  },
+  {
+    "id": "yoga",
+    "subject": "A calm person seated cross-legged on a blue mat, hands resting on their knees in a yoga pose."
+  },
+  {
+    "id": "help",
+    "subject": "A red and white circular lifebuoy ring, the familiar aid and rescue object."
+  },
+  {
+    "id": "teach",
+    "subject": "A teacher standing beside a small green chalkboard, pointing at a few simple chalk lines, no legible words."
+  },
+  {
+    "id": "read",
+    "subject": "A person holding an open cream-paged book with both hands, clearly reading it."
+  },
+  {
+    "id": "write",
+    "subject": "A sheet of cream writing paper beside a yellow pencil angled across it, with a few short handwritten lines."
+  },
+  {
+    "id": "eat",
+    "subject": "A friendly seated person eating from a small bowl with a fork, the food and eating gesture clearly visible."
+  },
+  {
+    "id": "drink",
+    "subject": "A friendly person raising a clear drinking glass to their lips, visibly drinking water."
+  },
+  {
+    "id": "carry",
+    "subject": "A friendly adult carrying a medium brown cardboard box in both arms in front of their body."
+  },
+  {
+    "id": "doctor",
+    "subject": "A kind medical doctor wearing a white coat with a stethoscope around the neck, shown from the waist up."
+  },
+  {
+    "id": "hospital",
+    "subject": "A small white and pale blue hospital building with a clear simple medical cross and front doors."
+  },
+  {
+    "id": "pill",
+    "subject": "One red and white capsule pill lying diagonally, with smooth dimensional shading."
+  },
+  {
+    "id": "bandage",
+    "subject": "One adhesive plaster bandage with rounded ends and a pale square absorbent pad in the middle."
+  },
+  {
+    "id": "tooth",
+    "subject": "One healthy white molar tooth with visible roots and a soft reflective highlight."
+  },
+  {
+    "id": "thermometer",
+    "subject": "A simple glass medical thermometer with a red liquid column and a rounded bulb."
+  },
+  {
+    "id": "scales",
+    "subject": "A pale blue bathroom weighing scale with a small cream dial and a dark pointer."
+  },
+  {
+    "id": "sport",
+    "subject": "One sturdy exercise dumbbell with a steel handle and softly colored weight plates."
+  },
+  {
+    "id": "stop",
+    "subject": "A solid coral-red octagonal stop sign shape with a small pale central square, no lettering."
+  },
+  {
+    "id": "check",
+    "subject": "A dimensional round sage-green approval seal with a clearly visible dark check mark."
+  },
+  {
+    "id": "cross",
+    "subject": "A dimensional round coral-red rejection seal with a clearly visible dark diagonal cross."
+  },
+  {
+    "id": "arrows",
+    "subject": "Two softly dimensional broad arrows, one pale blue pointing right and one lavender pointing left."
+  },
+  {
+    "id": "chart",
+    "subject": "Three solid blue, green and lavender chart columns of increasing height, with a simple rising arrow above."
+  },
+  {
+    "id": "puzzle",
+    "subject": "One thick lavender jigsaw puzzle piece with clearly rounded tabs and notches."
+  },
+  {
+    "id": "flag",
+    "subject": "A small blue and green cloth flag rippling gently on a wooden pole, no national emblem."
+  },
+  {
+    "id": "building",
+    "subject": "A dignified small classical civic building with a triangular pediment, three columns and front steps."
+  },
+  {
+    "id": "document",
+    "subject": "A cream sheet of paper with one folded corner and several short gray writing lines, no readable words."
+  },
+  {
+    "id": "lock",
+    "subject": "A closed brass padlock with a curved steel shackle and a small keyhole."
+  },
+  {
+    "id": "search",
+    "subject": "A handheld magnifying glass with a clear round blue-tinted lens and a lavender handle."
+  },
+  {
+    "id": "medal",
+    "subject": "A gold award medal with a raised star, hanging from a blue and coral ribbon."
+  },
+  {
+    "id": "network",
+    "subject": "Four small computer screens connected by thin branching cables, one above and three below, showing a network."
+  },
+  {
+    "id": "factory",
+    "subject": "A modest factory building with a sawtooth roof, several windows and a tall chimney with a small soft plume."
+  },
+  {
+    "id": "insect",
+    "subject": "A small red ladybird beetle seen from above, black spots, six legs and two antennae."
+  },
+  {
+    "id": "deer",
+    "subject": "The gentle face of a brown deer with branching antlers and large ears."
+  },
+  {
+    "id": "seal",
+    "subject": "A friendly gray-blue harbor seal resting on its belly, with whiskers and small flippers."
+  },
+  {
+    "id": "clothes",
+    "subject": "A neatly displayed lavender short-sleeved T-shirt with a small coral heart on the front."
+  },
+  {
+    "id": "iron",
+    "subject": "A household clothes iron with a pale blue body, dark soleplate and a gently curved handle."
+  },
+  {
+    "id": "throat",
+    "subject": "A gentle head-and-shoulders medical illustration, the front of the throat softly highlighted in warm pink."
+  },
+  {
+    "id": "stomach",
+    "subject": "A simple educational anatomical stomach organ, softly shaded rose pink, isolated and non-graphic."
+  },
+  {
+    "id": "back",
+    "subject": "The back of a human torso with a gentle pink highlight over the lower back, a clear back-care illustration."
+  },
+  {
+    "id": "muscle",
+    "subject": "A human arm bent at the elbow to show a flexed biceps muscle, natural skin tone and soft shading."
+  },
+  {
+    "id": "spice",
+    "subject": "A small glass herb or spice shaker with a perforated lid and green herb leaves visible on its label, no words."
+  },
+  {
+    "id": "meat",
+    "subject": "One fresh marbled steak with a small pale bone or fat center, resting as an isolated food object."
+  },
+  {
+    "id": "cheese",
+    "subject": "A wedge of golden yellow cheese with several round holes and a pale cut surface."
+  },
+  {
+    "id": "pan",
+    "subject": "A small frying pan with a long handle and one sunny-side-up egg inside."
+  },
+  {
+    "id": "nose",
+    "subject": "A softly modeled human nose viewed from the front, clearly showing its shape and nostrils."
+  },
+  {
+    "id": "trafficLight",
+    "subject": "A freestanding traffic signal with three round red, amber and green lights in a gray housing."
+  },
+  {
+    "id": "parcel",
+    "subject": "A closed brown cardboard parcel with taped seams, a folded top and a small blank paper shipping label."
+  },
+  {
+    "id": "cry",
+    "subject": "A sad human face with a downturned mouth and two large visible tears on the cheeks."
+  },
+  {
+    "id": "rug",
+    "subject": "A small rectangular woven rug with fringed ends and a red diamond pattern on lavender and cream."
+  }
+]
