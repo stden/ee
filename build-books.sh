@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
-# Собирает три книги в PDF в корень репозитория: grammar/*.md → Typst (pandoc) → PDF (typst).
-# Запуск из любой папки: ./build-books.sh
+# Собирает книги в PDF в корень репозитория. Для одного словаря: ./build-books.sh eesti-sonastik
 set -euo pipefail
 cd "$(dirname "$0")"
+
+case "${1:-}" in
+  ""|eesti-sonastik) ;;
+  *) echo "Использование: $0 [eesti-sonastik]" >&2; exit 2 ;;
+esac
+
+mkdir -p books/build
+node tools/prepare_dictionary.mjs > books/build/dictionary.json
+typst compile --root . books/eesti-sonastik.typ eesti-sonastik.pdf
+if [[ ${1:-} == eesti-sonastik ]]; then exit 0; fi
 
 mkdir -p books/build/grammar
 for chapter in grammar/*.md; do

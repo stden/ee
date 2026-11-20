@@ -1,6 +1,6 @@
 [tools]
 node = "26"
-rust = "1.99.1"
+rust = "1.100.0"
 
 [env]
 EESTI_BUILD_DIR = "{{ env.EESTI_BUILD_DIR | default(value=env.HOME ~ '/.cache/eesti-trainer/build') }}"

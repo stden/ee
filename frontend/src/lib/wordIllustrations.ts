@@ -1,5 +1,5 @@
-import { b1Illustrations } from './b1Illustrations';
-import { verbForms } from './verbForms';
+import { b1Illustrations } from './b1Illustrations.ts';
+import { verbForms } from './verbForms.ts';
 
 export type WordIllustration = { icon: string; badge?: string };
 

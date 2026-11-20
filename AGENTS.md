@@ -34,6 +34,8 @@ ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gra
 
 ## Commands
 
+The illustrated dictionary builds offline with `./build-books.sh eesti-sonastik` (project Node.js and Typst). It writes `eesti-sonastik.pdf` to the repository root. The Typst layout is in `books/eesti-sonastik.typ`, and the B1 map groups and recall prompts live in `tools/data/dictionary_mnemonics.json`.
+
 Build the application from the repository root with `mise run build`. It uses the pinned Node/Rust toolchains and runs `frontend:build` and `backend:release` in parallel. Both stage outputs under `$HOME/.cache/eesti-trainer/build/` (override with `EESTI_BUILD_DIR`); Cargo's `cargo/` target cache must survive between builds. The frontend task rejects output paths that overlap the current or primary checkout's frontend source. These tasks build artifacts for review and do not publish them.
 
 Frontend (run inside `frontend/`):
