@@ -1,16 +1,37 @@
 // Книга 2 из 3: слова уровня B1 по темам, читаются из b1_vocabulary.json.
 #import "common.typ": book, muted
 #import "kusitlus.typ": kusitlus
-#let emoji = json("emoji.json")
+#import "word-picture.typ": cue
+#let illustrations = json("build/minu-sonad.json")
+#let selected = json("/tools/data/minu-sonad-illustrations.json")
+#let worksheet-pictures = illustrations.worksheets + selected.adjectives
 
-// Страницы из тетради за обложкой. Переводы, которых не было в тетради, добавлены по смыслу.
-// Эмодзи берутся из emoji.json по эстонской фразе.
-#let vocab(rows) = table(
-  columns: (7mm, 1.2fr, 1fr, 1fr),
-  table.header([], [Eesti], [English], [Русский]),
-  ..rows.map(r => ([#emoji.at(r.at(0), default: "")], [#r.at(0)], [#r.at(1)], [#r.at(2)])).flatten(),
+#let picture-cell(picture, size) = table.cell(
+  breakable: false,
+  align: center + horizon,
+  inset: (x: 0pt, y: 1pt),
+  cue(picture, size),
 )
 
+#let vocab(rows, pictures, size: 7mm, widths: (1.2fr, 1fr, 1fr)) = {
+  assert(rows.len() == pictures.len(), message: "Число иллюстраций не совпадает с числом строк")
+  set table.cell(breakable: false)
+  table(
+    columns: (size + 2mm, ..widths),
+    align: left + horizon,
+    inset: (x: 3pt, y: 2.5pt),
+    fill: (x, y) => if y == 0 { rgb("#eef2f6") },
+    table.header([Pilt], [Eesti], [English], [Русский]),
+    ..rows.zip(pictures).map(((row, picture)) => {
+      let (et, en, ru) = row
+      (picture-cell(picture, size), text(lang: "et", et), text(lang: "en", en), text(lang: "ru", ru))
+    }).flatten(),
+  )
+}
+
+#let front-vocab(rows, size: 7mm) = vocab(rows, rows.map(row => selected.front.at(row.first())), size: size)
+
+// Страницы из тетради за обложкой. Переводы, которых не было в тетради, добавлены по смыслу.
 #let useful = (
   ("Tere!", "Hi!", "Привет!"),
   ("Tere hommikust!", "Good morning!", "Доброе утро!"),
@@ -71,76 +92,81 @@
   ("Kuulen", "I hear", "Я слышу"),
 )
 
-// Таблица вопросительных слов: эмодзи, эстонское слово, английский и русский перевод.
-#let vocab-e(rows) = table(
-  columns: (7mm, 1.2fr, 1fr, 1fr),
-  table.header([], [Eesti], [English], [Русский]),
-  ..rows.flatten().map(c => [#c]),
-)
-
 #let questions = (
-  ("❓", "Kas?", "Question particle (yes/no)", "Ли? (вопросительная частица)"),
-  ("🧑", "Kes?", "Who?", "Кто?"),
-  ("🤷", "Mis?", "What?", "Что?"),
-  ("🎨", "Mis värvi see on?", "What colour is it?", "Какого это цвета?"),
-  ("📍", "Kus?", "Where?", "Где?"),
-  ("📅", "Millal?", "When?", "Когда?"),
-  ("🤔", "Kuidas?", "How?", "Как?"),
-  ("🤨", "Miks?", "Why?", "Почему?"),
-  ("👉", "Kuhu?", "Where to?", "Куда?"),
-  ("🚩", "Kust?", "From where?", "Откуда?"),
-  ("🙋", "Kelle?", "Whose? Whom?", "Чей? Кого?"),
-  ("🎒", "Kellel on?", "Who has?", "У кого есть?"),
-  ("🎁", "Kellele?", "To whom?", "Кому?"),
-  ("🤲", "Kellelt?", "From whom?", "От кого?"),
-  ("🔢", "Mitu?", "How many?", "Сколько?"),
-  ("🧮", "Kui palju?", "How much?", "Сколько?"),
-  ("🧐", "Keda? / Mida?", "Whom? / What?", "Кого? / Что?"),
-  ("🎨", "Missugune? / Milline?", "Which? What kind?", "Какой? Какого вида?"),
-  ("💬", "Kellest? / Millest?", "About whom? / About what?", "О ком? / О чём?"),
-  ("💼", "Kellena?", "As whom? As what?", "Кем? (в качестве кого)"),
-  ("🦋", "Kelleks?", "To become whom?", "Кем стать?"),
-  ("🤝", "Kellega?", "With whom?", "С кем?"),
+  ("Kas?", "Question particle (yes/no)", "Ли? (вопросительная частица)"),
+  ("Kes?", "Who?", "Кто?"),
+  ("Mis?", "What?", "Что?"),
+  ("Mis värvi see on?", "What colour is it?", "Какого это цвета?"),
+  ("Kus?", "Where?", "Где?"),
+  ("Millal?", "When?", "Когда?"),
+  ("Kuidas?", "How?", "Как?"),
+  ("Miks?", "Why?", "Почему?"),
+  ("Kuhu?", "Where to?", "Куда?"),
+  ("Kust?", "From where?", "Откуда?"),
+  ("Kelle?", "Whose? Whom?", "Чей? Кого?"),
+  ("Kellel on?", "Who has?", "У кого есть?"),
+  ("Kellele?", "To whom?", "Кому?"),
+  ("Kellelt?", "From whom?", "От кого?"),
+  ("Mitu?", "How many?", "Сколько?"),
+  ("Kui palju?", "How much?", "Сколько?"),
+  ("Keda? / Mida?", "Whom? / What?", "Кого? / Что?"),
+  ("Missugune? / Milline?", "Which? What kind?", "Какой? Какого вида?"),
+  ("Kellest? / Millest?", "About whom? / About what?", "О ком? / О чём?"),
+  ("Kellena?", "As whom? As what?", "Кем? (в качестве кого)"),
+  ("Kelleks?", "To become whom?", "Кем стать?"),
+  ("Kellega?", "With whom?", "С кем?"),
 )
 
 #let examples = (
-  ("💻", "Kas sa oled programmeerija?", "Are you a programmer?", "Ты программист?"),
-  ("👋", "Kes sa oled?", "Who are you?", "Кто ты?"),
-  ("🏠", "Kus sa elad?", "Where do you live?", "Где ты живёшь?"),
-  ("😄", "Kuidas sul läheb?", "How are you?", "Как у тебя дела?"),
-  ("☕", "Miks sa jood nii palju kohvi?", "Why do you drink so much coffee?", "Почему ты пьёшь столько кофе?"),
-  ("🗺️", "Kuhu sa lähed?", "Where are you going?", "Куда ты идёшь?"),
-  ("🏁", "Kust sa tuled?", "Where are you coming from?", "Откуда ты?"),
-  ("💼", "Kellena sa töötad?", "As what do you work?", "Кем ты работаешь?"),
-  ("🔍", "Kus ma olen? Kus sa oled? Kus ta on?", "Where am I? Where are you? Where is he / she?", "Где я? Где ты? Где он / она?"),
+  ("Kas sa oled programmeerija?", "Are you a programmer?", "Ты программист?"),
+  ("Kes sa oled?", "Who are you?", "Кто ты?"),
+  ("Kus sa elad?", "Where do you live?", "Где ты живёшь?"),
+  ("Kuidas sul läheb?", "How are you?", "Как у тебя дела?"),
+  ("Miks sa jood nii palju kohvi?", "Why do you drink so much coffee?", "Почему ты пьёшь столько кофе?"),
+  ("Kuhu sa lähed?", "Where are you going?", "Куда ты идёшь?"),
+  ("Kust sa tuled?", "Where are you coming from?", "Откуда ты?"),
+  ("Kellena sa töötad?", "As what do you work?", "Кем ты работаешь?"),
+  ("Kus ma olen? Kus sa oled? Kus ta on?", "Where am I? Where are you? Where is he / she?", "Где я? Где ты? Где он / она?"),
 )
 
-#let countries = table(
-  columns: (1.2fr, 1fr, 1fr, 1fr),
-  table.header([Maa · Country], [Keel (näited)], [Elanik], [Elanikud]),
-  [Eesti #linebreak() Estonia], [eesti], [eestlane], [eestlased],
-  [Läti #linebreak() Latvia], [läti], [lätlane], [lätlased],
-  [Leedu #linebreak() Lithuania], [leedu], [leedulane], [leedulased],
-  [Venemaa #linebreak() Russia], [vene], [venelane], [venelased],
-  [Prantsusmaa #linebreak() France], [prantsuse], [prantslane], [prantslased],
-  [Saksamaa #linebreak() Germany], [saksa], [sakslane], [sakslased],
-  [Inglismaa #linebreak() England], [inglise], [inglane], [inglased],
-  [Itaalia #linebreak() Italy], [itaalia], [itaallane], [itaallased],
-  [Hispaania #linebreak() Spain], [hispaania], [hispaanlane], [hispaanlased],
-  [Soome #linebreak() Finland], [soome], [soomlane], [soomlased],
-  [Rootsi #linebreak() Sweden], [rootsi], [rootslane], [rootslased],
-  [Hiina #linebreak() China], [hiina], [hiinlane], [hiinlased],
-  [Ameerika Ühendriigid (USA) #linebreak() United States], [inglise], [ameeriklane], [ameeriklased],
-  [Brasiilia #linebreak() Brazil], [portugali], [brasiillane], [brasiillased],
-  [Ukraina #linebreak() Ukraine], [ukraina], [ukrainlane], [ukrainlased],
-  [Poola #linebreak() Poland], [poola], [poolakas], [poolakad],
-  [Egiptus #linebreak() Egypt], [araabia], [egiptlane], [egiptlased],
-  [Nigeeria #linebreak() Nigeria], [inglise], [nigeerlane], [nigeerlased],
-  [India #linebreak() India], [hindi, inglise], [indialane], [indialased],
-  [Sri Lanka #linebreak() Sri Lanka], [singali, tamili], [srilankalane], [srilankalased],
-  [Bangladesh #linebreak() Bangladesh], [bengali], [bangladeshlane], [bangladeshlased],
-  [Türgi #linebreak() Turkey], [türgi], [türklane], [türklased],
+#let country-row(code, et, en, ..labels) = (
+  picture-cell((flag: code), 5.8mm),
+  [#et #text(size: 8pt, fill: muted)[· #en]],
+  ..labels.pos(),
 )
+
+#let countries = {
+  set table.cell(breakable: false)
+  table(
+    columns: (10mm, 1.6fr, 1fr, 0.9fr, 0.9fr),
+    align: left + horizon,
+    inset: (x: 2.5pt, y: 2pt),
+    fill: (x, y) => if y == 0 { rgb("#eef2f6") },
+    table.header([Pilt], [Maa · Country], [Keel (näited)], [Elanik], [Elanikud]),
+    ..country-row("EE", "Eesti", "Estonia", [eesti], [eestlane], [eestlased]),
+    ..country-row("LV", "Läti", "Latvia", [läti], [lätlane], [lätlased]),
+    ..country-row("LT", "Leedu", "Lithuania", [leedu], [leedulane], [leedulased]),
+    ..country-row("RU", "Venemaa", "Russia", [vene], [venelane], [venelased]),
+    ..country-row("FR", "Prantsusmaa", "France", [prantsuse], [prantslane], [prantslased]),
+    ..country-row("DE", "Saksamaa", "Germany", [saksa], [sakslane], [sakslased]),
+    ..country-row("GB-ENG", "Inglismaa", "England", [inglise], [inglane], [inglased]),
+    ..country-row("IT", "Itaalia", "Italy", [itaalia], [itaallane], [itaallased]),
+    ..country-row("ES", "Hispaania", "Spain", [hispaania], [hispaanlane], [hispaanlased]),
+    ..country-row("FI", "Soome", "Finland", [soome], [soomlane], [soomlased]),
+    ..country-row("SE", "Rootsi", "Sweden", [rootsi], [rootslane], [rootslased]),
+    ..country-row("CN", "Hiina", "China", [hiina], [hiinlane], [hiinlased]),
+    ..country-row("US", "Ameerika Ühendriigid (USA)", "United States", [inglise], [ameeriklane], [ameeriklased]),
+    ..country-row("BR", "Brasiilia", "Brazil", [portugali], [brasiillane], [brasiillased]),
+    ..country-row("UA", "Ukraina", "Ukraine", [ukraina], [ukrainlane], [ukrainlased]),
+    ..country-row("PL", "Poola", "Poland", [poola], [poolakas], [poolakad]),
+    ..country-row("EG", "Egiptus", "Egypt", [araabia], [egiptlane], [egiptlased]),
+    ..country-row("NG", "Nigeeria", "Nigeria", [inglise], [nigeerlane], [nigeerlased]),
+    ..country-row("IN", "India", "India", [hindi, inglise], [indialane], [indialased]),
+    ..country-row("LK", "Sri Lanka", "Sri Lanka", [singali, tamili], [srilankalane], [srilankalased]),
+    ..country-row("BD", "Bangladesh", "Bangladesh", [bengali], [bangladeshlane], [bangladeshlased]),
+    ..country-row("TR", "Türgi", "Turkey", [türgi], [türklane], [türklased]),
+  )
+}
 
 #let ainsus-mitmus = csv("../content/vocabulary/ainsus-mitmus.csv").slice(1)
 #let lesson-worksheets = (
@@ -151,18 +177,28 @@
 
 #let ainsus-mitmus-sheet(words, answers: false, bilingual: false) = {
   let headings = if bilingual { ("AINSUS", "MITMUS", "EN", "RU") } else { ("AINSUS", "MITMUS", "TÄHENDUS") }
-  let blanks = ([],) * headings.len()
-  let empty-rows = if bilingual { 0 } else { calc.max(0, 24 - words.len()) }
-  let cells = words.map(row => if answers { row.slice(0, headings.len()) } else { (row.at(0), ..blanks.slice(1)) }).flatten()
+  let illustrated = words.len() > 0
+  let picture-slot = if illustrated { (8.5mm,) } else { () }
+  let row-blanks = ([],) * headings.len()
+  let empty-rows = if answers { 0 } else { calc.max(0, 24 - words.len()) }
+  let cells = words.map(row => {
+    let terms = if answers { row.slice(0, headings.len()) } else { (row.first(), ..row-blanks.slice(1)) }
+    (picture-cell(worksheet-pictures.at(row.first()), 5.8mm), ..terms)
+  }).flatten()
+  let blanks = ([],) * (headings.len() + picture-slot.len()) * empty-rows
+  let text-columns = if bilingual { (1fr, 1fr, 1.08fr, 1.32fr) } else { (1fr, 1fr, 1fr) }
+  let headers = headings.map(label => align(center, strong(label)))
+  set table.cell(breakable: false)
   table(
-    columns: if bilingual { (1fr, 1fr, 1.08fr, 1.32fr) } else { (1fr, 1fr, 1fr) },
-    rows: if bilingual { (8mm, auto) } else { (8mm,) + (6.4mm,) * (words.len() + empty-rows) },
+    columns: picture-slot + text-columns,
+    rows: if answers { (8mm, auto) } else { (8mm,) + (6.4mm,) * (words.len() + empty-rows) },
     align: left + horizon,
-    inset: if bilingual { (x: 2.5mm, y: 2mm) } else { (x: 3mm, y: 0pt) },
+    inset: (x: 2mm, y: if answers { 1.4mm } else { 0pt }),
     stroke: 0.5pt + rgb("#83909d"),
     fill: (x, y) => if y == 0 { rgb("#eef2f6") },
-    table.header(..headings.map(label => align(center, strong(label)))),
-    ..(cells + blanks * empty-rows),
+    table.header(..if illustrated { (align(center, strong[Pilt]), ..headers) } else { headers }),
+    ..cells,
+    ..blanks,
   )
 }
 
@@ -181,25 +217,30 @@
   = Vajalik ja kasulik
   #text(fill: muted)[Useful things · Полезное]
   #v(4pt)
-  #vocab(useful)
+  #front-vocab(useful)
 
   = Küsisõnad
   #text(fill: muted)[Question words · Вопросительные слова]
   #v(4pt)
-  #vocab-e(questions)
+  #front-vocab(questions, size: 6mm)
 
   = Näited küsisõnadega
   #text(fill: muted)[Examples · Примеры]
   #v(4pt)
-  #vocab-e(examples)
+  #front-vocab(examples)
 
   = Maad, rahvad ja keeled
   #text(fill: muted)[Countries, peoples and languages · Страны, народы и языки]
   #v(4pt)
   #countries
 
-  *rahvas → rahvad* — a people → peoples · народ → народы \
-  *rahvus → rahvused* — nationality → nationalities · национальность → национальности
+  #text(size: 9pt, grid(
+    columns: (10mm, 1fr),
+    align: (center + horizon, left + horizon),
+    row-gutter: 1pt,
+    cue((icon: "people"), 4.8mm), [*rahvas → rahvad* — a people → peoples · народ → народы],
+    cue((icon: "flag"), 4.8mm), [*rahvus → rahvused* — nationality → nationalities · национальность → национальности],
+  ))
 
   = Ainsus ja mitmus
   #text(fill: muted)[Kirjuta mitmuse vorm ja sõna tähendus.]
@@ -221,7 +262,7 @@
   #lesson-worksheet("Omadussõnad", properties.slice(0, first-colour), bilingual: true)
   #lesson-worksheet("Värvid", properties.slice(first-colour), bilingual: true)
 
-  #kusitlus
+  #kusitlus(pictures: true)
 ]
 
 #show outline.entry: set text(size: 10pt)
@@ -240,13 +281,6 @@
   heading(level: 1)[#theme.theme]
   text(fill: muted)[#theme.ru · #theme.en]
   v(4pt)
-  let cells = ()
-  for w in theme.words {
-    cells += ([#emoji.at(w.word, default: "")], [#w.word], [#w.en], [#w.ru])
-  }
-  text(size: 9.5pt, table(
-    columns: (7mm, 1fr, 1fr, 1fr),
-    table.header([], [Eesti], [English], [Русский]),
-    ..cells,
-  ))
+  let entries = theme.words.map(w => (w.word, w.en, w.ru))
+  vocab(entries, illustrations.themes.at(theme.theme), size: 8mm, widths: (1fr, 1fr, 1fr))
 }

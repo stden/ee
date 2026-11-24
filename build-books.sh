@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
-# Собирает книги в PDF в корень репозитория. Для одного словаря: ./build-books.sh eesti-sonastik
+# Собирает книги в PDF в корень репозитория.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 case "${1:-}" in
-  ""|eesti-sonastik) ;;
-  *) echo "Использование: $0 [eesti-sonastik]" >&2; exit 2 ;;
+  ""|eesti-sonastik|minu-sonad) ;;
+  *) echo "Использование: $0 [eesti-sonastik|minu-sonad]" >&2; exit 2 ;;
 esac
 
 mkdir -p books/build
-node tools/prepare_dictionary.mjs > books/build/dictionary.json
-typst compile --root . books/eesti-sonastik.typ eesti-sonastik.pdf
-if [[ ${1:-} == eesti-sonastik ]]; then exit 0; fi
+if [[ ${1:-} != minu-sonad ]]; then
+  node tools/prepare_dictionary.mjs > books/build/dictionary.json
+  typst compile --root . books/eesti-sonastik.typ eesti-sonastik.pdf
+  if [[ ${1:-} == eesti-sonastik ]]; then exit 0; fi
+fi
+
+node tools/prepare_minu_sonad.mjs > books/build/minu-sonad.json
+typst compile --root . books/minu-sonad.typ minu-sonad.pdf
+if [[ ${1:-} == minu-sonad ]]; then exit 0; fi
 
 mkdir -p books/build/grammar
 for chapter in grammar/*.md; do
@@ -25,6 +31,6 @@ for chapter in grammar/*.md; do
     | sed '/\.md/d' > "books/build/grammar/$name.typ"
 done
 
-for book in minu-grammatika-1 minu-sonad minu-tekstid; do
+for book in minu-grammatika-1 minu-tekstid; do
   typst compile --root . "books/$book.typ" "$book.pdf"
 done

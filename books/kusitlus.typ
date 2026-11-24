@@ -1,4 +1,5 @@
 #import "common.typ": muted, rule
+#import "word-picture.typ": cue
 
 #let questions = (
   (label: "Vanus", ru: "Возраст", answers: "Olen …-aastane. · Olen kolmkümmend aastat vana. · Ei soovi vastata."),
@@ -12,7 +13,9 @@
   (label: "Allkiri", ru: "Подпись", answers: "Anna oma allkiri."),
 )
 
-#let kusitlus = [
+#let kusitlus(pictures: false) = [
+  #let icons = ("calendar", "people", "family", "pin", "shop", "basket", "money", "calendar", "pencil")
+  #let picture(index, size) = cue((icon: icons.at(index)), size)
   = Küsitlus
   #text(fill: muted)[Vasta küsimustele. · Заполни анкету.]
   #v(5pt)
@@ -23,13 +26,20 @@
     inset: (x: 3mm, y: 1mm),
     stroke: 0.5pt + rule,
     fill: (x, y) => if y == 0 { rgb("#eef2f6") },
-    table.header([*Nr*], [*Küsimus*], [*Vastus*]),
-    ..questions.enumerate().map(((index, field)) => (str(index + 1), field.label, [])).flatten(),
+    table.header(if pictures { [*Pilt*] } else { [*Nr*] }, [*Küsimus*], [*Vastus*]),
+    ..questions.enumerate().map(((index, field)) => {
+      let first = if pictures {
+        table.cell(inset: (x: 0pt, y: 1mm), picture(index, 6mm))
+      } else { str(index + 1) }
+      let question = if pictures { [#(index + 1). #field.label] } else { field.label }
+      (first, question, [])
+    }).flatten(),
   )
 
   = Küsitlus · Vastusevariandid
   #for (index, field) in questions.enumerate() {
     block(breakable: false)[
+      #if pictures { picture(index, 4mm) }
       #strong[#(index + 1). #field.label] #text(size: 8.5pt, fill: muted)[· #field.ru]
       #linebreak()
       #text(size: 9.5pt, lang: "et")[#field.answers]
