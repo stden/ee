@@ -9,6 +9,7 @@
     { href: '#ajavormid', label: 'Ajavormid', ru: 'Времена' },
     { href: '#minevik', label: 'Minevik', ru: 'Прошедшее время' },
     { href: '#lihtminevik', label: 'Lihtminevik', ru: 'Простое прошедшее' },
+    { href: '#kodutoo', label: 'Kodutöö', ru: 'Домашнее задание' },
     { href: '#kaanded', label: 'Käänded', ru: 'Падежи' },
     { href: '#astmevaheldus', label: 'Astmevaheldus', ru: 'Чередование' },
     { href: '#ma-da', label: 'MA / DA', ru: 'Инфинитивы' },

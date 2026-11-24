@@ -35,7 +35,7 @@
 | `backend/` | Cargo workspace: общий крейт `core`, API-сервер `eesti-trainer-backend` (actix-web + PostgreSQL) и MCP-сервер `eesti-trainer-mcp`. |
 | `content/dialogues/` | Исходные тексты диалогов, из которых берутся слова. |
 | `grammar/` | Учебник эстонской грамматики: одна глава в одном Markdown-файле. Начало учебника — в этом README. |
-| `tools/` | Генераторы данных для тренажёров. `gen_lihtminevik.py` строит формы простого прошедшего времени по списку `lihtminevik_verbs.txt` (нужен `estonian-trainer`-независимый пакет `estnltk`, см. скрипт). |
+| `tools/` | Генераторы данных для тренажёров: `gen_b1_verbs.py` разворачивает 814 глаголов EKI A1–B1 (`eki_a1_b1_verbs.tsv`, `eki_verb_translations.json`), `gen_lihtminevik.py` строит формы простого прошедшего времени по `lihtminevik_verbs.txt` (нужен `estnltk`), `gen_verb_reference.py` собирает `/verb/`. |
 | `docs/superpowers/plans/` | Планы прошлых изменений: как была сделана та или иная функция. |
 | `AGENTS.md` | Инструкция для ИИ-агентов, которые работают в репозитории: команды, соглашения, правила выкладки. |
 | `estonian-trainer.typ` | Презентация для распечатки: исходник в Typst. PDF собирается из него (`typst compile estonian-trainer.typ estonian-trainer.pdf`) и в репозитории не хранится. |
@@ -45,11 +45,13 @@
 Разделы открываются по хэшу в адресе, например `https://ee.hara.center/#ma-da`:
 
 - `#kaardid` — карточки: картинка → эстонское слово, печатью или голосом;
-- `#verbid` — таблица глаголов MA / DA / N с цветами форм и тренировка;
-- `#ma-da` — схема MA и DA, вопросы с картинками, поиск формы по введённому слову;
+- `#verbid` — таблица всех 814 глаголов A1–B1 (+ legacy `võtama`) MA / DA / N с цветами форм, уровнями `A1/A2/B1`, фильтрацией, поиском и тренировкой;
+- `#ma-da` — схема MA и DA, вопросы с картинками, поиск формы по введённому слову (с поиском, фильтром уровней и пагинацией);
 - `#meeldib` — фразы «Mulle meeldib / ei meeldi»;
-- `#lihtminevik` — простое прошедшее время: таблица по лицам (ma, sa, ta, me, te, nad) и отрицание «ei …» для глаголов из `tools/lihtminevik_verbs.txt`;
-- `#ajavormid`, `#minevik`, `#astmevaheldus` — формы глаголов, прошедшее время, чередование ступеней;
+- `#lihtminevik` — простое прошедшее время: таблица по лицам (ma, sa, ta, me, te, nad) и отрицание «ei …» для всех 814 глаголов из `tools/lihtminevik_verbs.txt` с поиском и фильтром уровней;
+- `#kodutoo` (также `/kodutoo/`) — отдельная страница домашнего задания по уроку: новые слова (узоры одежды `triibuline`, `täpiline`, `lilleline`, `ruuduline`, `ühetooniline`, `kirju`), повторение лексики «Riided» со ссылкой на Keeleklikk и 58 предложений на *lihtminevik*;
+- `#ajavormid`, `#minevik`, `#astmevaheldus` — формы всех 814 глаголов, прошедшее время по уровням, чередование ступеней;
+- `/verb/` — статический справочник всех 814 глаголов A1–B1 с переводами EN/RU/TR, формами, поиском и фильтром уровней;
 - `#kirjutamine`, `#varvid`, `#arvud`, `#koik`, `#fraasid` — письмо слов, цвета, числа, все слова и фразы;
 - `#b1` — словарь B1 по темам;
 - `#lugemine` — чтение диалога вслух или письменно;

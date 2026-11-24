@@ -20,6 +20,7 @@
   import NumberTrainer from './lib/NumberTrainer.svelte';
   import PastSentences from './lib/PastSentences.svelte';
   import LihtminevikTrainer from './lib/LihtminevikTrainer.svelte';
+  import HomeworkPage from './lib/HomeworkPage.svelte';
   import KaandedTrainer from './lib/KaandedTrainer.svelte';
   import ProgressTable from './lib/ProgressTable.svelte';
   import AllWordsTrainer from './lib/AllWordsTrainer.svelte';
@@ -83,6 +84,8 @@
     <PastSentences />
   {:else if hash === '#lihtminevik'}
     <LihtminevikTrainer />
+  {:else if hash === '#kodutoo'}
+    <HomeworkPage />
   {:else if hash === '#kaanded'}
     <KaandedTrainer />
   {:else if hash === '#astmevaheldus'}
