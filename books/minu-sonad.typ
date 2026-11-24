@@ -140,6 +140,27 @@
   [Türgi #linebreak() Turkey], [türgi], [türklane], [türklased],
 )
 
+#let ainsus-mitmus = csv("../content/vocabulary/ainsus-mitmus.csv").slice(1)
+
+#let ainsus-mitmus-sheet(words, answers: false) = {
+  let empty-rows = calc.max(0, 24 - words.len())
+  let cells = words.map(row => (
+    row.at(0),
+    if answers { row.at(1) } else { [] },
+    if answers { row.at(2) } else { [] },
+  )).flatten() + ([], [], []) * empty-rows
+  table(
+    columns: (1fr, 1fr, 1fr),
+    rows: (8mm,) + (6.4mm,) * (words.len() + empty-rows),
+    align: left + horizon,
+    inset: (x: 3mm, y: 0pt),
+    stroke: 0.5pt + rgb("#83909d"),
+    fill: (x, y) => if y == 0 { rgb("#eef2f6") },
+    table.header(..("AINSUS", "MITMUS", "TÄHENDUS").map(label => align(center, strong(label)))),
+    ..cells,
+  )
+}
+
 #let front = [
   #show table: set text(size: 9pt)
   = Vajalik ja kasulik
@@ -164,6 +185,17 @@
 
   *rahvas → rahvad* — a people → peoples · народ → народы \
   *rahvus → rahvused* — nationality → nationalities · национальность → национальности
+
+  = Ainsus ja mitmus
+  #text(fill: muted)[Kirjuta mitmuse vorm ja sõna tähendus.]
+  #v(4pt)
+  #ainsus-mitmus-sheet(ainsus-mitmus)
+
+  = Tühi tööleht
+  #ainsus-mitmus-sheet(())
+
+  = Ainsus ja mitmus · Vastused
+  #ainsus-mitmus-sheet(ainsus-mitmus, answers: true)
 ]
 
 #show: book.with(
