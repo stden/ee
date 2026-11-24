@@ -6,10 +6,10 @@
 #let selected = json("/tools/data/minu-sonad-illustrations.json")
 #let worksheet-pictures = illustrations.worksheets + selected.adjectives
 
-#let picture-cell(picture, size) = table.cell(
+#let picture-cell(picture, size, vertical-inset: 1pt) = table.cell(
   breakable: false,
   align: center + horizon,
-  inset: (x: 0pt, y: 1pt),
+  inset: (x: 0pt, y: vertical-inset),
   cue(picture, size),
 )
 
@@ -24,7 +24,7 @@
     table.header([Pilt], [Eesti], [English], [Русский]),
     ..rows.zip(pictures).map(((row, picture)) => {
       let (et, en, ru) = row
-      (picture-cell(picture, size), text(lang: "et", et), text(lang: "en", en), text(lang: "ru", ru))
+      (picture-cell(picture, size), text(lang: "et", et), text(lang: "en", en), text(lang: "ru", hyphenate: true, ru))
     }).flatten(),
   )
 }
@@ -130,7 +130,7 @@
 )
 
 #let country-row(code, et, en, ..labels) = (
-  picture-cell((flag: code), 5.8mm),
+  picture-cell((flag: code), 5.8mm, vertical-inset: 0.2pt),
   [#et #text(size: 8pt, fill: muted)[· #en]],
   ..labels.pos(),
 )
@@ -138,7 +138,7 @@
 #let countries = {
   set table.cell(breakable: false)
   table(
-    columns: (10mm, 1.6fr, 1fr, 0.9fr, 0.9fr),
+    columns: (10mm, 1.4fr, 0.88fr, 1.05fr, 1.07fr),
     align: left + horizon,
     inset: (x: 2.5pt, y: 2pt),
     fill: (x, y) => if y == 0 { rgb("#eef2f6") },
