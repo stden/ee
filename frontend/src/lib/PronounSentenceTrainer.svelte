@@ -169,9 +169,437 @@
     "Никто этого не знает.",
     "mida?"
   ]
+,
+
+  [
+    "worksheet",
+    "Kas sa armastad ___?",
+    "mind",
+    "Do you love me?",
+    "Ты любишь меня?",
+    "mina · keda?"
+  ],
+  [
+    "worksheet",
+    "___ tütar õpib koolis.",
+    "tema|ta",
+    "His or her daughter studies at school.",
+    "Его или её дочь учится в школе.",
+    "tema · kelle?"
+  ],
+  [
+    "worksheet",
+    "Me elame ___ majas juba ammu.",
+    "selles",
+    "We have lived in this house for a long time.",
+    "Мы давно живём в этом доме.",
+    "see · milles?"
+  ],
+  [
+    "worksheet",
+    "___ sa vaatad?",
+    "keda",
+    "Who are you looking at?",
+    "На кого ты смотришь?",
+    "kes · keda?"
+  ],
+  [
+    "worksheet",
+    "Ta puhkab koos ___ Hispaanias.",
+    "temaga|taga",
+    "He is on holiday with him or her in Spain.",
+    "Он отдыхает вместе с ним или с ней в Испании.",
+    "tema · kellega?"
+  ],
+  [
+    "worksheet",
+    "Millal tuleb ___ arst?",
+    "meie",
+    "When is our doctor coming?",
+    "Когда придёт наш врач?",
+    "meie · kelle?"
+  ],
+  [
+    "worksheet",
+    "___ õde räägib mulle kogu aeg sellest poisist.",
+    "minu|mu",
+    "My sister keeps telling me about this boy.",
+    "Моя сестра постоянно рассказывает мне об этом мальчике.",
+    "mina · kelle?"
+  ],
+  [
+    "worksheet",
+    "Minu õde räägib mulle kogu aeg ___ poisist.",
+    "sellest",
+    "My sister keeps telling me about this boy.",
+    "Моя сестра постоянно рассказывает мне об этом мальчике.",
+    "see · millisest?"
+  ],
+  [
+    "worksheet",
+    "___ on ilus kodu.",
+    "teil",
+    "You have a beautiful home.",
+    "У вас красивый дом.",
+    "teie · kellel?"
+  ],
+  [
+    "worksheet",
+    "___ meeldivad meie lapsed.",
+    "neile|nendele",
+    "They like our children.",
+    "Им нравятся наши дети.",
+    "nemad · kellele?"
+  ],
+  [
+    "worksheet",
+    "Ära anna ___ midagi.",
+    "talle|temale",
+    "Do not give him or her anything.",
+    "Не давай ему или ей ничего.",
+    "tema · kellele?"
+  ],
+  [
+    "worksheet",
+    "Miks sa kardad ___?",
+    "meid",
+    "Why are you afraid of us?",
+    "Почему ты боишься нас?",
+    "meie · keda?"
+  ],
+  [
+    "worksheet",
+    "___ on ilusad sinised silmad.",
+    "tal|temal",
+    "He or she has beautiful blue eyes.",
+    "У него или неё красивые голубые глаза.",
+    "tema · kellel?"
+  ],
+  [
+    "worksheet",
+    "Millal me saame ___ midagi?",
+    "teilt",
+    "When will we get something from you?",
+    "Когда мы получим что-нибудь от вас?",
+    "teie · kellelt?"
+  ],
+  [
+    "worksheet",
+    "___ mehel on väga huvitav töö.",
+    "minu|mu",
+    "My husband has a very interesting job.",
+    "У моего мужа очень интересная работа.",
+    "mina · kelle?"
+  ],
+  [
+    "worksheet",
+    "Anna ___ midagi.",
+    "neile|nendele",
+    "Give them something.",
+    "Дай им что-нибудь.",
+    "nemad · kellele?"
+  ],
+  [
+    "worksheet",
+    "Kas keegi ei armasta ___?",
+    "teda",
+    "Does nobody love him or her?",
+    "Неужели никто его или её не любит?",
+    "tema · keda?"
+  ],
+  [
+    "worksheet",
+    "Kes ___ räägib inglise keelt?",
+    "teist",
+    "Which of you speaks English?",
+    "Кто из вас говорит по-английски?",
+    "teie · kellest?"
+  ],
+  [
+    "worksheet",
+    "Ma tunnen ___.",
+    "sind",
+    "I know you.",
+    "Я тебя знаю.",
+    "sina · keda?"
+  ],
+  [
+    "worksheet",
+    "___ naabrid on väga lõbusad.",
+    "nende",
+    "Their neighbours are very fun.",
+    "Их соседи очень весёлые.",
+    "nemad · kelle?"
+  ],
+  [
+    "worksheet",
+    "Keegi ei tea ___.",
+    "seda|sellest",
+    "Nobody knows this or about this.",
+    "Никто этого не знает / не знает об этом.",
+    "see · mida? / millest?"
+  ],
+  [
+    "worksheet",
+    "___ asjad on laual.",
+    "meie",
+    "Our things are on the table.",
+    "Наши вещи на столе.",
+    "meie · kelle?"
+  ],
+  [
+    "worksheet",
+    "Kõik armastavad ___.",
+    "teid",
+    "Everybody loves you.",
+    "Все вас любят.",
+    "teie · keda?"
+  ],
+  [
+    "worksheet",
+    "Räägime ___!",
+    "meist",
+    "Let's talk about us!",
+    "Поговорим о нас!",
+    "meie · kellest?"
+  ],
+  [
+    "worksheet",
+    "___ räägivad kõik.",
+    "sellest",
+    "Everybody talks about this.",
+    "Все об этом говорят.",
+    "see · millest?"
+  ],
+  [
+    "worksheet",
+    "Millal ___ sünnipäev on?",
+    "tema|ta",
+    "When is his or her birthday?",
+    "Когда у него или неё день рождения?",
+    "tema · kelle?"
+  ],
+  [
+    "worksheet",
+    "Ilma ___ ma ei jaluta metsas.",
+    "teieta",
+    "I do not walk in the forest without you.",
+    "Без вас я не гуляю в лесу.",
+    "teie · kelleta?"
+  ],
+  [
+    "worksheet",
+    "Me teame ___ palju.",
+    "sinust",
+    "We know a lot about you.",
+    "Мы много знаем о тебе.",
+    "sina · kellest?"
+  ],
+  [
+    "worksheet",
+    "___ sõber on minu sõber.",
+    "sinu|su",
+    "Your friend is my friend.",
+    "Твой друг — мой друг.",
+    "sina · kelle?"
+  ],
+  [
+    "worksheet",
+    "Sinu sõber on ___ sõber.",
+    "minu|mu",
+    "Your friend is my friend.",
+    "Твой друг — мой друг.",
+    "mina · kelle?"
+  ],
+  [
+    "worksheet",
+    "Keegi ei mõtle ___.",
+    "nendest|neist",
+    "Nobody thinks about them.",
+    "Никто о них не думает.",
+    "nemad · kellest?"
+  ],
+  [
+    "worksheet",
+    "Ma saan ___ raha.",
+    "nendelt|neilt",
+    "I get money from them.",
+    "Я получаю от них деньги.",
+    "nemad · kellelt?"
+  ],
+  [
+    "worksheet",
+    "Küsi ___.",
+    "nendelt|neilt",
+    "Ask them.",
+    "Спроси у них.",
+    "nemad · kellelt?"
+  ],
+  [
+    "worksheet",
+    "Räägi mulle ___.",
+    "temast",
+    "Tell me about him or her.",
+    "Расскажи мне о нём или о ней.",
+    "tema · kellest?"
+  ],
+  [
+    "worksheet",
+    "Jookse ___ natuke.",
+    "meiega",
+    "Run with us for a bit.",
+    "Побегай немного с нами.",
+    "meie · kellega?"
+  ],
+  [
+    "worksheet",
+    "Kirjuta ___ kiri.",
+    "mulle|minule",
+    "Write me a letter.",
+    "Напиши мне письмо.",
+    "mina · kellele?"
+  ],
+  [
+    "worksheet",
+    "Kas sa lähed ___ kohvikusse?",
+    "nendega",
+    "Are you going to the café with them?",
+    "Ты идёшь с ними в кафе?",
+    "nemad · kellega?"
+  ],
+  [
+    "worksheet",
+    "Osta ___ midagi.",
+    "talle|temale",
+    "Buy him or her something.",
+    "Купи ему или ей что-нибудь.",
+    "tema · kellele?"
+  ],
+  [
+    "worksheet",
+    "Kas ___ on lemmikloom?",
+    "sul|sinul",
+    "Do you have a pet?",
+    "У тебя есть домашнее животное?",
+    "sina · kellel?"
+  ],
+  [
+    "worksheet",
+    "See on ___ perekond.",
+    "nende",
+    "This is their family.",
+    "Это их семья.",
+    "nemad · kelle?"
+  ],
+  [
+    "worksheet",
+    "Joonista ___ midagi.",
+    "meile",
+    "Draw us something.",
+    "Нарисуй нам что-нибудь.",
+    "meie · kellele?"
+  ],
+  [
+    "worksheet",
+    "Kes jalutab ___ õhtul?",
+    "nendega",
+    "Who walks with them in the evening?",
+    "Кто гуляет с ними вечером?",
+    "nemad · kellega?"
+  ],
+  [
+    "worksheet",
+    "___ lilled on väga ilusad.",
+    "need",
+    "These flowers are very beautiful.",
+    "Эти цветы очень красивые.",
+    "need · mis?"
+  ],
+  [
+    "worksheet",
+    "Ilma ___ on elu kurb.",
+    "selleta",
+    "Life is sad without this.",
+    "Без этого жизнь грустна.",
+    "see · milleta?"
+  ],
+  [
+    "worksheet",
+    "___ meeldib minu sõbra maja.",
+    "mulle|minule",
+    "I like my friend's house.",
+    "Мне нравится дом моего друга.",
+    "mina · kellele?"
+  ],
+  [
+    "worksheet",
+    "Mulle meeldib ___ sõbra maja.",
+    "minu|mu",
+    "I like my friend's house.",
+    "Мне нравится дом моего друга.",
+    "mina · kelle?"
+  ],
+  [
+    "worksheet",
+    "Tule koos ___.",
+    "temaga|taga",
+    "Come with him or her.",
+    "Приходи вместе с ним или с ней.",
+    "tema · kellega?"
+  ],
+  [
+    "worksheet",
+    "___ sõbrad on meie sõbrad.",
+    "teie",
+    "Your friends are our friends.",
+    "Ваши друзья — наши друзья.",
+    "teie · kelle?"
+  ],
+  [
+    "worksheet",
+    "Teie sõbrad on ___ sõbrad.",
+    "meie",
+    "Your friends are our friends.",
+    "Ваши друзья — наши друзья.",
+    "meie · kelle?"
+  ],
+  [
+    "worksheet",
+    "Keegi ___ läheb sinna.",
+    "meist",
+    "One of us is going there.",
+    "Кто-то из нас пойдёт туда.",
+    "meie · kellest?"
+  ],
+  [
+    "worksheet",
+    "Kas ta on ___?",
+    "teiega",
+    "Is he or she with you?",
+    "Он или она с вами?",
+    "teie · kellega?"
+  ],
+  [
+    "worksheet",
+    "Kas ___ meeldivad lõbusad filmid?",
+    "teile",
+    "Do you like funny films?",
+    "Вам нравятся весёлые фильмы?",
+    "teie · kellele?"
+  ],
+  [
+    "worksheet",
+    "___ ei maitse kuivad veinid.",
+    "neile|nendele",
+    "They do not like dry wines.",
+    "Им не нравятся сухие вина.",
+    "nemad · kellele?"
+  ]
+
 ].map(([group, sentence, forms, en, ru, hint], id) => ({group, sentence, forms: forms.split('|'), en, ru, hint, id}));
   const choices = {sina: ['sa','sinu','sind','sinust','sulle','sul','sinult','sinuga','sinuta'], see: ['see','selle','seda','selles','sellest','sellele','sellel','sellelt','selleta','sellega']};
   let group = $state('all');
+  const worksheetChoices: Record<string,string[]> = {mina:['ma','minu','mind','minust','mulle','mul','minult','minuga','minuta'],sina:choices.sina,see:choices.see,tema:['ta','tema','teda','temast','talle','tal','temalt','temaga','temata'],meie:['me','meie','meid','meist','meile','meil','meilt','meiega','meieta'],teie:['te','teie','teid','teist','teile','teil','teilt','teiega','teieta'],nemad:['nad','nende','neid','neist','neile','neil','neilt','nendega','nendeta'],kes:['kes','kelle','keda','kellest','kellele','kellel','kellelt','kellega','kelleta'],need:['need','nende','neid','nendest','nendele','nendel','nendelt','nendega','nendeta']};
   let mode = $state('easy');
   let queue = $state(tasks);
   let pos = $state(0);
@@ -195,17 +623,17 @@
 </script>
 
 <section aria-labelledby="sentence-pronouns">
-  <h2 id="sentence-pronouns">Asesõnad lausetes · SINA / SEE</h2>
+  <h2 id="sentence-pronouns">Asesõnad lausetes · SINA / SEE / Tööleht</h2>
   <p>A1–A2 · Vali või kirjuta õige vorm.</p>
   <div class="settings">
-    <label>Asesõna <select bind:value={group} onchange={() => restart()}><option value="all">Kõik (21)</option><option value="sina">SINA (10)</option><option value="see">SEE (11)</option></select></label>
+    <label>Asesõna <select bind:value={group} onchange={() => restart()}><option value="all">Kõik (74)</option><option value="sina">SINA (10)</option><option value="see">SEE (11)</option><option value="worksheet">Tööleht (53)</option></select></label>
     <label>Režiim <select bind:value={mode}><option value="easy">Tõlkega</option><option value="hard">Tõlketa</option><option value="write">Kirjutamine</option></select></label>
   </div>
   <p>Õigeid: {score} / {queue.length}</p>
   <progress value={results.length} max={queue.length} aria-label="Edenemine"></progress>
   {#if current}
     <form onsubmit={check}>
-      <p>{pos + 1} / {queue.length} · {current.group.toUpperCase()}</p>
+      <p>{pos + 1} / {queue.length} · {current.group === 'worksheet' ? current.hint.split(' · ')[0].toUpperCase() : current.group.toUpperCase()}</p>
       <h3 lang="et">{current.sentence.replace('___', checked ? current.forms[0] : '_____')}</h3>
       {#if mode === 'easy' || hintVisible || checked}
         <p lang="en">{current.en}</p><p lang="ru">{current.ru}</p>
@@ -215,7 +643,7 @@
         <label>Vastus <input bind:value={answer} disabled={checked} autocomplete="off" autocapitalize="none" spellcheck={false}/></label>
       {:else}
         <div class="choices">
-          {#each choices[current.group as keyof typeof choices] as form}
+          {#each (current.group === 'worksheet' ? worksheetChoices[current.hint.split(' · ')[0]] : choices[current.group as keyof typeof choices]) as form}
             <button type="button" disabled={checked} aria-pressed={answer === form} onclick={() => answer = form}>{form}</button>
           {/each}
         </div>
