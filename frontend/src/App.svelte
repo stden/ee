@@ -88,6 +88,14 @@
     <HomeworkPage />
   {:else if hash === '#kaanded'}
     <KaandedTrainer />
+  {:else if hash === '#le-l-lt'}
+    {#await import('./lib/ExternalCaseTrainer.svelte')}
+      <p role="status">Laen harjutust…</p>
+    {:then { default: ExternalCaseTrainer }}
+      <ExternalCaseTrainer />
+    {:catch}
+      <p role="alert">Harjutust ei õnnestunud avada.</p>
+    {/await}
   {:else if hash === '#astmevaheldus'}
     <GradationTable />
   {:else if hash === '#ma-da'}

@@ -11,6 +11,7 @@
     { href: '#lihtminevik', label: 'Lihtminevik', ru: 'Простое прошедшее' },
     { href: '#kodutoo', label: 'Kodutöö', ru: 'Домашнее задание' },
     { href: '#kaanded', label: 'Käänded', ru: 'Падежи' },
+    { href: '#le-l-lt', label: '-le, -l, -lt', ru: 'Падежные окончания' },
     { href: '#astmevaheldus', label: 'Astmevaheldus', ru: 'Чередование' },
     { href: '#ma-da', label: 'MA / DA', ru: 'Инфинитивы' },
     { href: '#kirjutamine', label: 'Kirjutamine', ru: 'Письмо' },
