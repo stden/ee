@@ -82,6 +82,7 @@
   ("❓", "Kas?", "Question particle (yes/no)", "Ли? (вопросительная частица)"),
   ("🧑", "Kes?", "Who?", "Кто?"),
   ("🤷", "Mis?", "What?", "Что?"),
+  ("🎨", "Mis värvi see on?", "What colour is it?", "Какого это цвета?"),
   ("📍", "Kus?", "Where?", "Где?"),
   ("📅", "Millal?", "When?", "Когда?"),
   ("🤔", "Kuidas?", "How?", "Как?"),
@@ -148,23 +149,31 @@
   ("Loodus", "loodus.csv"),
 )
 
-#let ainsus-mitmus-sheet(words, answers: false) = {
-  let empty-rows = calc.max(0, 24 - words.len())
-  let cells = words.map(row => (
-    row.at(0),
-    if answers { row.at(1) } else { [] },
-    if answers { row.at(2) } else { [] },
-  )).flatten() + ([], [], []) * empty-rows
+#let ainsus-mitmus-sheet(words, answers: false, bilingual: false) = {
+  let headings = if bilingual { ("AINSUS", "MITMUS", "EN", "RU") } else { ("AINSUS", "MITMUS", "TÄHENDUS") }
+  let blanks = ([],) * headings.len()
+  let empty-rows = if bilingual { 0 } else { calc.max(0, 24 - words.len()) }
+  let cells = words.map(row => if answers { row.slice(0, headings.len()) } else { (row.at(0), ..blanks.slice(1)) }).flatten()
   table(
-    columns: (1fr, 1fr, 1fr),
-    rows: (8mm,) + (6.4mm,) * (words.len() + empty-rows),
+    columns: if bilingual { (1fr, 1fr, 1.08fr, 1.32fr) } else { (1fr, 1fr, 1fr) },
+    rows: if bilingual { (8mm, auto) } else { (8mm,) + (6.4mm,) * (words.len() + empty-rows) },
     align: left + horizon,
-    inset: (x: 3mm, y: 0pt),
+    inset: if bilingual { (x: 2.5mm, y: 2mm) } else { (x: 3mm, y: 0pt) },
     stroke: 0.5pt + rgb("#83909d"),
     fill: (x, y) => if y == 0 { rgb("#eef2f6") },
-    table.header(..("AINSUS", "MITMUS", "TÄHENDUS").map(label => align(center, strong(label)))),
-    ..cells,
+    table.header(..headings.map(label => align(center, strong(label)))),
+    ..(cells + blanks * empty-rows),
   )
+}
+
+#let lesson-worksheet(title, words, bilingual: false) = {
+  heading(level: 1)[#title · Ainsus ja mitmus]
+  text(fill: muted)[Kirjuta mitmuse vorm ja sõna tähendus.]
+  v(4pt)
+  ainsus-mitmus-sheet(words)
+
+  heading(level: 1)[#title · Vastused]
+  ainsus-mitmus-sheet(words, answers: true, bilingual: bilingual)
 }
 
 #let front = [
@@ -204,19 +213,18 @@
   #ainsus-mitmus-sheet(ainsus-mitmus, answers: true)
 
   #for (title, filename) in lesson-worksheets {
-    let words = csv("../content/vocabulary/" + filename).slice(1)
-    heading(level: 1)[#title · Ainsus ja mitmus]
-    text(fill: muted)[Kirjuta mitmuse vorm ja sõna tähendus.]
-    v(4pt)
-    ainsus-mitmus-sheet(words)
-
-    heading(level: 1)[#title · Vastused]
-    ainsus-mitmus-sheet(words, answers: true)
+    lesson-worksheet(title, csv("../content/vocabulary/" + filename).slice(1))
   }
+
+  #let properties = csv("../content/vocabulary/omadussonad.csv").slice(1)
+  #let first-colour = properties.position(row => row.first() == "roosa")
+  #lesson-worksheet("Omadussõnad", properties.slice(0, first-colour), bilingual: true)
+  #lesson-worksheet("Värvid", properties.slice(first-colour), bilingual: true)
 
   #kusitlus
 ]
 
+#show outline.entry: set text(size: 10pt)
 #show: book.with(
   title: "Minu sõnad",
   subtitle: "Слова уровня B1 по темам, с переводами",
