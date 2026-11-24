@@ -1,12 +1,13 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import PronounSentenceTrainer from './PronounSentenceTrainer.svelte';
   import ExternalCasePronounTrainer from './ExternalCasePronounTrainer.svelte';
   import { externalCaseQuestions, type ExternalCaseEnding, type ExternalCaseQuestion } from './externalCaseQuestions';
 
   const endings: ExternalCaseEnding[] = ['le', 'l', 'lt'];
   const picturesPath = `${import.meta.env.BASE_URL}word-pictures/`;
 
-  let mode = $state<'sentences' | 'pronouns'>('sentences');
+  let mode = $state<'sentences' | 'pronouns' | 'pronoun-sentences'>('sentences');
   let queue = $state<ExternalCaseQuestion[]>(externalCaseQuestions);
   let position = $state(0);
   let chosen = $state<ExternalCaseEnding[]>([]);
@@ -57,8 +58,11 @@
   <div class="modes" role="group" aria-label="Harjutus · Упражнение">
     <button type="button" aria-pressed={mode === 'sentences'} onclick={() => (mode = 'sentences')}>Laused · Предложения</button>
     <button type="button" aria-pressed={mode === 'pronouns'} onclick={() => (mode = 'pronouns')}>Asesõnad · Местоимения</button>
+    <button type="button" aria-pressed={mode === 'pronoun-sentences'} onclick={() => (mode = 'pronoun-sentences')}>SINA / SEE · Laused</button>
   </div>
-  {#if mode === 'pronouns'}
+  {#if mode === 'pronoun-sentences'}
+    <PronounSentenceTrainer />
+  {:else if mode === 'pronouns'}
     <ExternalCasePronounTrainer />
   {:else}
     <p class="instructions">
