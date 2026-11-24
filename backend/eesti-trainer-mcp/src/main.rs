@@ -1,3 +1,4 @@
+use deadpool_postgres::{Manager, Pool};
 use rmcp::{
     handler::server::wrapper::Parameters,
     model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig},
@@ -11,6 +12,8 @@ use eesti_trainer_core::schema::{Table, TABLES};
 use eesti_trainer_core::{normalize, FormColor, HIGHLIGHTS, LEARNED_STREAK};
 use std::collections::HashSet;
 use tokio_postgres::{types::ToSql, NoTls};
+
+mod http;
 
 
 #[derive(Deserialize, JsonSchema)]
@@ -450,6 +453,9 @@ impl ServerHandler for TrainerTools {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new("eesti-trainer", env!("CARGO_PKG_VERSION")))
+            .with_instructions(
+                "Инструменты тренажёра эстонского языка (ee.hara.center): чтение словарей (упражнения, цвета, глаголы MA/DA/N, чередование ступеней, словарь B1), тренировка слов B1 (vocabulary_next, vocabulary_check), журнал ответов и прогресс, а также проверка и редактирование записей словаря в базе.",
+            )
     }
 }
 
@@ -464,13 +470,33 @@ where
     Ok(())
 }
 
-// Точка входа не попадает в тесты: её строки только читают окружение и вызывают serve.
+#[cfg_attr(test, allow(dead_code))]
+fn pool_for(url: &str) -> Result<Pool, String> {
+    let config: tokio_postgres::Config = url.parse().map_err(|error| format!("адрес базы: {error}"))?;
+    Pool::builder(Manager::new(config, NoTls))
+        .max_size(4)
+        .build()
+        .map_err(|error| error.to_string())
+}
+
+// Точка входа не попадает в тесты: её строки только читают окружение и запускают нужный транспорт.
 #[cfg(not(test))]
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let api_url = std::env::var("EESTI_API_URL").unwrap_or_else(|_| "http://127.0.0.1:8000".to_string());
     let db_url = std::env::var("EESTI_DATABASE_URL").ok();
-    serve(TrainerTools::new(api_url, db_url), tokio::io::stdin(), tokio::io::stdout()).await
+    let tools = TrainerTools::new(api_url, db_url.clone());
+
+    let http_mode = std::env::args().any(|arg| arg == "--http") || std::env::var("EESTI_MCP_BIND").is_ok();
+    if http_mode {
+        let config = http::HttpConfig::from_env().map_err(std::io::Error::other)?;
+        let db_url = db_url.ok_or_else(|| std::io::Error::other("EESTI_DATABASE_URL не задан для HTTP-режима"))?;
+        let pool = pool_for(&db_url).map_err(std::io::Error::other)?;
+        http::init_oauth_schema(&pool).await.map_err(std::io::Error::other)?;
+        http::serve_http(tools, pool, config).await
+    } else {
+        serve(tools, tokio::io::stdin(), tokio::io::stdout()).await
+    }
 }
 
 #[cfg(test)]

@@ -73,7 +73,7 @@
 
 ## Сборка
 
-Версии Node.js 26 и Rust 1.99.1 закреплены в `mise.toml`; перед первым запуском
+Версии Node.js 26 и Rust 1.100.0 закреплены в `mise.toml`; перед первым запуском
 установите их через `mise install` и установите зависимости в `frontend/`.
 Из корня репозитория:
 
@@ -124,7 +124,7 @@ Python — из `tools/requirements.txt`. Тесты базы выполняют
 
 ## Запуск для разработки
 
-Нужны Node.js 26, Rust 1.99.1 (cargo) и PostgreSQL.
+Нужны Node.js 26, Rust 1.100.0 (cargo) и PostgreSQL.
 
 ### Фронтенд
 
@@ -167,18 +167,20 @@ cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml -- seed
 
 ## MCP-сервер
 
-`eesti-trainer-mcp` говорит по stdio и отдаёт Claude инструменты: тренировка слов в чате
-(`vocabulary_next`, `vocabulary_check`), чтение словаря и прогресса, проверка и правка словаря в базе.
-Читает API через `EESTI_API_URL` (по умолчанию `http://127.0.0.1:8000`), правит словарь напрямую
-в PostgreSQL через `EESTI_DATABASE_URL`. Скрипт `backend/eesti-trainer-mcp/run.sh` берёт адрес базы
-из `/etc/eesti-trainer.env`, поэтому пароль не попадает в конфиг Claude.
+`eesti-trainer-mcp` поддерживает два режима:
+- **stdio** (по умолчанию) — локальный запуск для Claude по `run.sh`;
+- **Streamable HTTP + OAuth 2.1** (`--http` или задан `EESTI_MCP_BIND`) — удалённый сервер для ChatGPT и внешних MCP-клиентов (`https://ee.hara.center/mcp`).
+
+Сервер читает API через `EESTI_API_URL` (по умолчанию `http://127.0.0.1:8000`) и работает с PostgreSQL через `EESTI_DATABASE_URL` (словарь и таблицы OAuth `mcp_oauth_clients`, `mcp_oauth_codes`, `mcp_oauth_tokens`). Скрипт `backend/eesti-trainer-mcp/run.sh` берёт адрес базы из `/etc/eesti-trainer.env`, поэтому пароль не попадает в конфиг Claude.
+
+В HTTP-режиме используются переменные `EESTI_MCP_BIND` (по умолчанию `127.0.0.1:8001`), `EESTI_MCP_PUBLIC_URL` (по умолчанию `https://ee.hara.center`) и секрет `EESTI_MCP_TOKEN` (минимум 32 символа, хранится в `/etc/eesti-trainer-mcp.env`). Поддерживаются динамическая регистрация клиентов (RFC 7591), PKCE S256 на `/authorize`, `/token`, `/revoke`, метаданные `/.well-known/oauth-authorization-server` и `/.well-known/oauth-protected-resource/mcp`, а также прямой заголовок `Authorization: Bearer`.
 
 ## Выкладка
 
 - Веб-сервер Caddy отдаёт `frontend/dist` как сайт. На сервере HELS репозиторий лежит в `/srv/ee`, значит Caddy отдаёт `/srv/ee/frontend/dist`; проверенную сборку из папки сборки публикуют туда отдельно.
-- Caddy проксирует `/api/*` на бэкенд `127.0.0.1:8000` и убирает префикс `/api`.
-- Бэкенд работает как systemd-сервис `eesti-trainer-backend` (`WorkingDirectory=/srv/ee/backend/eesti-trainer-backend`). Переменные окружения берутся из
-  `/etc/eesti-trainer.env`; их содержимое не должно попадать в репозиторий и логи.
+- Caddy проксирует `/api/*` на бэкенд `127.0.0.1:8000` и убирает префикс `/api`, а `/mcp`, `/.well-known/oauth-*`, `/register`, `/authorize`, `/token` и `/revoke` — на `eesti-trainer-mcp` (`127.0.0.1:8001`).
+- Бэкенд работает как systemd-сервис `eesti-trainer-backend`, а удалённый MCP — как `eesti-trainer-mcp` (`WorkingDirectory=/srv/ee/backend/eesti-trainer-mcp`, флаг `--http`). Переменные окружения берутся из
+  `/etc/eesti-trainer.env` и `/etc/eesti-trainer-mcp.env`; их содержимое не должно попадать в репозиторий и логи.
 - Перед публикацией сборку проверяют во временной папке, а живой `dist` перезаписывают целиком.
 
 ## Документация

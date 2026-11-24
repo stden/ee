@@ -537,3 +537,532 @@ async fn dictionary_add_reports_database_failure() {
         .await;
     assert!(result.is_err());
 }
+
+// ---------- удалённый Streamable HTTP + OAuth 2.1 ----------
+
+const TEST_MCP_TOKEN: &str = "test-mcp-secret-token-with-at-least-32-chars";
+
+async fn cleanup_oauth(client: &tokio_postgres::Client) {
+    client
+        .batch_execute("DELETE FROM mcp_oauth_codes; DELETE FROM mcp_oauth_tokens; DELETE FROM mcp_oauth_clients;")
+        .await
+        .unwrap();
+}
+
+async fn send_http(
+    app: &axum::Router,
+    request: axum::http::Request<axum::body::Body>,
+) -> (axum::http::StatusCode, axum::http::HeaderMap, String) {
+    use axum::body::to_bytes;
+    use tower::ServiceExt;
+
+    let response = app.clone().oneshot(request).await.unwrap();
+    let status = response.status();
+    let headers = response.headers().clone();
+    let bytes = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+    (status, headers, String::from_utf8_lossy(&bytes).into_owned())
+}
+
+async fn post_mcp_json(
+    app: &axum::Router,
+    host: &str,
+    bearer: Option<&str>,
+    body: Value,
+) -> (axum::http::StatusCode, axum::http::HeaderMap, String) {
+    let mut builder = axum::http::Request::builder()
+        .method("POST")
+        .uri("/mcp")
+        .header(axum::http::header::HOST, host)
+        .header(axum::http::header::CONTENT_TYPE, "application/json")
+        .header(axum::http::header::ACCEPT, "application/json, text/event-stream");
+    if let Some(token) = bearer {
+        builder = builder.header(axum::http::header::AUTHORIZATION, format!("Bearer {token}"));
+    }
+    send_http(app, builder.body(axum::body::Body::from(body.to_string())).unwrap()).await
+}
+
+fn s256_challenge(verifier: &str) -> String {
+    http::hash_token(verifier)
+}
+
+#[test]
+fn http_helpers_validate_config_pkce_redirects_and_auth_headers() {
+    assert!(http::HttpConfig::new("", "https://ee.hara.center", TEST_MCP_TOKEN).is_err());
+    assert!(http::HttpConfig::new("127.0.0.1:8001", "ftp://ee.hara.center", TEST_MCP_TOKEN).is_err());
+    assert!(http::HttpConfig::new("127.0.0.1:8001", "https://ee.hara.center/sub", TEST_MCP_TOKEN).is_err());
+    assert!(http::HttpConfig::new("127.0.0.1:8001", "https://ee.hara.center", "short").is_err());
+    let cfg = http::HttpConfig::new("127.0.0.1:8001", "https://ee.hara.center/", TEST_MCP_TOKEN).unwrap();
+    assert_eq!(cfg.public_url, "https://ee.hara.center");
+    assert_eq!(cfg.public_authority, "ee.hara.center");
+
+    let verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";
+    let challenge = s256_challenge(verifier);
+    assert!(http::pkce_matches(verifier, &challenge));
+    assert!(!http::pkce_matches("wrong-verifier", &challenge));
+    assert!(!http::pkce_matches("", &http::hash_token("")));
+
+    assert!(http::redirect_allowed("https://chatgpt.com/connector_platform_oauth_redirect"));
+    assert!(http::redirect_allowed("http://localhost:8080/callback"));
+    assert!(http::redirect_allowed("http://127.0.0.1:9000/cb"));
+    assert!(!http::redirect_allowed("http://example.com/callback"));
+    assert!(!http::redirect_allowed("https://chatgpt.com/cb#frag"));
+    assert!(!http::redirect_allowed("https://user:pass@chatgpt.com/cb"));
+
+    assert_eq!(http::escape_html("<a \"x\" & 'y'>"), "&lt;a &quot;x&quot; &amp; &#39;y&#39;&gt;");
+
+    let mut headers = axum::http::HeaderMap::new();
+    headers.insert(axum::http::header::AUTHORIZATION, "bearer abc-123".parse().unwrap());
+    assert_eq!(http::bearer_token(&headers), Some("abc-123"));
+    headers.insert(axum::http::header::AUTHORIZATION, "Bearer two words".parse().unwrap());
+    assert_eq!(http::bearer_token(&headers), None);
+
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    let basic_val = format!("Basic {}", STANDARD.encode("id%3A1:sec%2Bret"));
+    headers.insert(axum::http::header::AUTHORIZATION, basic_val.parse().unwrap());
+    assert_eq!(
+        http::basic_client_credentials(&headers),
+        Some(("id:1".to_string(), "sec+ret".to_string()))
+    );
+
+    let resource = http::protected_resource_metadata("https://ee.hara.center");
+    assert_eq!(resource["resource"], "https://ee.hara.center/mcp");
+    assert_eq!(resource["authorization_servers"][0], "https://ee.hara.center");
+
+    let authz = http::authorization_server_metadata("https://ee.hara.center");
+    assert_eq!(authz["issuer"], "https://ee.hara.center");
+    assert_eq!(authz["code_challenge_methods_supported"], json!(["S256"]));
+    let methods = authz["token_endpoint_auth_methods_supported"].as_array().unwrap();
+    assert!(methods.iter().any(|v| v == "none"));
+    assert!(methods.iter().any(|v| v == "client_secret_post"));
+    assert!(methods.iter().any(|v| v == "client_secret_basic"));
+}
+
+#[tokio::test]
+async fn http_oauth_and_streamable_mcp_end_to_end() {
+    let Some(url) = test_database_url() else { return };
+    let (_guard, client) = db_lock_and_client(&url).await;
+    let pool = pool_for(&url).unwrap();
+    http::init_oauth_schema(&pool).await.unwrap();
+    cleanup_oauth(&client).await;
+
+    let api = fake_api(&[("/colors", r#"[{"word":"punane"}]"#)]).await;
+    let config = http::HttpConfig::new("127.0.0.1:0", "https://ee.hara.center", TEST_MCP_TOKEN).unwrap();
+    let app = http::router(tools_for(&api.url, Some(&url)), pool, config);
+
+    // 1. Health и OAuth discovery открыты
+    let (status, _, body) = send_http(
+        &app,
+        axum::http::Request::builder().uri("/health").body(axum::body::Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    assert_eq!(body, "ok\n");
+
+    for path in [
+        "/.well-known/oauth-protected-resource",
+        "/.well-known/oauth-protected-resource/mcp",
+    ] {
+        let (status, _, body) = send_http(
+            &app,
+            axum::http::Request::builder().uri(path).body(axum::body::Body::empty()).unwrap(),
+        )
+        .await;
+        assert_eq!(status, axum::http::StatusCode::OK);
+        let doc: Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(doc["resource"], "https://ee.hara.center/mcp");
+    }
+
+    let (status, _, body) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .uri("/.well-known/oauth-authorization-server")
+            .body(axum::body::Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    let as_doc: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(as_doc["registration_endpoint"], "https://ee.hara.center/register");
+
+    // 2. Без токена /mcp возвращает 401 с WWW-Authenticate
+    let (status, headers, _) = post_mcp_json(&app, "ee.hara.center", None, json!({})).await;
+    assert_eq!(status, axum::http::StatusCode::UNAUTHORIZED);
+    let www = headers.get(axum::http::header::WWW_AUTHENTICATE).unwrap().to_str().unwrap();
+    assert!(www.contains("https://ee.hara.center/.well-known/oauth-protected-resource/mcp"));
+
+    // 3. Динамическая регистрация публичного клиента (PKCE, auth_method=none)
+    let redirect_uri = "https://chatgpt.com/connector_platform_oauth_redirect";
+    let (status, _, body) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/register")
+            .header(axum::http::header::CONTENT_TYPE, "application/json")
+            .body(axum::body::Body::from(
+                json!({
+                    "client_name": "ChatGPT <Test>",
+                    "redirect_uris": [redirect_uri],
+                    "token_endpoint_auth_method": "none"
+                })
+                .to_string(),
+            ))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::CREATED);
+    let reg: Value = serde_json::from_str(&body).unwrap();
+    let client_id = reg["client_id"].as_str().unwrap().to_string();
+    assert!(reg.get("client_secret").is_none());
+
+    // 4. Страница согласия /authorize
+    let verifier = "eesti-trainer-pkce-verifier-string-1234567890";
+    let challenge = s256_challenge(verifier);
+    let auth_query: String = url::form_urlencoded::Serializer::new(String::new())
+        .append_pair("client_id", &client_id)
+        .append_pair("redirect_uri", redirect_uri)
+        .append_pair("response_type", "code")
+        .append_pair("code_challenge", &challenge)
+        .append_pair("code_challenge_method", "S256")
+        .append_pair("state", "st-1")
+        .append_pair("resource", "https://ee.hara.center/mcp")
+        .finish();
+
+    let (status, headers, html) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .uri(format!("/authorize?{auth_query}"))
+            .body(axum::body::Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    assert_eq!(headers.get(axum::http::header::CACHE_CONTROL).unwrap(), "no-store");
+    assert!(html.contains("ChatGPT &lt;Test&gt;"));
+
+    // Неверный ключ отклоняется 401
+    let bad_form = url::form_urlencoded::Serializer::new(String::new())
+        .append_pair("client_id", &client_id)
+        .append_pair("redirect_uri", redirect_uri)
+        .append_pair("response_type", "code")
+        .append_pair("code_challenge", &challenge)
+        .append_pair("code_challenge_method", "S256")
+        .append_pair("state", "st-1")
+        .append_pair("token", "wrong-token")
+        .finish();
+    let (status, _, _) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/authorize")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(bad_form))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::UNAUTHORIZED);
+
+    // Верный ключ выдаёт 302 с code и state; неверный code_verifier тратит код одноразово
+    let submit_auth = |token_val: &str| {
+        url::form_urlencoded::Serializer::new(String::new())
+            .append_pair("client_id", &client_id)
+            .append_pair("redirect_uri", redirect_uri)
+            .append_pair("response_type", "code")
+            .append_pair("code_challenge", &challenge)
+            .append_pair("code_challenge_method", "S256")
+            .append_pair("state", "st-1")
+            .append_pair("token", token_val)
+            .finish()
+    };
+
+    let (status, headers, _) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/authorize")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(submit_auth(TEST_MCP_TOKEN)))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::FOUND);
+    let loc = url::Url::parse(headers.get(axum::http::header::LOCATION).unwrap().to_str().unwrap()).unwrap();
+    let bad_code = loc.query_pairs().find(|(k, _)| k == "code").unwrap().1.into_owned();
+    assert_eq!(loc.query_pairs().find(|(k, _)| k == "state").unwrap().1, "st-1");
+
+    let token_form = url::form_urlencoded::Serializer::new(String::new())
+        .append_pair("grant_type", "authorization_code")
+        .append_pair("client_id", &client_id)
+        .append_pair("redirect_uri", redirect_uri)
+        .append_pair("code", &bad_code)
+        .append_pair("code_verifier", "wrong-verifier")
+        .finish();
+    let (status, _, _) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/token")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(token_form))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::BAD_REQUEST);
+
+    // Повторное использование того же кода даже с верным verifier отклоняется
+    let reuse_form = url::form_urlencoded::Serializer::new(String::new())
+        .append_pair("grant_type", "authorization_code")
+        .append_pair("client_id", &client_id)
+        .append_pair("redirect_uri", redirect_uri)
+        .append_pair("code", &bad_code)
+        .append_pair("code_verifier", verifier)
+        .finish();
+    let (status, _, _) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/token")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(reuse_form))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::BAD_REQUEST);
+
+    // 5. Полный успешный обмен кода на токены и вызовы MCP по Streamable HTTP
+    let (status, headers, _) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/authorize")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(submit_auth(TEST_MCP_TOKEN)))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::FOUND);
+    let loc = url::Url::parse(headers.get(axum::http::header::LOCATION).unwrap().to_str().unwrap()).unwrap();
+    let code = loc.query_pairs().find(|(k, _)| k == "code").unwrap().1.into_owned();
+
+    let ok_token_form = url::form_urlencoded::Serializer::new(String::new())
+        .append_pair("grant_type", "authorization_code")
+        .append_pair("client_id", &client_id)
+        .append_pair("redirect_uri", redirect_uri)
+        .append_pair("code", &code)
+        .append_pair("code_verifier", verifier)
+        .finish();
+    let (status, _, body) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/token")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(ok_token_form))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    let tokens: Value = serde_json::from_str(&body).unwrap();
+    let access_token = tokens["access_token"].as_str().unwrap().to_string();
+    let refresh_token = tokens["refresh_token"].as_str().unwrap().to_string();
+
+    // MCP initialize, tools/list, tools/call с Host: ee.hara.center
+    let (status, _, body) = post_mcp_json(
+        &app,
+        "ee.hara.center",
+        Some(&access_token),
+        json!({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "chatgpt", "version": "1"}}
+        }),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK, "body: {body}");
+    assert!(body.contains("eesti-trainer"));
+
+    let (status, _, body) = post_mcp_json(
+        &app,
+        "ee.hara.center",
+        Some(&access_token),
+        json!({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK, "body: {body}");
+    assert!(body.contains("list_colors") && body.contains("vocabulary_next") && body.contains("dictionary_update"));
+
+    let (status, _, body) = post_mcp_json(
+        &app,
+        "ee.hara.center",
+        Some(&access_token),
+        json!({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "list_colors", "arguments": {}}}),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK, "body: {body}");
+    assert!(body.contains("punane"));
+
+    // Чужой Host отвергается
+    let (status, _, _) = post_mcp_json(
+        &app,
+        "evil.example",
+        Some(&access_token),
+        json!({"jsonrpc": "2.0", "id": 4, "method": "tools/list", "params": {}}),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::FORBIDDEN);
+
+    // 6. Ротация refresh_token и отзыв токена
+    let refresh_form = url::form_urlencoded::Serializer::new(String::new())
+        .append_pair("grant_type", "refresh_token")
+        .append_pair("client_id", &client_id)
+        .append_pair("refresh_token", &refresh_token)
+        .finish();
+    let (status, _, body) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/token")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(refresh_form.clone()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    let rotated: Value = serde_json::from_str(&body).unwrap();
+    let access_2 = rotated["access_token"].as_str().unwrap().to_string();
+
+    // Повторный старый refresh_token не работает
+    let (status, _, _) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/token")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(refresh_form))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::BAD_REQUEST);
+
+    // Отзыв нового токена делает его недействительным
+    let revoke_form = url::form_urlencoded::Serializer::new(String::new())
+        .append_pair("token", &access_2)
+        .finish();
+    let (status, _, _) = send_http(
+        &app,
+        axum::http::Request::builder()
+            .method("POST")
+            .uri("/revoke")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(revoke_form))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    let (status, _, _) = post_mcp_json(
+        &app,
+        "ee.hara.center",
+        Some(&access_2),
+        json!({"jsonrpc": "2.0", "id": 5, "method": "tools/list", "params": {}}),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::UNAUTHORIZED);
+
+    // 7. Конфиденциальные клиенты (client_secret_basic / client_secret_post) и прямой Bearer EESTI_MCP_TOKEN
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    for auth_method in ["client_secret_basic", "client_secret_post"] {
+        let (status, _, body) = send_http(
+            &app,
+            axum::http::Request::builder()
+                .method("POST")
+                .uri("/register")
+                .header(axum::http::header::CONTENT_TYPE, "application/json")
+                .body(axum::body::Body::from(
+                    json!({
+                        "client_name": auth_method,
+                        "redirect_uris": [redirect_uri],
+                        "token_endpoint_auth_method": auth_method
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await;
+        assert_eq!(status, axum::http::StatusCode::CREATED);
+        let reg: Value = serde_json::from_str(&body).unwrap();
+        let cid = reg["client_id"].as_str().unwrap();
+        let csec = reg["client_secret"].as_str().unwrap();
+
+        let form = url::form_urlencoded::Serializer::new(String::new())
+            .append_pair("client_id", cid)
+            .append_pair("redirect_uri", redirect_uri)
+            .append_pair("response_type", "code")
+            .append_pair("code_challenge", &challenge)
+            .append_pair("code_challenge_method", "S256")
+            .append_pair("token", TEST_MCP_TOKEN)
+            .finish();
+        let (status, headers, _) = send_http(
+            &app,
+            axum::http::Request::builder()
+                .method("POST")
+                .uri("/authorize")
+                .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+                .body(axum::body::Body::from(form))
+                .unwrap(),
+        )
+        .await;
+        assert_eq!(status, axum::http::StatusCode::FOUND);
+        let loc = url::Url::parse(headers.get(axum::http::header::LOCATION).unwrap().to_str().unwrap()).unwrap();
+        let ccode = loc.query_pairs().find(|(k, _)| k == "code").unwrap().1.into_owned();
+
+        let mut bad_req = axum::http::Request::builder()
+            .method("POST")
+            .uri("/token")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded");
+        let mut bad_ser = url::form_urlencoded::Serializer::new(String::new());
+        bad_ser
+            .append_pair("grant_type", "authorization_code")
+            .append_pair("redirect_uri", redirect_uri)
+            .append_pair("code", &ccode)
+            .append_pair("code_verifier", verifier);
+        if auth_method == "client_secret_basic" {
+            let bad_basic = STANDARD.encode(format!("{cid}:wrong-secret"));
+            bad_req = bad_req.header(axum::http::header::AUTHORIZATION, format!("Basic {bad_basic}"));
+        } else {
+            bad_ser.append_pair("client_id", cid).append_pair("client_secret", "wrong-secret");
+        }
+        let (bad_status, _, _) = send_http(&app, bad_req.body(axum::body::Body::from(bad_ser.finish())).unwrap()).await;
+        assert_eq!(bad_status, axum::http::StatusCode::UNAUTHORIZED);
+
+        let mut req_builder = axum::http::Request::builder()
+            .method("POST")
+            .uri("/token")
+            .header(axum::http::header::CONTENT_TYPE, "application/x-www-form-urlencoded");
+        let mut ser = url::form_urlencoded::Serializer::new(String::new());
+        ser.append_pair("grant_type", "authorization_code")
+            .append_pair("redirect_uri", redirect_uri)
+            .append_pair("code", &ccode)
+            .append_pair("code_verifier", verifier);
+        if auth_method == "client_secret_basic" {
+            let basic = STANDARD.encode(format!("{cid}:{csec}"));
+            req_builder = req_builder.header(axum::http::header::AUTHORIZATION, format!("Basic {basic}"));
+        } else {
+            ser.append_pair("client_id", cid).append_pair("client_secret", csec);
+        }
+        let (status, _, _) = send_http(&app, req_builder.body(axum::body::Body::from(ser.finish())).unwrap()).await;
+        assert_eq!(status, axum::http::StatusCode::OK);
+    }
+
+    // Статический Bearer EESTI_MCP_TOKEN работает на /mcp
+    let (status, _, body) = post_mcp_json(
+        &app,
+        "ee.hara.center",
+        Some(TEST_MCP_TOKEN),
+        json!({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "list_colors", "arguments": {}}}),
+    )
+    .await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    assert!(body.contains("punane"));
+
+    cleanup_oauth(&client).await;
+}

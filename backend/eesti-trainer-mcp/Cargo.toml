@@ -4,14 +4,22 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+axum = { version = "0.8", features = ["form", "query"] }
+base64 = "0.23"
+deadpool-postgres = "0.14"
+rand = "0.10"
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "json"] }
-rmcp = { version = "=3.10.0", features = ["server", "macros", "transport-io"] }
+rmcp = { version = "=3.11.0", features = ["server", "macros", "transport-io", "transport-streamable-http-server"] }
 schemars = "1"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std"] }
+sha2 = "0.11"
+subtle = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std", "net", "signal"] }
 tokio-postgres = "0.7"
+url = "2"
 eesti-trainer-core = { path = "../core" }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["net", "io-util", "time"] }
+tower = { version = "0.5", features = ["util"] }

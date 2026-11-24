@@ -14,7 +14,7 @@ ee.hara.center is an Estonian-language trainer: word cards, exercises, verb, gra
 | `frontend/src/lib/SectionNavigation.svelte` | Shared list of sections: links on desktop, native section picker on phones and other touch devices. |
 | `frontend/public/verb/` | Standalone verb reference at `/verb/`; its HTML/CSS are separate from the Svelte app. |
 | `backend/` | Cargo workspace (`backend/Cargo.toml`, one `Cargo.lock`) with three members: `core/` (shared colors, highlight values, dictionary schema and allow-list, answer normalization), `eesti-trainer-backend/` (Rust actix-web API on PostgreSQL; dictionaries are Rust constants in `src/main.rs`, the B1 list is `data/b1_vocabulary.json`) and `eesti-trainer-mcp/` (MCP server). |
-| `backend/eesti-trainer-mcp/` | Rust MCP server (stdio) with trainer and dictionary tools. Reads and checks through `EESTI_API_URL`, default `http://127.0.0.1:8000`; edits the dictionary directly in PostgreSQL via `EESTI_DATABASE_URL`. `run.sh` loads that address from `/etc/eesti-trainer.env`. |
+| `backend/eesti-trainer-mcp/` | Rust MCP server (stdio by default, or Streamable HTTP + OAuth 2.1 with `--http` / `EESTI_MCP_BIND`) with trainer and dictionary tools. Reads and checks through `EESTI_API_URL`, default `http://127.0.0.1:8000`; edits the dictionary and stores OAuth state (`mcp_oauth_*` tables) in PostgreSQL via `EESTI_DATABASE_URL`. `run.sh` loads that address from `/etc/eesti-trainer.env`. |
 | `content/dialogues/` | Source texts for vocabulary. A backend test checks that every Estonian word in the dialogue exists in `EXERCISES`. |
 | `docs/superpowers/plans/` | Dated implementation plans for past features. They describe how a feature was built, not current behaviour. |
 | `grammar/` | Textbook of Estonian grammar: one chapter per Markdown file. The entry point is the README. |
@@ -83,7 +83,7 @@ Backend (from the repository root):
 ## Deployment and safety
 
 - Do not overwrite the live build. Build to a temporary directory outside the live `dist`, verify it, then publish to the Caddy webroot. See the plans in `docs/superpowers/plans/`.
-- Live paths on HELS: the repository is checked out at `/srv/ee`. Caddy serves `/srv/ee/frontend/dist`, and `eesti-trainer-backend.service` runs with `WorkingDirectory=/srv/ee/backend/eesti-trainer-backend`. The Caddy config for ee.hara.center is generated in `/srv/HELS` (`scripts/generate_caddyfile.py` from `config/caddy/routes.toml`). Change it there, not in `/etc/caddy/Caddyfile`.
-- `/etc/eesti-trainer.env` supplies `EESTI_DATABASE_URL` to the backend through systemd's `EnvironmentFile`. Never copy its contents into the repository, logs or replies. `.env*` files are gitignored.
+- Live paths on HELS: the repository is checked out at `/srv/ee`. Caddy serves `/srv/ee/frontend/dist`, proxies `/api/*` to `127.0.0.1:8000` (`eesti-trainer-backend.service`, `WorkingDirectory=/srv/ee/backend/eesti-trainer-backend`), and proxies `/mcp` plus OAuth routes (`/register`, `/authorize`, `/token`, `/revoke`, `/.well-known/oauth-*`) to `127.0.0.1:8001` (`eesti-trainer-mcp.service`, `--http`). The Caddy config for ee.hara.center is generated in `/srv/HELS` (`scripts/generate_caddyfile.py` from `config/caddy/routes.toml`). Change it there, not in `/etc/caddy/Caddyfile`.
+- `/etc/eesti-trainer.env` supplies `EESTI_DATABASE_URL` and `/etc/eesti-trainer-mcp.env` supplies `EESTI_MCP_BIND`, `EESTI_MCP_PUBLIC_URL`, `EESTI_API_URL`, and `EESTI_MCP_TOKEN` to systemd services. Never copy their contents into the repository, logs or replies. `.env*` files are gitignored.
 - Build output (`frontend/dist/`, `target/`, `node_modules/`) is gitignored. Do not commit it.
 - Commit only the files for your task. Leave untracked files you did not create alone.
