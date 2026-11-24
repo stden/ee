@@ -40,6 +40,44 @@ async fn send(pool: Pool, request: actix_test::TestRequest) -> (StatusCode, Stri
     (status, String::from_utf8_lossy(&body).into_owned())
 }
 
+#[actix_web::test]
+async fn dictionary_pdf_reports_unavailable_database() {
+    let app = actix_test::init_service(
+        App::new()
+            .app_data(web::Data::new(unreachable_pool()))
+            .configure(configure),
+    )
+    .await;
+    let request = actix_test::TestRequest::get().uri("/dictionary.pdf").to_request();
+    let response = actix_test::call_service(&app, request).await;
+    assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+    assert_eq!(response.headers().get("cache-control").unwrap(), "no-store");
+    assert_eq!(actix_test::read_body(response).await, "Dictionary is unavailable");
+}
+
+#[actix_web::test]
+async fn dictionary_pdf_supports_inline_and_attachment_responses() {
+    let typst = std::env::var_os("EESTI_TYPST_BIN").unwrap_or_else(|| "typst".into());
+    if !std::process::Command::new(typst).arg("--version").output().is_ok_and(|output| output.status.success()) {
+        return;
+    }
+    let Some((_guard, pool)) = test_pool().await else { return };
+    let app = actix_test::init_service(App::new().app_data(web::Data::new(pool)).configure(configure)).await;
+
+    for (uri, disposition) in [
+        ("/dictionary.pdf", "inline; filename=\"eesti-sonastik.pdf\""),
+        ("/dictionary.pdf?download=1", "attachment; filename=\"eesti-sonastik.pdf\""),
+    ] {
+        let request = actix_test::TestRequest::get().uri(uri).to_request();
+        let response = actix_test::call_service(&app, request).await;
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(response.headers().get("cache-control").unwrap(), "no-store");
+        assert_eq!(response.headers().get("content-type").unwrap(), "application/pdf");
+        assert_eq!(response.headers().get("content-disposition").unwrap(), disposition);
+        assert!(actix_test::read_body(response).await.starts_with(b"%PDF-"));
+    }
+}
+
 // Слово, которое не повторяется между запусками тестов: база тестовая, но сохраняется.
 fn unique_word() -> String {
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();

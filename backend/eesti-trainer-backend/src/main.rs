@@ -7,6 +7,8 @@ use eesti_trainer_core::{FormColor, FORMS, N_ONLY, PLAIN};
 use std::collections::HashMap;
 use tokio_postgres::NoTls;
 
+mod dictionary_pdf;
+
 #[derive(Serialize)]
 struct Word {
     id: u32,
@@ -656,7 +658,7 @@ const SELECT_VERBS: &str = "SELECT id, ma, da, n, translation, ru, tr, highlight
     FROM verbs ORDER BY id";
 const SELECT_GRADATION: &str = "SELECT id, grp, sg, pl, translation, ru, tr, picture FROM gradation ORDER BY id";
 const SELECT_THEMES: &str = "SELECT id, theme, ru, translation, tr FROM b1_themes ORDER BY id";
-const SELECT_THEME_WORDS: &str = "SELECT theme_id, word, translation, ru, tr FROM b1_words ORDER BY id";
+const SELECT_THEME_WORDS: &str = "SELECT id, theme_id, word, translation, ru, tr FROM b1_words ORDER BY id";
 
 #[get("/exercises")]
 async fn get_exercises(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Error> {
@@ -826,6 +828,7 @@ fn configure(cfg: &mut web::ServiceConfig) {
         .service(get_verbs)
         .service(get_gradation)
         .service(get_vocabulary)
+        .service(dictionary_pdf::get_dictionary_pdf)
         .service(list_progress)
         .service(record_answer)
         .service(list_answers);

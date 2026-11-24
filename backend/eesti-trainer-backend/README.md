@@ -7,6 +7,7 @@ API тренажёра эстонского языка на actix-web: слов�
 
 - `EESTI_DATABASE_URL` — адрес PostgreSQL (в бою берётся из `/etc/eesti-trainer.env` через `EnvironmentFile`).
 - `EESTI_BIND` — адрес и порт, по умолчанию `127.0.0.1:8000`.
+- `EESTI_TYPST_BIN` — путь к Typst для сборки PDF. По умолчанию сервер ищет `typst` в `PATH`.
 
 ## Словарь в базе
 
@@ -33,6 +34,13 @@ API тренажёра эстонского языка на actix-web: слов�
 set -a; . /etc/eesti-trainer.env; set +a
 cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml -- seed
 ```
+
+## PDF-словарь
+
+`GET /dictionary.pdf` собирает PDF для просмотра из текущего снимка шести таблиц словаря. Параметр
+`?download=1` выдаёт тот же формат как вложение `eesti-sonastik.pdf`. Публичный маршрут — `/api/dictionary.pdf`.
+Каждый запрос запускает отдельную сборку с шаблоном `data/dictionary.typ`. Одновременно работают до двух
+сборок, Typst получает до 20 секунд на каждую. В ответах установлен `Cache-Control: no-store`.
 
 ## BDD-тесты
 

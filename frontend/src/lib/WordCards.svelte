@@ -1,11 +1,16 @@
 <script lang="ts">
-  import { categories, categoryLabels, words } from './wordCards';
+  import ainsusMitmus from '../../../content/vocabulary/ainsus-mitmus.csv?raw';
+  import anatoomia from '../../../content/vocabulary/anatoomia.csv?raw';
+  import transport from '../../../content/vocabulary/transport.csv?raw';
+  import loodus from '../../../content/vocabulary/loodus.csv?raw';
+  import { categories, categoryLabels, collectWordCards } from './wordCards';
   import WordPicture from './WordPicture.svelte';
   import WordCardPractice from './WordCardPractice.svelte';
   import Accuracy from './Accuracy.svelte';
   import DictionaryTranslations from './DictionaryTranslations.svelte';
   import { translationText } from './dictionaryTranslations';
 
+  const words = collectWordCards({ 'ainsus-mitmus': ainsusMitmus, anatoomia, transport, loodus });
   let category = $state('Все слова');
   let mode = $state<'cards' | 'write' | 'speak'>('cards');
   const modes = [
@@ -15,7 +20,7 @@
   ] as const;
   let revealed = $state<string[]>([]);
   let visibleWords = $derived(
-    words.filter((entry) => category === 'Все слова' || entry.category === category),
+    words.filter((entry) => category === 'Все слова' || entry.categories.includes(category)),
   );
   let allVisibleRevealed = $derived(
     visibleWords.every((entry) => revealed.includes(entry.word)),
@@ -99,18 +104,23 @@
   <ul class="card-grid" aria-label="Карточки слов">
     {#each visibleWords as entry (entry.word)}
       {@const isRevealed = revealed.includes(entry.word)}
+      {@const wordLabel = entry.plural ? entry.word + ', ' + entry.plural : entry.word}
       <li>
         <button
           class="word-card"
           class:revealed={isRevealed}
           type="button"
           aria-pressed={isRevealed}
-          aria-label={`${isRevealed ? 'Скрыть' : 'Показать'} перевод слова ${entry.word}${isRevealed ? `: ${translationText(entry.en, entry.translation, entry.tr)}` : ''}`}
+          aria-label={`${isRevealed ? 'Скрыть' : 'Показать'} перевод слова ${wordLabel}${isRevealed ? `: ${translationText(entry.en, entry.translation, entry.tr)}` : ''}`}
           onclick={() => toggleWord(entry.word)}
         >
-          <WordPicture index={entry.index} label={entry.word} lang="et" />
+          <WordPicture card={entry} label={entry.word} lang="et" />
           <span class="card-text">
-            <span class="estonian" lang="et">{entry.word} <Accuracy word={entry.word} /></span>
+            <span class="estonian" class:paired={Boolean(entry.plural)} lang="et">
+              {#if entry.plural}<span class="form-label">Ainsus</span>{/if}
+              {entry.word} <Accuracy word={entry.word} />
+              {#if entry.plural}<span class="form-label">Mitmus</span>{entry.plural}{/if}
+            </span>
             <span class="translation" class:hint={!isRevealed} aria-live="polite">
               {#if isRevealed}
                 <DictionaryTranslations en={entry.en} ru={entry.translation} tr={entry.tr} />
@@ -260,6 +270,17 @@
     overflow-wrap: anywhere;
   }
 
+  .paired { font-size: 20px; }
+
+  .form-label {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .form-label:not(:first-child) { margin-top: 5px; }
+
   .translation {
     min-height: 24px;
     color: var(--text-h);
@@ -393,5 +414,7 @@
     .card-text {
       padding: 10px;
     }
+
+    .paired { font-size: 17px; }
   }
 </style>

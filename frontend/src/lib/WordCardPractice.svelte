@@ -7,8 +7,10 @@
   import DictionaryTranslations from './DictionaryTranslations.svelte';
   import { translationText } from './dictionaryTranslations';
 
+  type PracticePrompt = { card: WordCard; expected: string; form: 'Ainsus' | 'Mitmus' | null };
+
   let { words, mode }: { words: WordCard[]; mode: 'write' | 'speak' } = $props();
-  let queue = $state<WordCard[]>([]);
+  let queue = $state<PracticePrompt[]>([]);
   let position = $state(0);
   let answer = $state('');
   let result = $state<'correct' | 'wrong' | null>(null);
@@ -33,7 +35,10 @@
 
   function restart() {
     stopListening();
-    const shuffled = [...words];
+    const shuffled = words.flatMap<PracticePrompt>((card) => {
+      const singular: PracticePrompt = { card, expected: card.word, form: card.plural ? 'Ainsus' : null };
+      return card.plural ? [singular, { card, expected: card.plural, form: 'Mitmus' }] : [singular];
+    });
     for (let index = shuffled.length - 1; index > 0; index -= 1) {
       const other = Math.floor(Math.random() * (index + 1));
       [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
@@ -51,7 +56,7 @@
     if (!current || result !== null || !normalizeEstonianAnswer(value)) return;
     stopListening();
     answer = value;
-    result = normalizeEstonianAnswer(value) === current.word ? 'correct' : 'wrong';
+    result = normalizeEstonianAnswer(value) === current.expected ? 'correct' : 'wrong';
     if (result === 'correct') score += 1;
   }
 
@@ -78,7 +83,7 @@
     speechMessage = '';
     transcript = '';
     const session = speechSession;
-    const expected = current.word;
+    const expected = current.expected;
     try {
       recognition = createEstonianRecognition({
         onResult(alternatives) {
@@ -138,9 +143,10 @@
     <progress value={position} max={queue.length} aria-label="Прогресс тренировки"></progress>
 
     <div class="question-picture">
-      <WordPicture index={current.index} label={translationText(current.en, current.translation, current.tr)} />
+      <WordPicture card={current.card} label={translationText(current.card.en, current.card.translation, current.card.tr)} />
     </div>
-    <h3 class="question"><DictionaryTranslations en={current.en} ru={current.translation} tr={current.tr} /></h3>
+    {#if current.form}<p class="question-form" lang="et">{current.form}</p>{/if}
+    <h3 class="question"><DictionaryTranslations en={current.card.en} ru={current.card.translation} tr={current.card.tr} /></h3>
 
     {#if mode === 'speak' && result === null}
       <div class="speech-controls">
@@ -190,9 +196,9 @@
 
     <div class="feedback" class:correct={result === 'correct'} role="status">
       {#if result === 'correct'}
-        Correct · Верно! <strong lang="et">{current.word}</strong>
+        Correct · Верно! <strong lang="et">{current.expected}</strong>
       {:else if result === 'wrong'}
-        Correct answer · Правильный ответ: <strong lang="et">{current.word}</strong>
+        Correct answer · Правильный ответ: <strong lang="et">{current.expected}</strong>
       {/if}
     </div>
 
@@ -222,6 +228,8 @@
   progress { display: block; width: 100%; height: 8px; margin: 12px 0 24px; accent-color: #b5340b; }
   .question-picture { max-width: 280px; margin: 0 auto; border-radius: 14px; overflow: hidden; }
   .question { margin: 16px 0 24px; text-align: center; color: var(--text-h); font-size: 26px; line-height: 1.3; }
+  .question-form { margin-top: 16px; text-align: center; color: var(--text); font-weight: 600; }
+  .question-form + .question { margin-top: 6px; }
   label { display: block; margin-bottom: 8px; color: var(--text-h); font-size: 15px; }
   input { min-width: 0; flex: 1; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #777; border-radius: 8px; background: var(--bg); color: var(--text-h); font: inherit; }
   button { min-height: 44px; padding: 9px 15px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text-h); font: inherit; font-size: 15px; cursor: pointer; }

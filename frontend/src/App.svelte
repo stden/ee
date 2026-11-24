@@ -109,6 +109,15 @@
     <AllWordsTrainer kind="phrases" />
   {:else if hash === '#b1'}
     <B1Vocabulary />
+  {:else if hash === '#sonastik'}
+    {#await import('./lib/DictionaryReader.svelte')}
+      <p role="status">Laen sõnastikku…</p>
+    {:then { default: DictionaryReader }}
+      <DictionaryReader />
+    {:catch}
+      <p role="alert">Sõnastikku ei õnnestunud avada.</p>
+      <a href="/api/dictionary.pdf?download=1" download="eesti-sonastik.pdf">Laadi PDF alla</a>
+    {/await}
   {:else if hash === '#lugemine'}
     <ReadingTrainer />
   {:else if hash === '#promptid'}

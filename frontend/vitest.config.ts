@@ -1,12 +1,12 @@
-import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { svelteTesting } from '@testing-library/svelte/vite';
-import { defineConfig } from 'vitest/config';
+import { defineConfig, mergeConfig } from 'vitest/config';
 import { isGeneratedTextFallback, svelteSourceCoverage } from './tests/coverage/svelte.ts';
+import viteConfig from './vite.config.ts';
 
 const rawSvelteCoverage = process.env.RAW_SVELTE_COVERAGE === '1';
 
-export default defineConfig({
-  plugins: [svelte(), svelteTesting(), ...(rawSvelteCoverage ? [] : [svelteSourceCoverage()])],
+export default mergeConfig(viteConfig, defineConfig({
+  plugins: [svelteTesting(), ...(rawSvelteCoverage ? [] : [svelteSourceCoverage()])],
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.ts'],
@@ -37,4 +37,4 @@ export default defineConfig({
       thresholds: { lines: 100, statements: 100, functions: 100, branches: 100 },
     },
   },
-});
+}));

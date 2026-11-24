@@ -20,6 +20,7 @@
     { href: '#koik', label: 'Kõik sõnad', ru: 'Все слова' },
     { href: '#fraasid', label: 'Fraasid', ru: 'Фразы' },
     { href: '#b1', label: 'B1', ru: 'Словарь B1' },
+    { href: '#sonastik', label: 'Eesti sõnastik', ru: 'Словарь PDF' },
     { href: '#lugemine', label: 'Lugemine', ru: 'Чтение' },
     { href: '#promptid', label: 'Promptid', ru: 'Промпты' },
     { href: '/verb/', label: 'Verbitabel', ru: 'Таблица глаголов' },

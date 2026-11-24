@@ -21,6 +21,10 @@ test('темы карточек подписаны в порядке ET, EN, RU,
     Еда: 'Toit · Food · Еда · Yiyecekler',
     Дом: 'Kodu · Home · Дом · Ev',
     'Мир вокруг': 'Maailm meie ümber · World around · Мир вокруг · Çevremizdeki dünya',
+    'Единственное и множественное число': 'Ainsus ja mitmus · Singular and plural · Единственное и множественное число · Tekil ve çoğul',
+    Анатомия: 'Anatoomia · Anatomy · Анатомия · Anatomi',
+    Транспорт: 'Transport · Transport · Транспорт · Ulaşım',
+    'Природа и животные': 'Loodus ja loomad · Nature and animals · Природа и животные · Doğa ve hayvanlar',
   });
 });
 

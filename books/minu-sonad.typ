@@ -1,5 +1,6 @@
 // Книга 2 из 3: слова уровня B1 по темам, читаются из b1_vocabulary.json.
 #import "common.typ": book, muted
+#import "kusitlus.typ": kusitlus
 #let emoji = json("emoji.json")
 
 // Страницы из тетради за обложкой. Переводы, которых не было в тетради, добавлены по смыслу.
@@ -141,6 +142,11 @@
 )
 
 #let ainsus-mitmus = csv("../content/vocabulary/ainsus-mitmus.csv").slice(1)
+#let lesson-worksheets = (
+  ("Anatoomia", "anatoomia.csv"),
+  ("Transport", "transport.csv"),
+  ("Loodus", "loodus.csv"),
+)
 
 #let ainsus-mitmus-sheet(words, answers: false) = {
   let empty-rows = calc.max(0, 24 - words.len())
@@ -196,6 +202,19 @@
 
   = Ainsus ja mitmus · Vastused
   #ainsus-mitmus-sheet(ainsus-mitmus, answers: true)
+
+  #for (title, filename) in lesson-worksheets {
+    let words = csv("../content/vocabulary/" + filename).slice(1)
+    heading(level: 1)[#title · Ainsus ja mitmus]
+    text(fill: muted)[Kirjuta mitmuse vorm ja sõna tähendus.]
+    v(4pt)
+    ainsus-mitmus-sheet(words)
+
+    heading(level: 1)[#title · Vastused]
+    ainsus-mitmus-sheet(words, answers: true)
+  }
+
+  #kusitlus
 ]
 
 #show: book.with(
