@@ -45,7 +45,7 @@
 Разделы открываются по хэшу в адресе, например `https://ee.hara.center/#ma-da`:
 
 - `#kaardid` — карточки: картинка → эстонское слово, печатью или голосом;
-- `#sonastik` — словарь из рабочей базы, просмотр по страницам и скачивание свежего PDF, собранного сервером через Typst;
+- `#sonastik` — словарь из рабочей базы, просмотр по страницам и скачивание свежего PDF, собранного сервером через Typst. Там же доступны книга «Minu sõnad» и анкета «Küsitlus»;
 - `#verbid` — таблица всех 814 глаголов A1–B1 (+ legacy `võtama`) MA / DA / N с цветами форм, уровнями `A1/A2/B1`, фильтрацией, поиском и тренировкой;
 - `#ma-da` — схема MA и DA, вопросы с картинками, поиск формы по введённому слову (с поиском, фильтром уровней и пагинацией);
 - `#meeldib` — фразы «Mulle meeldib / ei meeldi»;
@@ -183,6 +183,7 @@ cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml -- seed
 
 - Веб-сервер Caddy отдаёт `frontend/dist` как сайт. На сервере HELS репозиторий лежит в `/srv/ee`, значит Caddy отдаёт `/srv/ee/frontend/dist`; проверенную сборку из папки сборки публикуют туда отдельно.
 - Caddy проксирует `/api/*` на бэкенд `127.0.0.1:8000` и убирает префикс `/api`, а `/mcp`, `/.well-known/oauth-*`, `/register`, `/authorize`, `/token` и `/revoke` — на `eesti-trainer-mcp` (`127.0.0.1:8001`).
+- Для обновления скачиваемых учебных материалов выполните `typst compile --root . books/minu-sonad.typ frontend/public/downloads/minu-sonad.pdf` и `typst compile --root . books/kusitlus-print.typ frontend/public/downloads/kusitlus.pdf`. Для сборки шпаргалки «Värvid ja mustrid» нужен установленный шрифт Verdana.
 - Бэкенд работает как systemd-сервис `eesti-trainer-backend`, а удалённый MCP — как `eesti-trainer-mcp` (`WorkingDirectory=/srv/ee/backend/eesti-trainer-mcp`, флаг `--http`). Переменные окружения берутся из
   `/etc/eesti-trainer.env` и `/etc/eesti-trainer-mcp.env`; их содержимое не должно попадать в репозиторий и логи.
 - Перед публикацией сборку проверяют во временной папке, а живой `dist` перезаписывают целиком.

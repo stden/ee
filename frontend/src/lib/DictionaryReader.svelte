@@ -83,6 +83,10 @@
     <h2 id="dictionary-title">Eesti sõnastik</h2>
     <a class="download" href="{pdfUrl}?download=1" download="eesti-sonastik.pdf">Laadi PDF alla</a>
   </header>
+  <nav class="handouts" aria-label="Prinditavad töölehed">
+    <a href="/downloads/minu-sonad.pdf" download="minu-sonad.pdf">Minu sõnad · PDF</a>
+    <a href="/downloads/kusitlus.pdf" download="kusitlus.pdf">Küsitlus · PDF</a>
+  </nav>
 
   {#if book}
     <div class="controls">
@@ -134,7 +138,7 @@
     text-align: left;
   }
 
-  header, .controls, .step-controls, form {
+  header, .handouts, .controls, .step-controls, form {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -143,11 +147,12 @@
 
   header, .controls { padding: 0.85rem 1rem; }
   header { justify-content: space-between; }
+  .handouts { padding: 0 1rem 0.85rem; }
   h2 { margin: 0; color: var(--reader-text); }
   .controls { border-block: 1px solid var(--reader-border); }
   form { margin-inline-end: auto; }
 
-  button, input, .download {
+  button, input, .download, .handouts a {
     box-sizing: border-box;
     min-height: 44px;
     padding: 0.35rem 0.7rem;
@@ -174,6 +179,16 @@
   }
 
   .download:hover { background: #782509; }
+
+  .handouts a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--reader-accent);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  .handouts a:hover { border-color: var(--reader-accent); }
 
   .page-view {
     max-height: 69vh;
@@ -208,6 +223,7 @@
 
   @media (max-width: 640px), (pointer: coarse) {
     header, .controls { padding: 0.65rem; }
+    .handouts { padding: 0 0.65rem 0.65rem; }
     .page-view { padding: 0.35rem; }
     .zoomed canvas:not([hidden]) { width: 35rem; }
   }

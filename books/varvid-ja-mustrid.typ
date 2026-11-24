@@ -12,9 +12,9 @@
 #let rule = rgb("#a8b1b7")
 #let accent = rgb("#27596f")
 #set document(title: "Värvid ja mustrid", author: "ee.hara.center")
-#set page(paper: "a4", margin: (x: 15mm, y: 14mm))
-#set text(font: "DejaVu Sans", lang: "et", size: 10pt, fill: ink)
-#set par(leading: 0.55em)
+#set page(paper: "a4", margin: (x: 15mm, y: 13mm))
+#set text(font: "Verdana", lang: "et", size: 14pt, fill: ink)
+#set par(leading: 0.36em)
 
 #let position(x, y, shape) = place(top + left, dx: x, dy: y, shape)
 #let tile(x, y, width, height, fill) = position(x, y, rect(
@@ -30,7 +30,7 @@
 }
 
 #let pattern-swatch(kind) = {
-  let height = 32mm
+  let height = 24mm
   let base = (
     stripes: rgb("#f6eddb"),
     checks: rgb("#e9d9b6"),
@@ -73,10 +73,11 @@
 #let color-card(row) = block(
   width: 100%, stroke: 0.55pt + rule, radius: 2mm, clip: true, breakable: false,
 )[
-  #block(width: 100%, height: 15mm, fill: rgb(row.swatch), stroke: (bottom: 0.55pt + rule), below: 0pt)
-  #block(inset: (x: 2.7mm, y: 2mm))[
-    #text(weight: "bold", size: 11.5pt, row.word) \
-    #text(size: 8.5pt, fill: muted)[#row.ru · #row.en]
+  #block(width: 100%, height: 12mm, fill: rgb(row.swatch), stroke: (bottom: 0.55pt + rule), below: 0pt)
+  #block(inset: (x: 2.7mm, y: 1.8mm))[
+    #text(weight: "bold", row.word) \
+    #text(fill: muted, row.ru) \
+    #text(fill: muted, row.en)
   ]
 ]
 
@@ -85,20 +86,20 @@
 )[
   #pattern-swatch(row.kind)
   #block(inset: (x: 3mm, y: 2mm))[
-    #text(weight: "bold", size: 13pt, row.et) #h(2mm)
-    #text(size: 9pt, fill: muted)[#row.ru · #row.en] \
-    #text(size: 9pt, fill: accent, style: "italic", row.example)
+    #text(weight: "bold", row.et) \
+    #text(fill: muted)[#row.ru · #row.en] \
+    #text(fill: accent, style: "italic", row.example)
   ]
 ]
 
 #let section(et, ru) = block(below: 2.8mm)[
-  #text(font: "Libertinus Serif", weight: "bold", size: 16pt, et)
-  #h(2mm)#text(size: 9pt, fill: muted, ru)
+  #text(weight: "bold", size: 18pt, et)
+  #h(2mm)#text(fill: muted, ru)
 ]
 
-#grid(columns: 1fr, row-gutter: 5mm,
-  text(font: "Libertinus Serif", size: 39pt, weight: "bold")[Värvid ja mustrid],
-  text(size: 11pt, fill: accent)[Цвета и узоры · Colours and patterns],
+#grid(columns: 1fr, row-gutter: 2.5mm,
+  text(size: 32pt, weight: "bold")[Värvid ja mustrid],
+  text(fill: accent)[Цвета и узоры · Colours and patterns],
 )
 #v(3.5mm)
 #line(length: 100%, stroke: 1pt + accent)
@@ -113,4 +114,4 @@
 
 #v(1fr)
 #line(length: 100%, stroke: 0.5pt + rule)
-#align(right, text(size: 8pt, fill: muted, link("https://ee.hara.center/#varvid")[ee.hara.center]))
+#align(right, text(fill: muted, link("https://ee.hara.center/#varvid")[ee.hara.center]))
