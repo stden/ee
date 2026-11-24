@@ -33,6 +33,7 @@ export type Verb = {
   ma_color: VerbColor | null;
   da_color: VerbColor | null;
   n_color: VerbColor | null;
+  level?: string;
 };
 
 export type Pair = {

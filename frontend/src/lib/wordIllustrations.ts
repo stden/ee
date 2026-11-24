@@ -1,4 +1,5 @@
 import { b1Illustrations } from './b1Illustrations.ts';
+import { ekiVerbPictures } from './ekiVerbPictures.ts';
 import { verbForms } from './verbForms.ts';
 
 export type WordIllustration = { icon: string; badge?: string };
@@ -178,30 +179,48 @@ const groups: [words: string, icon: string, badge?: string][] = [
   ['proovinud', 'tools', '?'],
 ];
 
-const illustrations: Record<string, WordIllustration> = { ...b1Illustrations };
+const baseIllustrations: Record<string, WordIllustration> = { ...b1Illustrations };
 for (const [words, icon, badge] of groups) {
   for (const word of words.split('|')) {
-    illustrations[word] = badge ? { icon, badge } : { icon };
+    baseIllustrations[word] = badge ? { icon, badge } : { icon };
   }
 }
 
-// Локальная таблица времён уже является источником форм — не дублируем её.
-for (const verb of verbForms) {
+// Первые 13 глаголов таблицы времён входят в базовый словарь сцен.
+for (const verb of verbForms.slice(0, 13)) {
   for (const word of [verb.da, verb.present, verb.pastMa, verb.pastTa]) {
-    illustrations[word] = illustrations[verb.ma];
+    baseIllustrations[word] = baseIllustrations[verb.ma];
   }
 }
 
-export function wordIllustration(word: string, hint = ''): WordIllustration | undefined {
-  const key = word.normalize('NFC').trim().toLocaleLowerCase('et-EE').replace(/[\[\]]/g, '').replace(/\s+/g, ' ');
+const ekiVerbFormIllustrations: Record<string, WordIllustration> = { ...ekiVerbPictures };
+for (const verb of verbForms) {
+  const picture = baseIllustrations[verb.ma] ?? ekiVerbPictures[verb.ma];
+  if (picture) {
+    for (const word of [verb.ma, verb.da, verb.present, verb.pastMa, verb.pastTa]) {
+      ekiVerbFormIllustrations[word] ??= picture;
+    }
+  }
+}
+
+function normalizeWordKey(word: string): string {
+  return word.normalize('NFC').trim().toLocaleLowerCase('et-EE').replace(/[\[\]]/g, '').replace(/\s+/g, ' ');
+}
+
+export function baseWordIllustration(word: string, hint = ''): WordIllustration | undefined {
+  const key = normalizeWordKey(word);
   const meaning = hint.toLocaleLowerCase();
   if (key === 'kurk') return { icon: /cucumber|огур/.test(meaning) ? 'cucumber' : 'throat' };
   if (key === 'vastuvõtt' && /doctor|appointment|врач/.test(meaning)) return { icon: 'doctor' };
   if (key === 'teha' && /picture|photo|фотограф/.test(meaning)) return { icon: 'camera' };
   const sentence = key.match(/^mulle (meeldib|ei meeldi) (\S+)/);
   if (sentence) {
-    const scene = illustrations[sentence[2]];
+    const scene = baseIllustrations[sentence[2]];
     return scene && sentence[1] === 'ei meeldi' ? { ...scene, badge: '×' } : scene;
   }
-  return illustrations[key];
+  return baseIllustrations[key];
+}
+
+export function wordIllustration(word: string, hint = ''): WordIllustration | undefined {
+  return baseWordIllustration(word, hint) ?? ekiVerbFormIllustrations[normalizeWordKey(word)];
 }

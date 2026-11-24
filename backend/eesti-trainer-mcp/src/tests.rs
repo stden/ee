@@ -477,9 +477,13 @@ async fn dictionary_update_checks_and_writes_fields() {
     assert_eq!(color, None, "nullable-поле очищается");
     text_of(update("verbs", 9001, "highlight", Some("")).await.unwrap());
     text_of(update("verbs", 9001, "highlight", Some("n")).await.unwrap());
+    text_of(update("verbs", 9001, "level", Some("B1")).await.unwrap());
+    text_of(update("verbs", 9001, "level", Some("")).await.unwrap());
 
     assert!(update("verbs", 9001, "ma_color", Some("pink")).await.is_err());
     assert!(update("verbs", 9001, "highlight", Some("bogus")).await.is_err());
+    assert!(update("verbs", 9001, "level", Some("C2")).await.is_err());
+    assert!(update("verbs", 9001, "level", None).await.is_err());
     assert!(update("verbs", 9001, "translation", None).await.is_err(), "обязательное поле не очищается");
     assert!(update("verbs", 9001, "id", Some("5")).await.is_err(), "ключ не редактируется");
     assert!(update("nope", 9001, "ru", Some("x")).await.is_err(), "неизвестная таблица");

@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{COUNT}} eesti verbi · A1–B1 · Olevik ja lihtminevik</title>
-<link rel="stylesheet" href="style.css?v=20261117-watercolor">
-<script type="module" src="search.js"></script>
+<link rel="stylesheet" href="style.css?v=20261124-b1-verbs">
+<script type="module" src="search.js?v=20261124-b1-verbs"></script>
 </head>
 <body>
 <main>
@@ -15,9 +15,15 @@
 <p class="lead">{{COUNT}} verbi ametlikust EKI A1–B1 sõnavaraloendist. MA, DA, lihtminevik, olevik, eitus ja käskiv kõneviis.</p>
 <a class="back" href="/">← Eesti keele treener</a>
 <p class="legend">Värvilised lõpud: <span class="end end-inf">tegevusnimi</span> · <span class="end end-past">minevik</span> · <span class="end end-pres">olevik</span> · <span class="end end-neg">eitus</span>. Rööpvormid on eraldatud kaldkriipsuga.</p>
-<form class="search" role="search" onsubmit="return false">
-<label for="verb-search">Otsi verbi või vormi</label>
-<input id="verb-search" type="search" placeholder="Näiteks uskuma, usun, minema…" autocomplete="off" aria-controls="verb-cards">
+<form class="search" role="search">
+<label for="verb-search">Otsi verbi, vormi või tõlget</label>
+<input id="verb-search" type="search" placeholder="Näiteks uskuma, usun, believe, верить…" autocomplete="off" aria-controls="verb-cards">
+<div class="level-filters" role="group" aria-label="Tase · Уровень">
+<button type="button" data-level-filter="" aria-pressed="true">Kõik</button>
+<button type="button" data-level-filter="A1" aria-pressed="false">A1</button>
+<button type="button" data-level-filter="A2" aria-pressed="false">A2</button>
+<button type="button" data-level-filter="B1" aria-pressed="false">B1</button>
+</div>
 <output id="verb-count" for="verb-search" aria-live="polite">{{COUNT}} / {{COUNT}} verbi</output>
 </form>
 <p id="verb-empty" hidden>Ühtegi sobivat verbi ei leitud.</p>

@@ -7,6 +7,7 @@ import { verbForms } from '../src/lib/verbForms';
 
 const root = resolve(process.cwd(), '..');
 const vocabulary = JSON.parse(readFileSync(resolve(root, 'backend/eesti-trainer-backend/data/b1_vocabulary.json'), 'utf8'));
+const b1Verbs = JSON.parse(readFileSync(resolve(root, 'backend/eesti-trainer-backend/data/b1_verbs.json'), 'utf8'));
 
 describe('смысловые рисунки словаря', () => {
   it('покрывает каждое слово B1, карточки и локальные формы глаголов', () => {
@@ -67,6 +68,16 @@ describe('смысловые рисунки словаря', () => {
     const entries = vocabulary.themes.flatMap((theme: { words: { word: string; en: string }[] }) => theme.words);
     for (const entry of [...entries, ...words]) {
       expect(ids, entry.word).toContain(wordIllustration(entry.word, entry.en)?.icon);
+    }
+    for (const verb of b1Verbs.verbs as { ma: string; da: string; n: string; en: string }[]) {
+      for (const word of [verb.ma, verb.da, verb.n]) {
+        expect(ids, word).toContain(wordIllustration(word, verb.en)?.icon);
+      }
+    }
+    for (const verb of verbForms) {
+      for (const word of [verb.ma, verb.da, verb.present, verb.pastMa, verb.pastTa]) {
+        expect(ids, word).toContain(wordIllustration(word, verb.en)?.icon);
+      }
     }
   });
 });

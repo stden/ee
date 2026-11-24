@@ -251,6 +251,7 @@ struct Verb {
     ma_color: Option<String>,
     da_color: Option<String>,
     n_color: Option<String>,
+    level: String,
 }
 
 // (id, MA, DA, N, английский, русский, выделение, картинка)
@@ -401,6 +402,7 @@ const GRADATION: &[(u32, &str, &str, &str, &str, &str, Option<&str>)] = &[
 // Словарь B1 по темам: {"themes": [{"theme", "ru", "en", "words": [{"word", "en", "ru"}]}]}.
 // Файл встроен в бинарник; турецкие переводы для засева берутся из общего каталога.
 const B1_VOCABULARY_JSON: &str = include_str!("../data/b1_vocabulary.json");
+const B1_VERBS_JSON: &str = include_str!("../data/b1_verbs.json");
 
 #[derive(Serialize)]
 struct Progress {
@@ -530,6 +532,23 @@ struct B1Word {
 }
 
 #[derive(Deserialize)]
+struct B1VerbsCatalog {
+    levels: HashMap<String, String>,
+    verbs: Vec<B1VerbSeed>,
+}
+
+#[derive(Deserialize)]
+struct B1VerbSeed {
+    id: u32,
+    ma: String,
+    da: String,
+    n: String,
+    en: String,
+    ru: String,
+    level: String,
+}
+
+#[derive(Deserialize)]
 struct TurkishTranslation {
     word: String,
     en: String,
@@ -560,8 +579,8 @@ fn form_color(form: &str) -> Option<&'static str> {
 // Вставки словаря: по одной строке на запись, чтобы каждая ошибка базы возвращалась тем же вызовом.
 const INSERT_EXERCISE: &str = "INSERT INTO exercises (id, word, translation, ru, difficulty, tr) VALUES ($1, $2, $3, $4, $5, $6)";
 const INSERT_COLOR: &str = "INSERT INTO colors (id, word, translation, ru, swatch, tr) VALUES ($1, $2, $3, $4, $5, $6)";
-const INSERT_VERB: &str = "INSERT INTO verbs (id, ma, da, n, translation, ru, highlight, picture, ma_color, da_color, n_color, tr) \
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)";
+const INSERT_VERB: &str = "INSERT INTO verbs (id, ma, da, n, translation, ru, highlight, picture, ma_color, da_color, n_color, tr, level) \
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)";
 const INSERT_GRADATION: &str = "INSERT INTO gradation (id, grp, sg, pl, translation, ru, picture, tr) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)";
 const INSERT_B1_THEME: &str = "INSERT INTO b1_themes (id, theme, ru, translation, tr) VALUES ($1, $2, $3, $4, $5)";
 const INSERT_B1_WORD: &str = "INSERT INTO b1_words (theme_id, word, translation, ru, tr) VALUES ($1, $2, $3, $4, $5)";
@@ -571,6 +590,7 @@ const INSERT_B1_WORD: &str = "INSERT INTO b1_words (theme_id, word, translation,
 async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let turkish = turkish_translations()?;
     let vocabulary: B1Vocabulary = serde_json::from_str(B1_VOCABULARY_JSON)?;
+    let verb_catalog: B1VerbsCatalog = serde_json::from_str(B1_VERBS_JSON)?;
     let mut client = pool.get().await?;
     let tx = client.transaction().await?;
     tx.batch_execute("TRUNCATE exercises, colors, verbs, gradation, b1_themes, b1_words RESTART IDENTITY").await?;
@@ -585,7 +605,22 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
     for &(id, ma, da, n, translation, ru, highlight, picture) in VERBS {
         let tr = turkish_translation(&turkish, ma, translation, ru)?;
         let (ma_color, da_color, n_color) = (form_color(ma), form_color(da), form_color(n));
-        tx.execute(INSERT_VERB, &[&(id as i32), &ma, &da, &n, &translation, &ru, &highlight, &picture, &ma_color, &da_color, &n_color, &tr]).await?;
+        let level = verb_catalog.levels.get(ma).map(String::as_str).unwrap_or("");
+        tx.execute(
+            INSERT_VERB,
+            &[&(id as i32), &ma, &da, &n, &translation, &ru, &highlight, &picture, &ma_color, &da_color, &n_color, &tr, &level],
+        )
+        .await?;
+    }
+    for verb in &verb_catalog.verbs {
+        let tr = turkish_translation(&turkish, &verb.ma, &verb.en, &verb.ru)?;
+        let empty = "";
+        let none: Option<&str> = None;
+        tx.execute(
+            INSERT_VERB,
+            &[&(verb.id as i32), &verb.ma, &verb.da, &verb.n, &verb.en, &verb.ru, &empty, &none, &none, &none, &none, &tr, &verb.level],
+        )
+        .await?;
     }
     for &(id, group, sg, pl, translation, ru, picture) in GRADATION {
         let word = sg.replace(['[', ']'], "").to_lowercase();
@@ -617,7 +652,7 @@ async fn health_check() -> impl Responder {
 // Словарь отдаётся из базы: исправления в таблицах сразу видны на сайте.
 const SELECT_EXERCISES: &str = "SELECT id, word, translation, ru, tr, difficulty FROM exercises ORDER BY id";
 const SELECT_COLORS: &str = "SELECT id, word, translation, ru, tr, swatch FROM colors ORDER BY id";
-const SELECT_VERBS: &str = "SELECT id, ma, da, n, translation, ru, tr, highlight, picture, ma_color, da_color, n_color
+const SELECT_VERBS: &str = "SELECT id, ma, da, n, translation, ru, tr, highlight, picture, ma_color, da_color, n_color, level
     FROM verbs ORDER BY id";
 const SELECT_GRADATION: &str = "SELECT id, grp, sg, pl, translation, ru, tr, picture FROM gradation ORDER BY id";
 const SELECT_THEMES: &str = "SELECT id, theme, ru, translation, tr FROM b1_themes ORDER BY id";
@@ -680,6 +715,7 @@ async fn get_verbs(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Err
             ma_color: row.get("ma_color"),
             da_color: row.get("da_color"),
             n_color: row.get("n_color"),
+            level: row.get("level"),
         })
         .collect();
     Ok(HttpResponse::Ok().json(verbs))

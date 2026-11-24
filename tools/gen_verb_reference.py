@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 VERBS_FILE = ROOT / 'tools/data/eki_a1_b1_verbs.tsv'
 TEMPLATE_FILE = ROOT / 'tools/verb_reference.html'
 PICTURES_FILE = ROOT / 'tools/data/verb_reference_pictures.json'
+TRANSLATIONS_FILE = ROOT / 'tools/data/eki_verb_translations.json'
 SPRITE_FILE = ROOT / 'frontend/public/word-illustrations.svg'
 OUT_FILE = ROOT / 'frontend/public/verb/index.html'
 PERSONS = ('ma', 'sa', 'ta', 'me', 'te', 'nad')
@@ -47,6 +48,12 @@ class VerbReference(TypedDict):
 class VerbPicture(TypedDict):
     icon: str
     badge: NotRequired[str]
+
+
+class VerbTranslation(TypedDict):
+    en: str
+    ru: str
+    tr: str
 
 
 def estonian_sort_key(word: str) -> tuple[int, ...]:
@@ -84,6 +91,24 @@ def read_pictures(path: Path = PICTURES_FILE) -> dict[str, VerbPicture]:
         raise ValueError(f'Неполный набор иллюстраций: отсутствуют {expected - pictures.keys()}; '
                          f'лишние {pictures.keys() - expected}')
     return pictures
+
+
+def read_translations(path: Path = TRANSLATIONS_FILE) -> dict[str, VerbTranslation]:
+    translations = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(translations, dict):
+        raise ValueError(f'Ожидался JSON-объект переводов в {path}')
+    for lemma, entry in translations.items():
+        if not isinstance(entry, dict):
+            raise ValueError(f'Некорректный перевод для {lemma!r}')
+        for lang in ('en', 'ru', 'tr'):
+            value = entry.get(lang)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f'Пустой перевод {lang} для {lemma!r}')
+    expected = {lemma for lemma, _ in read_verbs()}
+    if translations.keys() != expected:
+        raise ValueError(f'Неполный словарь переводов: отсутствуют {expected - translations.keys()}; '
+                         f'лишние {translations.keys() - expected}')
+    return translations
 
 
 def synthesize_forms(lemma: str, tag: str) -> list[str]:
@@ -164,12 +189,24 @@ def render_picture(picture: VerbPicture) -> str:
             f'{badge_html}</span>')
 
 
-def render_card(entry: VerbReference, picture: VerbPicture) -> str:
+def render_card(
+    entry: VerbReference,
+    picture: VerbPicture,
+    translation: VerbTranslation | None = None,
+) -> str:
     lemma = entry['lemma']
     slug = re.sub(r'[^\w-]+', '-', lemma.casefold()).strip('-')
     heading = f'{escape(lemma)} <span class="level">{escape(entry["level"])}</span>'
-    if lemma == 'uskuma':
+    if translation is None and lemma == 'uskuma':
         heading += ' <span class="gloss" lang="en">— believe</span>'
+    translation_html = ''
+    if translation is not None:
+        translation_html = (
+            '  <p class="card-translation">'
+            f'<span lang="en">{escape(translation["en"])}</span> · '
+            f'<span lang="ru">{escape(translation["ru"])}</span> · '
+            f'<span lang="tr">{escape(translation["tr"])}</span></p>\n'
+        )
     note = ''
     if lemma == 'pidama':
         note = '<p class="verb-note">pidin — kohustus; pidasin — hoidmine.</p>\n'
@@ -191,13 +228,21 @@ def render_card(entry: VerbReference, picture: VerbPicture) -> str:
     return (f'<section class="card" data-lemma="{escape(lemma)}" '
             f'data-level="{escape(entry["level"])}" id="verb-{escape(slug)}">\n'
             f'  <div class="card-heading">{render_picture(picture)}'
-            f'<h2 class="card-title">{heading}</h2></div>\n{note}'
+            f'<h2 class="card-title">{heading}</h2></div>\n{translation_html}{note}'
             '  <div class="cols">\n' + '\n'.join(columns) + '\n  </div>\n</section>')
 
 
-def render_document(entries: list[VerbReference]) -> str:
-    pictures = read_pictures()
-    cards = '\n'.join(render_card(entry, pictures[entry['lemma']]) for entry in entries)
+def render_document(
+    entries: list[VerbReference],
+    pictures: dict[str, VerbPicture] | None = None,
+    translations: dict[str, VerbTranslation] | None = None,
+) -> str:
+    pictures = read_pictures() if pictures is None else pictures
+    translations = read_translations() if translations is None else translations
+    cards = '\n'.join(
+        render_card(entry, pictures[entry['lemma']], translations[entry['lemma']])
+        for entry in entries
+    )
     return TEMPLATE_FILE.read_text(encoding='utf-8').replace('{{COUNT}}', str(len(entries))).replace(
         '{{CARDS}}', cards,
     )

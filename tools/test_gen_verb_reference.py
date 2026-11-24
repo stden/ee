@@ -196,6 +196,39 @@ class VerbReferenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'invented-icon'):
                 self.reference.read_pictures(path)
 
+    def test_translations_are_rendered_and_escaped_on_all_814_cards(self):
+        translations = self.reference.read_translations()
+        self.assertEqual(len(translations), 814)
+        self.assertIn('believe', translations['uskuma']['en'])
+        entries = [self.reference.build_entry(lemma, level)
+                   for lemma, level in self.reference.read_verbs()]
+        document = self.reference.render_document(entries, translations=translations)
+        self.assertEqual(document.count('class="card-translation"'), 814)
+        self.assertIn('data-level-filter="B1"', document)
+
+        entry = self.reference.build_entry('uskuma', 'A1')
+        card = self.reference.render_card(
+            entry,
+            {'icon': 'thought'},
+            {'en': 'to <believe>', 'ru': 'верить & ждать', 'tr': '"inanmak"'},
+        )
+        self.assertIn('to &lt;believe&gt;', card)
+        self.assertIn('верить &amp; ждать', card)
+        self.assertIn('&quot;inanmak&quot;', card)
+        self.assertNotIn('<believe>', card)
+
+    def test_missing_or_blank_translation_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'translations.json'
+            path.write_text(json.dumps({'uskuma': {'en': 'to believe', 'ru': '', 'tr': 'inanmak'}}),
+                            encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Пустой перевод ru'):
+                self.reference.read_translations(path)
+            path.write_text(json.dumps({'uskuma': {'en': 'to believe', 'ru': 'верить', 'tr': 'inanmak'}}),
+                            encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Неполный словарь переводов'):
+                self.reference.read_translations(path)
+
 
 if __name__ == '__main__':
     unittest.main()

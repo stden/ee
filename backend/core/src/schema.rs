@@ -59,7 +59,8 @@ ALTER TABLE b1_themes ADD COLUMN IF NOT EXISTS tr TEXT NOT NULL DEFAULT '';
 ALTER TABLE b1_words ADD COLUMN IF NOT EXISTS tr TEXT NOT NULL DEFAULT '';
 ALTER TABLE verbs ADD COLUMN IF NOT EXISTS ma_color TEXT;
 ALTER TABLE verbs ADD COLUMN IF NOT EXISTS da_color TEXT;
-ALTER TABLE verbs ADD COLUMN IF NOT EXISTS n_color TEXT";
+ALTER TABLE verbs ADD COLUMN IF NOT EXISTS n_color TEXT;
+ALTER TABLE verbs ADD COLUMN IF NOT EXISTS level TEXT NOT NULL DEFAULT ''";
 
 
 // Таблицы словаря, которые можно менять через MCP: имя, колонка-ключ, редактируемые колонки и те, что могут быть пустыми.
@@ -86,7 +87,7 @@ pub const TABLES: &[Table] = &[
     Table {
         name: "verbs",
         key: "id",
-        columns: &["ma", "da", "n", "translation", "ru", "tr", "highlight", "picture", "ma_color", "da_color", "n_color"],
+        columns: &["ma", "da", "n", "translation", "ru", "tr", "highlight", "picture", "ma_color", "da_color", "n_color", "level"],
         nullable: &["picture", "ma_color", "da_color", "n_color"],
     },
     Table {

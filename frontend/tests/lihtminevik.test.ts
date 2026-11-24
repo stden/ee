@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import LihtminevikTrainer from '../src/lib/LihtminevikTrainer.svelte';
 import { lihtminevikVerbs } from '../src/lib/lihtminevikForms';
+import { verbForms } from '../src/lib/verbForms';
 import {
   countCorrect,
   emptyAnswers,
@@ -55,8 +56,10 @@ describe('generated lihtminevik data', () => {
   });
 
   it('gives every verb six forms and a negative starting with «ei»', () => {
-    expect(lihtminevikVerbs.length).toBeGreaterThan(0);
+    const knownVerbs = new Set(verbForms.map((item) => item.ma));
+    expect(lihtminevikVerbs).toHaveLength(814);
     for (const verb of lihtminevikVerbs) {
+      expect(knownVerbs.has(verb.ma)).toBe(true);
       expect(Object.values(verb.forms)).toHaveLength(6);
       expect(verb.negative.startsWith('ei ')).toBe(true);
     }
@@ -132,5 +135,29 @@ describe('LihtminevikTrainer extra flows', () => {
     await fireEvent.click(screen.getByRole('button', { name: /Kontrolli/ }));
     expect(screen.getByText('Õiged · верно: 6 / 7')).toBeTruthy();
     expect(screen.getByText('rääkinud')).toBeTruthy();
+  });
+
+  it('filters by level and search query and resets answers when the active verb is filtered out', async () => {
+    render(LihtminevikTrainer);
+    const select = screen.getByRole('combobox') as HTMLSelectElement;
+    const raakimaIndex = lihtminevikVerbs.findIndex((verb) => verb.ma === 'rääkima');
+    await fireEvent.change(select, { target: { selectedIndex: raakimaIndex } });
+    await fireEvent.input(screen.getByLabelText('ma: rääkima, lihtminevik'), { target: { value: 'rääkisin' } });
+
+    await fireEvent.click(screen.getByRole('button', { name: 'B1' }));
+    expect(select.value).not.toBe('rääkima');
+    expect(screen.getByText('B1', { selector: '.level' })).toBeTruthy();
+    expect((screen.getByLabelText(/^ma: .*lihtminevik$/) as HTMLInputElement).value).toBe('');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Kõik' }));
+    const search = screen.getByRole('searchbox', { name: /Otsi verbi/ });
+    await fireEvent.input(search, { target: { value: 'понимать' } });
+    expect((screen.getByRole('combobox') as HTMLSelectElement).value).toBe('aru saama');
+
+    await fireEvent.input(search, { target: { value: 'zzzzzz' } });
+    expect(screen.getByText('Ühtegi sobivat verbi ei leitud.')).toBeTruthy();
+
+    await fireEvent.input(search, { target: { value: '' } });
+    expect((screen.getByRole('combobox') as HTMLSelectElement).options).toHaveLength(814);
   });
 });

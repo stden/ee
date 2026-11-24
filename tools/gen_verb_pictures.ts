@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { wordIllustration, type WordIllustration } from '../frontend/src/lib/wordIllustrations';
+import { baseWordIllustration, type WordIllustration } from '../frontend/src/lib/wordIllustrations';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sourcePath = resolve(root, 'tools/data/eki_a1_b1_verbs.tsv');
@@ -19,12 +19,12 @@ const directionBadges: Record<string, string> = {
 };
 
 export function resolvePicture(lemma: string, overrides: PictureChoices): WordIllustration {
-  const exact = wordIllustration(lemma) ?? overrides[lemma];
+  const exact = baseWordIllustration(lemma) ?? overrides[lemma];
   if (exact) return { ...exact };
 
   const words = lemma.split(' ');
   const head = words.pop()!;
-  const scene = wordIllustration(head) ?? overrides[head];
+  const scene = baseWordIllustration(head) ?? overrides[head];
   if (!scene) throw new Error(`Нет смысловой иллюстрации для ${lemma}`);
   const prefix = words.join(' ');
   const badge = scene.badge ?? directionBadges[prefix];

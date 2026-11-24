@@ -10,14 +10,38 @@
 
   // Страница словаря как лист тетради: сколько глаголов на одном листе.
   const PAGE_SIZE = 20;
+  const LEVELS = ['', 'A1', 'A2', 'B1'] as const;
 
   let verbs: Verb[] = [];
   let errorMessage = '';
   let page = 0;
+  let levelFilter = '';
+  let query = '';
 
-  $: items = verbItems(verbs);
-  $: pageCount = Math.max(1, Math.ceil(verbs.length / PAGE_SIZE));
-  $: pageVerbs = verbs.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  function matchesFilter(verb: Verb, level: string, search: string): boolean {
+    if (level && verb.level !== level) return false;
+    if (!search) return true;
+    const haystack = `${verb.ma} ${verb.da} ${verb.n} ${verb.en} ${verb.ru} ${verb.tr ?? ''}`.toLowerCase();
+    return search.split(/\s+/).every((part) => haystack.includes(part));
+  }
+
+  $: trimmedQuery = query.trim().toLowerCase();
+  $: filtered = verbs.filter((verb) => matchesFilter(verb, levelFilter, trimmedQuery));
+  $: items = verbItems(filtered);
+  $: pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  $: pageVerbs = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  $: levelCounts = Object.fromEntries(
+    LEVELS.map((lvl) => [lvl, lvl === '' ? verbs.length : verbs.filter((verb) => verb.level === lvl).length]),
+  );
+
+  function setLevel(next: string) {
+    levelFilter = next;
+    page = 0;
+  }
+
+  function onSearchInput() {
+    page = 0;
+  }
 
   onMount(async () => {
     try {
@@ -36,6 +60,24 @@
   {:else if verbs.length === 0}
     <p>Laen verbe...</p>
   {:else}
+    <div class="controls">
+      <input
+        type="search"
+        bind:value={query}
+        oninput={onSearchInput}
+        placeholder="Otsi verbi või tõlget · Поиск глагола…"
+        aria-label="Otsi verbi · Поиск глагола"
+      />
+      <div class="levels" role="group" aria-label="Tase · Уровень">
+        {#each LEVELS as lvl (lvl)}
+          <button type="button" aria-pressed={levelFilter === lvl} onclick={() => setLevel(lvl)}>
+            {lvl === '' ? 'Kõik' : lvl} ({levelCounts[lvl]})
+          </button>
+        {/each}
+      </div>
+    </div>
+    <p class="count" aria-live="polite">{filtered.length} / {verbs.length} verbi</p>
+
     <!-- svelte-ignore a11y_no_redundant_roles (Роль сохраняет семантику таблицы при мобильной CSS-сетке.) -->
     <table role="table">
       <thead>
@@ -51,7 +93,7 @@
         {#each pageVerbs as verb (verb.id)}
           <tr>
             <td class="picture"><VocabularyPicture word={verb.ma} hint={translationText(verb.en, verb.ru, verb.tr)} /></td>
-            <td class="form-cell" data-label="MA"><span><VerbFormHighlight word={verb.ma} color={verb.ma_color} /> <Accuracy word={verb.ma} /></span></td>
+            <td class="form-cell" data-label="MA"><span><VerbFormHighlight word={verb.ma} color={verb.ma_color} />{#if verb.level} <span class="level">{verb.level}</span>{/if} <Accuracy word={verb.ma} /></span></td>
             <td class="form-cell" data-label="DA"><span><VerbFormHighlight word={verb.da} color={verb.da_color} /> <Accuracy word={verb.da} /></span></td>
             <td class="form-cell" data-label="N"><span><VerbFormHighlight word={verb.n} color={verb.n_color} /> <Accuracy word={verb.n} /></span></td>
             <td class="meaning"><DictionaryTranslations en={verb.en} ru={verb.ru} tr={verb.tr} /></td>
@@ -59,6 +101,10 @@
         {/each}
       </tbody>
     </table>
+
+    {#if filtered.length === 0}
+      <p class="empty">Ühtegi sobivat verbi ei leitud.</p>
+    {/if}
 
     <nav class="pager" aria-label="Leheküljed · страницы">
       <button type="button" onclick={() => (page -= 1)} disabled={page === 0}>‹ Eelmine · назад</button>
@@ -102,6 +148,65 @@
     text-align: center;
     width: 48px;
     padding: 8px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .controls input[type='search'] {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 16px;
+    border: 1px solid #777;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .levels button {
+    min-height: 44px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 16px;
+    border: 1px solid #777;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .levels button[aria-pressed='true'] {
+    background: #b5340b;
+    border-color: #b5340b;
+    color: #fff;
+  }
+
+  .count,
+  .empty {
+    margin: 0 0 10px;
+    text-align: left;
+    color: var(--text);
+  }
+
+  .level {
+    display: inline-block;
+    font-size: 0.78em;
+    color: #555;
+    margin-left: 4px;
   }
 
   .pager {

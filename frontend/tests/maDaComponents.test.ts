@@ -43,8 +43,8 @@ const expectedMeeldib = [
   ['go', 'minna', 'vara magama'],
 ];
 
-function verb(id: number, forms: [string, string, string], en: string, picture: string | null = null): Verb {
-  return { id, ma: forms[0], da: forms[1], n: forms[2], en, ru: en, picture, highlight: '', ma_color: null, da_color: null, n_color: null };
+function verb(id: number, forms: [string, string, string], en: string, picture: string | null = null, level?: string, tr?: string): Verb {
+  return { id, ma: forms[0], da: forms[1], n: forms[2], en, ru: en, tr, level, picture, highlight: '', ma_color: null, da_color: null, n_color: null };
 }
 
 const go = verb(1, ['minema', 'minna', 'lähen'], 'go', '🚶');
@@ -239,6 +239,48 @@ describe('verb form recall', () => {
     expect(await view.findByText(message)).toBeTruthy();
     expect(error).toHaveBeenCalledWith(message);
     expect(view.queryByRole('textbox')).toBeNull();
+  });
+
+  it('filters by level and search query and paginates results', async () => {
+    const manyVerbs: Verb[] = Array.from({ length: 25 }, (_, i) =>
+      verb(
+        i + 1,
+        [`verb${i + 1}ma`, `verb${i + 1}da`, `verb${i + 1}n`],
+        `meaning ${i + 1}`,
+        null,
+        i % 2 === 0 ? 'A1' : 'B1',
+        i === 0 ? 'gitmek' : undefined,
+      ),
+    );
+    serveVerbs(manyVerbs);
+    const view = render(VerbFormRecall);
+
+    await view.findByRole('textbox', { name: 'verbivorm: meaning 1' });
+    expect(view.getAllByRole('textbox')).toHaveLength(20);
+    expect(view.getByText('1 / 2 (25)')).toBeTruthy();
+
+    await fireEvent.click(view.getByRole('button', { name: /Järgmine/ }));
+    expect(view.getAllByRole('textbox')).toHaveLength(5);
+    expect(view.getByText('2 / 2 (25)')).toBeTruthy();
+
+    await fireEvent.click(view.getByRole('button', { name: /Eelmine/ }));
+    expect(view.getAllByRole('textbox')).toHaveLength(20);
+
+    await fireEvent.click(view.getByRole('button', { name: 'B1' }));
+    expect(view.getAllByRole('textbox')).toHaveLength(12);
+    expect(view.queryByRole('navigation', { name: /Leheküljed/ })).toBeNull();
+
+    await fireEvent.click(view.getByRole('button', { name: 'Kõik' }));
+    const search = view.getByRole('searchbox', { name: /Otsi verbi/ });
+    await fireEvent.input(search, { target: { value: 'gitmek' } });
+    expect(view.getAllByRole('textbox')).toHaveLength(1);
+    expect(view.getByRole('textbox', { name: 'verbivorm: meaning 1' })).toBeTruthy();
+
+    await fireEvent.input(search, { target: { value: 'zzzzzz' } });
+    expect(view.getByText('Ühtegi sobivat verbi ei leitud.')).toBeTruthy();
+
+    await fireEvent.input(search, { target: { value: '' } });
+    expect(view.getAllByRole('textbox')).toHaveLength(20);
   });
 });
 

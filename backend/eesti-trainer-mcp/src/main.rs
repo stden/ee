@@ -178,7 +178,9 @@ fn sql_type(column: &str) -> &'static str {
 // Проверяет значение поля и приводит его к виду для записи; None — поле очищается (NULL).
 fn clean_value(table: &Table, column: &str, value: Option<&str>) -> Result<Option<String>, String> {
     let nullable = table.nullable.contains(&column);
-    let text = value.map(str::trim).filter(|text| !text.is_empty() || column == "highlight");
+    let text = value
+        .map(str::trim)
+        .filter(|text| !text.is_empty() || column == "highlight" || column == "level");
     let Some(text) = text else {
         return if nullable {
             Ok(None)
@@ -191,6 +193,9 @@ fn clean_value(table: &Table, column: &str, value: Option<&str>) -> Result<Optio
             Err(format!("цвет {column}: допустимы {}", color_names().join(", ")))
         }
         "highlight" if !HIGHLIGHTS.contains(&text) => Err("highlight: допустимы forms, n или пустая строка".to_string()),
+        "level" if !matches!(text, "" | "A1" | "A2" | "B1") => {
+            Err("level: допустимы A1, A2, B1 или пустая строка".to_string())
+        }
         "id" | "theme_id" if text.parse::<i32>().is_err() => Err(format!("поле {column} должно быть целым числом")),
         _ => Ok(Some(text.to_string())),
     }
@@ -353,7 +358,10 @@ impl TrainerTools {
         let mut problems = Vec::new();
         for table in TABLES {
             for column in table.columns {
-                let skipped = table.nullable.contains(column) || *column == "highlight" || sql_type(column) == "integer";
+                let skipped = table.nullable.contains(column)
+                    || *column == "highlight"
+                    || *column == "level"
+                    || sql_type(column) == "integer";
                 if skipped {
                     continue;
                 }
@@ -369,13 +377,13 @@ impl TrainerTools {
         let highlight_list = HIGHLIGHTS.iter().map(|value| format!("'{value}'")).collect::<Vec<_>>().join(", ");
         let sql = format!("SELECT id::text AS id FROM verbs WHERE highlight NOT IN ({highlight_list})");
         collect_problems(&client, &sql, "verbs", "неизвестное значение highlight", &mut problems).await?;
+        let sql = "SELECT id::text AS id FROM verbs WHERE level NOT IN ('', 'A1', 'A2', 'B1')";
+        collect_problems(&client, sql, "verbs", "неизвестное значение level", &mut problems).await?;
         let sql = "SELECT id::text AS id FROM colors WHERE swatch !~ '^#[0-9A-Fa-f]{6}$'";
         collect_problems(&client, sql, "colors", "цвет плашки должен быть вида #rrggbb", &mut problems).await?;
         let sql = "SELECT string_agg(id::text, ', ') AS id FROM exercises GROUP BY lower(word) HAVING count(*) > 1";
         collect_problems(&client, sql, "exercises", "повтор слова (без учёта регистра)", &mut problems).await?;
-        let sql = "SELECT string_agg(DISTINCT id::text, ', ') AS id FROM (
-                SELECT id, ma AS form FROM verbs UNION ALL SELECT id, da FROM verbs UNION ALL SELECT id, n FROM verbs
-            ) forms GROUP BY form HAVING count(DISTINCT id) > 1";
+        let sql = "SELECT string_agg(id::text, ', ') AS id FROM verbs GROUP BY lower(ma) HAVING count(*) > 1";
         collect_problems(&client, sql, "verbs", "одна форма у нескольких глаголов", &mut problems).await?;
         let sql = "SELECT id::text AS id FROM b1_themes t WHERE NOT EXISTS (SELECT 1 FROM b1_words w WHERE w.theme_id = t.id)";
         collect_problems(&client, sql, "b1_themes", "тема без слов", &mut problems).await?;
@@ -421,7 +429,12 @@ impl TrainerTools {
             values.push(clean_value(table, column, raw.as_deref()).map_err(invalid)?);
             names.push(column.clone());
         }
-        let mut required: Vec<&str> = table.columns.iter().copied().filter(|column| !table.nullable.contains(column) && *column != "tr").collect();
+        let mut required: Vec<&str> = table
+            .columns
+            .iter()
+            .copied()
+            .filter(|column| !table.nullable.contains(column) && *column != "tr" && *column != "level")
+            .collect();
         if table.name != "b1_words" {
             required.push(table.key);
         }

@@ -56,6 +56,11 @@ fn b1_word_count() -> usize {
     vocabulary.themes.iter().map(|theme| theme.words.len()).sum()
 }
 
+fn total_verb_count() -> usize {
+    let catalog: B1VerbsCatalog = serde_json::from_str(B1_VERBS_JSON).unwrap();
+    VERBS.len() + catalog.verbs.len()
+}
+
 #[test]
 fn test_database_must_be_marked_as_test() {
     assert_eq!(database_url_for_tests(None), None);
@@ -183,7 +188,7 @@ async fn seed_command_copies_dictionary_and_keeps_progress() {
 
     assert_eq!(count_rows(&client, "exercises").await, EXERCISES.len());
     assert_eq!(count_rows(&client, "colors").await, COLORS.len());
-    assert_eq!(count_rows(&client, "verbs").await, VERBS.len());
+    assert_eq!(count_rows(&client, "verbs").await, total_verb_count());
     assert_eq!(count_rows(&client, "gradation").await, GRADATION.len());
     assert_eq!(count_rows(&client, "b1_words").await, b1_word_count());
 }
@@ -218,11 +223,19 @@ async fn verbs_endpoint_returns_form_colors_from_database() {
     let (status, body) = send(pool, actix_test::TestRequest::get().uri("/verbs")).await;
     assert_eq!(status, StatusCode::OK);
     let rows: Vec<Value> = serde_json::from_str(&body).unwrap();
-    assert_eq!(rows.len(), VERBS.len());
-    assert!(rows.iter().all(|row| row["tr"].as_str().is_some_and(|tr| !tr.trim().is_empty())));
+    assert_eq!(rows.len(), total_verb_count());
+    assert!(rows.iter().all(|row| {
+        row["tr"].as_str().is_some_and(|tr| !tr.trim().is_empty())
+            && matches!(row["level"].as_str(), Some("A1" | "A2" | "B1"))
+    }));
     let pakkuma = rows.iter().find(|row| row["ma"] == "pakkuma").expect("pakkuma");
     assert_eq!(pakkuma["ma_color"], "green");
     assert_eq!(pakkuma["picture"], "🍰");
+    assert_eq!(pakkuma["level"], "A1");
+    let alandama = rows.iter().find(|row| row["ma"] == "alandama").expect("alandama");
+    assert_eq!(alandama["level"], "B1");
+    let aru_saama = rows.iter().find(|row| row["ma"] == "aru saama").expect("aru saama");
+    assert_eq!(aru_saama["level"], "A1");
     let olema = rows.iter().find(|row| row["ma"] == "olema").expect("olema");
     assert_eq!(olema["picture"], Value::Null);
     assert_eq!(olema["ma_color"], Value::Null);
@@ -337,6 +350,9 @@ async fn dictionary_schema_adds_turkish_without_changing_existing_entries() {
     let row = tx.query_one("SELECT word, translation, ru, difficulty, tr FROM exercises WHERE id = 1", &[]).await.unwrap();
     assert_eq!((row.get::<_, String>(0), row.get::<_, String>(1), row.get::<_, String>(2), row.get::<_, String>(3), row.get::<_, String>(4)),
         ("vana".into(), "old".into(), "старый".into(), "Beginner".into(), "".into()));
+    let level_nullable: String = tx.query_one("SELECT is_nullable FROM information_schema.columns
+        WHERE table_schema = 'turkish_migration_test' AND table_name = 'verbs' AND column_name = 'level'", &[]).await.unwrap().get(0);
+    assert_eq!(level_nullable, "NO");
     tx.rollback().await.unwrap();
 }
 
@@ -350,6 +366,8 @@ fn turkish_catalog_covers_every_seed_context() {
     assert_eq!(translations.len(), entries.len(), "контекстные ключи каталога должны быть уникальными");
     let mut contexts: Vec<(String, &str, &str)> = EXERCISES.iter().chain(COLORS.iter()).map(|row| (row.1.into(), row.2, row.3)).collect();
     contexts.extend(VERBS.iter().map(|row| (row.1.into(), row.4, row.5)));
+    let b1_verbs: B1VerbsCatalog = serde_json::from_str(B1_VERBS_JSON).unwrap();
+    contexts.extend(b1_verbs.verbs.iter().map(|verb| (verb.ma.clone(), verb.en.as_str(), verb.ru.as_str())));
     contexts.extend(GRADATION.iter().map(|row| (row.2.replace(['[', ']'], "").to_lowercase(), row.4, row.5)));
     let vocabulary: B1Vocabulary = serde_json::from_str(B1_VOCABULARY_JSON).unwrap();
     for theme in &vocabulary.themes {

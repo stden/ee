@@ -23,7 +23,9 @@ npx --yes tsx --test tools/test_gen_verb_pictures.ts
 npx --yes tsx tools/gen_verb_pictures.ts
 python3 -m venv /tmp/ee-verb-generator
 /tmp/ee-verb-generator/bin/python -m pip install -r tools/requirements.txt
-/tmp/ee-verb-generator/bin/python -m unittest discover -s tools -p test_gen_verb_reference.py
+/tmp/ee-verb-generator/bin/python -m unittest discover -s tools -p "test_*.py" -v
+/tmp/ee-verb-generator/bin/python tools/gen_b1_verbs.py
+/tmp/ee-verb-generator/bin/python tools/gen_lihtminevik.py
 /tmp/ee-verb-generator/bin/python tools/gen_verb_reference.py
 ```
 
@@ -50,8 +52,14 @@ python3 -m venv /tmp/ee-verb-generator
   исключено. На отдельной карточке `pidama` обе парадигмы сохранены с пояснением.
   Пример: [kinni pidama в EKI](https://sonaveeb.ee/search/unif/est/dsall/kinni%20pidama/1/est).
 
-Английское `believe` у `uskuma` — значение, явно указанное пользователем;
-переводной каталог для остальных слов не создаётся.
+Переводы EN / RU / TR для всех 814 глаголов EKI A1–B1 хранятся в
+`tools/data/eki_verb_translations.json` (с сохранением 66 совпадающих
+исходных записей из `VERBS` и значением `to believe` для `uskuma`). Генератор
+`tools/gen_b1_verbs.py` строит по нему и `eki_a1_b1_verbs.tsv` данные для
+бэкенда (`backend/eesti-trainer-backend/data/b1_verbs.json`,
+`turkish_translations.json`), таблицу форм (`frontend/src/lib/verbForms.ts`) и
+список `tools/lihtminevik_verbs.txt`; затем `gen_verb_reference.py` встраивает
+переводы на карточки `/verb/`.
 
 ## Рисунки
 
