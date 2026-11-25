@@ -47,7 +47,7 @@ Frontend (run inside `frontend/`):
 - Prefer `mise run frontend:build` for the cached, guarded staging build. A direct `npm run build` uses `frontend/dist`, so always pass an external `--outDir` when working in the live checkout.
 - `npm run check`: svelte-check plus `tsc` for the Node config. It must report 0 errors.
 - `node --test tests/wordCards.test.mjs tests/estonianSpeech.test.mjs`: list the files. `node --test tests/` fails on Node 24 because it treats the directory as a file.
-- `npm test`: all four existing Node test files plus Vitest helper/component tests. `npm run test:unit` and `npm run test:components` run them separately.
+- `npm test`: all existing Node test files plus Vitest helper/component tests (including Russian Gherkin BDD scenarios in `frontend/tests/features/*.feature` run via `frontend/tests/bdd.test.ts`). `npm run test:unit` and `npm run test:components` run them separately.
 - `npm run test:coverage`: V8 coverage with 100% thresholds for the 11 MA/DA/shared files listed in `frontend/vitest.config.ts`. Reports are gitignored under `frontend/coverage/`. See `frontend/tests/README.md` for source-aware filtering of Svelte-generated branches, raw coverage diagnostics and expected-failure regressions.
 
 Data generators (from the repository root):
@@ -60,7 +60,7 @@ Backend (from the repository root):
 - `mise run backend:release`: optimized workspace binaries in the persistent staging cache. Use the same pinned compiler for repeat builds; changing toolchains invalidates Cargo artifacts. The task bypasses this host's unreliable sccache wrapper only for its Cargo invocation.
 - `cargo test --locked --offline --manifest-path backend/Cargo.toml --workspace --lib --bins --tests`: unit tests of all workspace members. Doc tests are excluded: the toolchain here has no `rustdoc`. Database tests run only with `EESTI_TEST_DATABASE_URL` set and skip otherwise.
 - Line coverage of the Rust workspace: `cargo llvm-cov --locked --offline --manifest-path backend/Cargo.toml --workspace --lib --bins --tests --summary-only`, with `EESTI_TEST_DATABASE_URL` set so the database tests run.
-- BDD tests (`cargo test --test bdd`, same manifest): they need `EESTI_DATABASE_URL` from `/etc/eesti-trainer.env`. The database name must end in `_test` (`eesti_trainer_test` by default, or set `EESTI_TEST_DATABASE_URL`), and the test clears it before each run. Without a URL the tests skip.
+- BDD tests (`cargo test --workspace` runs both `eesti-trainer-backend` `tests/features/{dictionary,verbs,progress}.feature` and `eesti-trainer-mcp` `tests/features/{mcp_oauth,mcp_tools}.feature`): they need `EESTI_DATABASE_URL` from `/etc/eesti-trainer.env`. The database name must end in `_test` (`eesti_trainer_test` by default, or set `EESTI_TEST_DATABASE_URL`), clears ephemeral test state before running, and serializes across workspace crates with a PostgreSQL advisory lock. Without a URL the tests skip.
 - Run the API locally: `EESTI_DATABASE_URL=... EESTI_BIND=127.0.0.1:8000 cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml`. `EESTI_BIND` defaults to `127.0.0.1:8000`.
 
 ## Conventions

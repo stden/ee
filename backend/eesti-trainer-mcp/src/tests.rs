@@ -390,6 +390,10 @@ async fn db_lock_and_client(url: &str) -> (MutexGuard<'static, ()>, tokio_postgr
     tokio::spawn(async move {
         connection.await.unwrap();
     });
+    client
+        .execute("SELECT pg_advisory_lock(73819201::bigint)", &[])
+        .await
+        .unwrap();
     client.batch_execute(CREATE_DICTIONARY).await.unwrap();
     cleanup(&client).await;
     (guard, client)

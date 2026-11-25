@@ -21,5 +21,11 @@ url = "2"
 eesti-trainer-core = { path = "../core" }
 
 [dev-dependencies]
+cucumber = "0.23"
 tokio = { version = "1", features = ["net", "io-util", "time"] }
 tower = { version = "0.5", features = ["util"] }
+
+# BDD-сценарии MCP (HTTP + OAuth 2.1 + инструменты): tests/features/*.feature, запуск `cargo test -p eesti-trainer-mcp --test bdd`.
+[[test]]
+name = "bdd"
+harness = false

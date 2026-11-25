@@ -5,6 +5,7 @@
 use cucumber::{given, then, when, writer::Stats, World};
 use serde_json::{json, Value};
 use std::{
+    collections::HashSet,
     process::{Child, Command, Stdio},
     sync::atomic::{AtomicU64, Ordering},
     time::{Duration, Instant},
@@ -166,6 +167,63 @@ async fn log_entry(world: &mut Api, which: String, typed: String, verdict: Strin
     assert_eq!(row["correct"], json!(verdict == "верно"), "запись: {row}");
 }
 
+#[then(regex = r#"^в списке ровно (\d+) глаголов уровня "(A1|A2|B1)"$"#)]
+async fn count_by_level(world: &mut Api, count: usize, level: String) {
+    let actual = items(world).iter().filter(|item| item["level"] == level).count();
+    assert_eq!(actual, count, "глаголов уровня {level}: {actual}");
+}
+
+#[then(regex = r#"^глагол "(.+)" имеет уровень "(A1|A2|B1)", DA "(.+)" и N "(.+)"$"#)]
+async fn verb_has_forms(world: &mut Api, ma: String, level: String, da: String, n: String) {
+    let verb = items(world)
+        .iter()
+        .find(|item| item["ma"] == ma)
+        .unwrap_or_else(|| panic!("глагол {ma} не найден"));
+    assert_eq!(verb["level"], json!(level), "глагол: {verb}");
+    assert_eq!(verb["da"], json!(da), "глагол: {verb}");
+    assert_eq!(verb["n"], json!(n), "глагол: {verb}");
+    for field in ["en", "ru", "tr"] {
+        assert!(filled(verb, field), "поле {field} пустое в {verb}");
+    }
+}
+
+#[then("все идентификаторы и формы MA глаголов уникальны")]
+async fn unique_verb_ids_and_ma(world: &mut Api) {
+    let mut ids = HashSet::new();
+    let mut forms = HashSet::new();
+    for item in items(world) {
+        let id = item["id"].as_i64().expect("числовой id глагола");
+        assert!(ids.insert(id), "повтор id глагола: {id}");
+        let ma = item["ma"].as_str().expect("строка ma").to_lowercase();
+        assert!(forms.insert(ma.clone()), "повтор формы ma: {ma}");
+    }
+}
+
+#[then("цвета подсветки форм глаголов допустимы")]
+async fn valid_form_colors(world: &mut Api) {
+    let allowed = ["green", "yellow", "cyan", "magenta"];
+    let mut has_colored = false;
+    for item in items(world) {
+        for field in ["ma_color", "da_color", "n_color"] {
+            match &item[field] {
+                Value::Null => {}
+                Value::String(color) => {
+                    assert!(allowed.contains(&color.as_str()), "неизвестный цвет {color} в {item}");
+                    has_colored = true;
+                }
+                other => panic!("некорректный тип {field}: {other}"),
+            }
+        }
+    }
+    assert!(has_colored, "должен быть хотя бы один глагол с подсветкой форм");
+}
+
+#[when(regex = r"^я запрашиваю журнал этого слова с лимитом (\d+)$")]
+async fn answers_log_with_limit(world: &mut Api, limit: usize) {
+    let path = format!("/answers?word={}&limit={limit}", world.word);
+    get(world, &path).await;
+}
+
 fn test_database_url() -> Option<String> {
     if let Ok(url) = std::env::var("EESTI_TEST_DATABASE_URL") {
         return Some(url);
@@ -185,6 +243,20 @@ async fn wait_for_health() {
         assert!(Instant::now() < deadline, "бэкенд не поднялся за 15 с");
         tokio::time::sleep(Duration::from_millis(200)).await;
     }
+}
+
+async fn acquire_advisory_lock(db_url: &str) -> tokio_postgres::Client {
+    let (client, connection) = tokio_postgres::connect(db_url, tokio_postgres::NoTls)
+        .await
+        .expect("подключение для блокировки тестовой базы");
+    tokio::spawn(async move {
+        let _ = connection.await;
+    });
+    client
+        .execute("SELECT pg_advisory_lock(73819201::bigint)", &[])
+        .await
+        .expect("pg_advisory_lock");
+    client
 }
 
 // Таблицы создаёт сам бэкенд при старте, поэтому очистка идёт после его запуска.
@@ -212,6 +284,7 @@ async fn main() {
         return;
     };
     assert!(db_url.ends_with("_test"), "тестовая база должна оканчиваться на _test, чтобы не трогать рабочую");
+    let _db_lock = acquire_advisory_lock(&db_url).await;
     let server = Server(
         Command::new(env!("CARGO_BIN_EXE_eesti-trainer-backend"))
             .env("EESTI_DATABASE_URL", &db_url)

@@ -16,14 +16,33 @@ fn database_url_for_tests(value: Option<String>) -> Option<String> {
     Some(url)
 }
 
+struct DbGuard {
+    _advisory_lock: tokio_postgres::Client,
+    _mutex: MutexGuard<'static, ()>,
+}
+
 // Пул к тестовой базе с готовой схемой и словарём; None — база не задана.
-async fn test_pool() -> Option<(MutexGuard<'static, ()>, Pool)> {
+async fn test_pool() -> Option<(DbGuard, Pool)> {
     let url = database_url_for_tests(std::env::var("EESTI_TEST_DATABASE_URL").ok())?;
-    let guard = DB_LOCK.lock().unwrap_or_else(|poison| poison.into_inner());
+    let mutex = DB_LOCK.lock().unwrap_or_else(|poison| poison.into_inner());
+    let (lock_client, connection) = tokio_postgres::connect(&url, tokio_postgres::NoTls).await.expect("блокировка тестовой базы");
+    tokio::spawn(async move {
+        let _ = connection.await;
+    });
+    lock_client
+        .execute("SELECT pg_advisory_lock(73819201::bigint)", &[])
+        .await
+        .expect("pg_advisory_lock");
     let pool = pool_for(&url).expect("пул к тестовой базе");
     init_schema(&pool).await.expect("схема");
     seed_dictionary(&pool).await.expect("словарь");
-    Some((guard, pool))
+    Some((
+        DbGuard {
+            _advisory_lock: lock_client,
+            _mutex: mutex,
+        },
+        pool,
+    ))
 }
 
 // Пул, который не может подключиться: проверяет ответы на ошибки базы.

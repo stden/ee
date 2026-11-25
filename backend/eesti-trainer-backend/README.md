@@ -44,12 +44,13 @@ cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml -- seed
 
 ## BDD-тесты
 
-Сценарии на Gherkin лежат в `tests/features/*.feature` (на русском), шаги — в `tests/bdd.rs` (крейт `cucumber`).
-Тест сам запускает бэкенд на порту 18008 и очищает тестовую базу перед прогоном.
+Сценарии на Gherkin лежат в `tests/features/*.feature` (`dictionary.feature`, `verbs.feature`, `progress.feature` на русском), шаги — в `tests/bdd.rs` (крейт `cucumber`).
+Аналогичные BDD-сценарии для удалённого MCP (`--http`, OAuth 2.1 и инструменты) лежат в `../eesti-trainer-mcp/tests/features/*.feature`.
+Тест сам запускает нужные процессы, очищает временные таблицы прогресса/OAuth и сериализует доступ к тестовой базе через advisory lock.
 
 ```sh
 set -a; . /etc/eesti-trainer.env; set +a   # даёт EESTI_DATABASE_URL, тест подставит базу eesti_trainer_test
-cargo test --test bdd
+cargo test --workspace                      # запускает unit-тесты и все BDD-наборы API и MCP
 ```
 
 Явно задать тестовую базу можно через `EESTI_TEST_DATABASE_URL`; её имя обязано оканчиваться на `_test`,

@@ -110,8 +110,8 @@ Cargo повторно использует зависимости и проме
 
 | Задание | Проверки |
 |---|---|
-| Frontend | Типы Svelte/TypeScript, Node-тесты, все Vitest-тесты, покрытие и production-сборка. |
-| Backend | Все тесты Rust workspace, документация, BDD с отдельной PostgreSQL и release-сборка API/MCP. |
+| Frontend | Типы Svelte/TypeScript, Node-тесты, все Vitest- и BDD-тесты (`tests/features/`), покрытие и production-сборка. |
+| Backend | Все тесты Rust workspace, документация, API и MCP BDD-тесты с отдельной PostgreSQL и release-сборка API/MCP. |
 | Generators | Python/estnltk, TypeScript-соответствия рисунков, нарезка атласов и сборка всех иллюстраций. |
 
 Существующий порог покрытия frontend — 100% строк, веток, функций и выражений
@@ -138,7 +138,7 @@ npm install
 npm run dev        # режим разработки; /api в нём не проксируется, см. ниже
 mise run frontend:build # сборка в постоянную папку сборки, см. выше
 npm run check      # проверка типов, должна выводить 0 ошибок
-npm test           # тесты: Node-тесты и Vitest
+npm test           # тесты: Node-тесты, Vitest и Gherkin BDD (frontend/tests/features/)
 ```
 
 ### Бэкенд
@@ -191,4 +191,4 @@ cargo run --manifest-path backend/eesti-trainer-backend/Cargo.toml -- seed
 ## Документация
 
 - Общие правила для разработки и проверки — в `AGENTS.md`.
-- README бэкенда (`backend/eesti-trainer-backend/README.md`) описывает переменные окружения, словарь в базе и тесты BDD.
+- README бэкенда (`backend/eesti-trainer-backend/README.md`) описывает переменные окружения, словарь в базе и тесты BDD (API и MCP в `backend/eesti-trainer-mcp/tests/features/`).
