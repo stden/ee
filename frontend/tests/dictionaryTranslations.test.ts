@@ -99,7 +99,7 @@ describe('dictionary quiz hints', () => {
     const generate = await view.findByRole('button', { name: 'Сгенерировать промпт' });
     await waitFor(async () => {
       await fireEvent.click(generate);
-      expect((view.getByRole('textbox') as HTMLTextAreaElement).value).toContain('- MA lugema, DA lugeda, N loen — to read · читать · okumak');
+      expect((view.getByRole('textbox', { name: 'Текст промпта' }) as HTMLTextAreaElement).value).toContain('- MA lugema, DA lugeda, N loen — to read · читать · okumak');
     });
   });
 

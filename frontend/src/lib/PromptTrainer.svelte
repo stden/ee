@@ -11,6 +11,51 @@
     type SourceKind,
   } from './chatgptPrompt';
 
+  const topics = [
+    ['Vaba vestlus · Свободный разговор', 'Talk with me about everyday life, hobbies and plans.'],
+    ['Kohvik · Кафе', 'Role-play a waiter in an Estonian café. Let me order, ask questions and pay.'],
+    ['Pood · Магазин', 'Role-play a shop assistant in Estonia. Practise prices, quantities and asking for help.'],
+    ['Tutvumine · Знакомство', 'Role-play a friendly person meeting me for the first time.'],
+    ['Töö · Работа', 'Role-play a colleague. Practise discussing tasks, meetings and plans.'],
+    ['Arsti juures · У врача', 'Role-play a receptionist or doctor. Practise making an appointment and describing symptoms, without giving medical advice.'],
+    ['Eksam · Экзамен', 'Simulate an Estonian speaking practice exam appropriate to my level, without claiming to be an official exam.'],
+    ['Minu teema · Своя тема', '']
+  ] as const;
+  let level = $state('A2');
+  let topic = $state(0);
+  let customTopic = $state('');
+  let feedback = $state('after');
+  let minutes = $state('10');
+  let conversation = $state('');
+  let conversationMessage = $state('');
+  let conversationArea: HTMLTextAreaElement;
+
+  function generateConversation() {
+    const scenario = topic === topics.length - 1 ? customTopic.trim() : topics[topic][1];
+    conversation = [
+      'Act as my Estonian conversation partner and teacher. My CEFR level is ' + level + '.',
+      'Scenario: ' + scenario,
+      'Aim for approximately ' + minutes + ' minutes of practice. Use natural Estonian appropriate to my level. In voice mode, speak clearly and at a manageable pace.',
+      'Ask one short question at a time and wait for my answer. Do not answer for me or interrupt me while I am speaking.',
+      feedback === 'after' ? 'After each answer, briefly correct important mistakes: show the natural Estonian version and explain the main mistake in Russian. Then continue the conversation.' : 'Keep the conversation flowing. Save corrections and Russian explanations until I ask for a summary or the session ends.',
+      'If I get stuck, offer a short hint or two possible Estonian replies. If I ask what something means, explain briefly in Russian, then return to Estonian.',
+      'At the end, give me five useful Estonian phrases with Russian translations and a short review of my mistakes.',
+      'Start now with a greeting and one question in Estonian.'
+    ].join('\n\n');
+    conversationMessage = '';
+  }
+
+  async function copyConversation() {
+    try {
+      await navigator.clipboard.writeText(conversation);
+      conversationMessage = 'Промпт скопирован. Вставьте его в новый чат и включите голосовой режим.';
+    } catch {
+      conversationArea?.focus();
+      conversationArea?.select();
+      conversationMessage = 'Автоматическое копирование недоступно. Скопируйте выделенный текст вручную.';
+    }
+  }
+
   const SOURCE_LABELS: Record<SourceKind, string> = {
     verbs: 'Глаголы MA / DA / N',
     words: 'Словарь B1',
@@ -38,6 +83,7 @@
   let available = $derived(exercisesFor(source));
 
   onMount(async () => {
+    generateConversation();
     try {
       // Caddy will proxy /api/verbs and /api/vocabulary to the Rust backend
       const [verbs, vocabulary] = await Promise.all([
@@ -90,6 +136,41 @@
     Выберите материал и тип упражнения, получите текст и вставьте его в ChatGPT. Сам сайт в чат не пишет.
   </p>
 
+  <div class="conversation">
+    <h3 lang="et">Rääkimine · Разговорная практика</h3>
+    <p>Настройте сценарий, отредактируйте текст, скопируйте его в ChatGPT и включите голосовой режим.</p>
+    <div class="form">
+      <label>Уровень
+        <select bind:value={level}><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select>
+      </label>
+      <label>Сценарий
+        <select bind:value={topic}>
+          {#each topics as item, index}<option value={index}>{item[0]}</option>{/each}
+        </select>
+      </label>
+      {#if topic === topics.length - 1}
+        <label class="result">Своя тема
+          <textarea rows="2" bind:value={customTopic} placeholder="Например, разговор с коллегой"></textarea>
+        </label>
+      {/if}
+      <label>Длительность
+        <select bind:value={minutes}><option value="5">5 минут</option><option value="10">10 минут</option><option value="20">20 минут</option></select>
+      </label>
+      <label>Исправление ошибок
+        <select bind:value={feedback}><option value="after">После каждого ответа</option><option value="end">В конце разговора</option></select>
+      </label>
+      <button type="button" disabled={topic === topics.length - 1 && !customTopic.trim()} onclick={generateConversation}>Создать / обновить промпт</button>
+    </div>
+    <label class="result">Редактируемый промпт
+      <textarea rows="14" bind:this={conversationArea} bind:value={conversation} oninput={() => (conversationMessage = '')}></textarea>
+    </label>
+    <div class="actions conversation-actions">
+      <button type="button" disabled={!conversation.trim()} onclick={copyConversation}>Копировать промпт</button>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Открыть ChatGPT ↗</a>
+    </div>
+    <p role="status" class="note">{conversationMessage}</p>
+  </div>
+  <h3>Грамматические упражнения</h3>
   {#if loadError}
     <p class="warn">{loadError}</p>
   {/if}
@@ -128,10 +209,10 @@
   {#if prompt}
     <label class="result">
       Текст промпта
-      <textarea readonly rows="14" value={prompt}></textarea>
+      <textarea rows="14" bind:value={prompt} oninput={() => (message = '')}></textarea>
     </label>
     <div class="actions">
-      <button type="button" onclick={copy}>Копировать</button>
+      <button type="button" disabled={!prompt.trim()} onclick={copy}>Копировать</button>
     </div>
     {#if message}
       <p class="note" role="status">{message}</p>
@@ -145,6 +226,12 @@
     text-align: left;
   }
 
+  .conversation { margin: 1rem 0 2rem; padding: 1rem; border: 1px solid #777; border-radius: 12px; }
+  .conversation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .conversation-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+  button, select, input { min-height: 44px; box-sizing: border-box; }
+  textarea { resize: vertical; font-size: 16px; }
+  button:disabled { opacity: 0.55; cursor: default; }
   .intro {
     opacity: 0.85;
   }
