@@ -7,7 +7,10 @@ pub const LEARNED_STREAK: i64 = 3;
 
 // Сравнение ответа с эталоном: регистр и лишние пробелы не важны.
 pub fn normalize(text: &str) -> String {
-    text.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase()
+    text.split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
 }
 
 // Цвета подсветки форм глаголов, как на листе учителя; в таблице verbs хранятся их имена (as_str).
@@ -20,7 +23,12 @@ pub enum FormColor {
 }
 
 impl FormColor {
-    pub const ALL: [FormColor; 4] = [FormColor::Green, FormColor::Yellow, FormColor::Cyan, FormColor::Magenta];
+    pub const ALL: [FormColor; 4] = [
+        FormColor::Green,
+        FormColor::Yellow,
+        FormColor::Cyan,
+        FormColor::Magenta,
+    ];
 
     pub fn as_str(self) -> &'static str {
         match self {

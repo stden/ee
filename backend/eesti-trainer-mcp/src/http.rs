@@ -3,8 +3,8 @@
 
 use crate::TrainerTools;
 use axum::{
-    extract::{DefaultBodyLimit, Form, Query, State},
-    http::{header, HeaderMap, StatusCode},
+    extract::{ConnectInfo, DefaultBodyLimit, Form, FromRequestParts, Query, State},
+    http::{header, request::Parts, HeaderMap, StatusCode},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
@@ -21,7 +21,11 @@ use rmcp::transport::streamable_http_server::{
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::sync::Arc;
+use std::collections::{HashMap, VecDeque};
+use std::convert::Infallible;
+use std::net::{IpAddr, Ipv6Addr, SocketAddr};
+use std::sync::{Arc, LazyLock, Mutex};
+use std::time::{Duration, Instant};
 use subtle::ConstantTimeEq;
 use url::Url;
 
@@ -32,6 +36,94 @@ const MAX_REDIRECT_URIS: usize = 10;
 const MAX_CLIENT_NAME_CHARS: usize = 100;
 const MIN_TOKEN_BYTES: usize = 32;
 const MAX_HTTP_BODY_BYTES: usize = 256 * 1024;
+const MAX_OAUTH_BODY_BYTES: usize = 32 * 1024;
+const MAX_DCR_CLIENTS: i64 = 200;
+const OAUTH_RATE_WINDOW: Duration = Duration::from_secs(60);
+const OAUTH_RATE_MAX_KEYS: usize = 4096;
+
+static OAUTH_LIMITER: LazyLock<Mutex<HashMap<String, VecDeque<Instant>>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+
+pub(crate) fn normalize_ip_key(ip: IpAddr) -> String {
+    match ip {
+        IpAddr::V4(v4) => v4.to_string(),
+        IpAddr::V6(v6) => {
+            let seg = v6.segments();
+            Ipv6Addr::new(seg[0], seg[1], seg[2], seg[3], 0, 0, 0, 0).to_string()
+        }
+    }
+}
+
+pub(crate) struct ClientIp(pub(crate) String);
+
+impl<S: Send + Sync> FromRequestParts<S> for ClientIp {
+    type Rejection = Infallible;
+
+    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
+        let headers = &parts.headers;
+        if let Some(ip) = headers
+            .get("x-real-ip")
+            .and_then(|v| v.to_str().ok())
+            .and_then(|s| s.trim().parse::<IpAddr>().ok())
+        {
+            return Ok(Self(normalize_ip_key(ip)));
+        }
+        if let Some(xff) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok()) {
+            if let Some(ip) = xff
+                .rsplit(',')
+                .filter_map(|part| part.trim().parse::<IpAddr>().ok())
+                .next()
+            {
+                return Ok(Self(normalize_ip_key(ip)));
+            }
+        }
+        let key = parts
+            .extensions
+            .get::<ConnectInfo<SocketAddr>>()
+            .map(|ConnectInfo(addr)| normalize_ip_key(addr.ip()))
+            .unwrap_or_else(|| "unknown".to_string());
+        Ok(Self(key))
+    }
+}
+
+fn check_oauth_rate(bucket: &str, client_ip: &str, limit: usize) -> bool {
+    check_oauth_rate_at(
+        &OAUTH_LIMITER,
+        &format!("{bucket}:{client_ip}"),
+        Instant::now(),
+        limit,
+    )
+}
+
+pub(crate) fn check_oauth_rate_at(
+    limiter: &Mutex<HashMap<String, VecDeque<Instant>>>,
+    key: &str,
+    now: Instant,
+    limit: usize,
+) -> bool {
+    let mut map = limiter.lock().unwrap_or_else(|poison| poison.into_inner());
+    let cutoff = now.checked_sub(OAUTH_RATE_WINDOW).unwrap_or(now);
+    if map.len() >= OAUTH_RATE_MAX_KEYS && !map.contains_key(key) {
+        map.retain(|_, times| {
+            while times.front().is_some_and(|&t| t < cutoff) {
+                times.pop_front();
+            }
+            !times.is_empty()
+        });
+        if map.len() >= OAUTH_RATE_MAX_KEYS {
+            return false;
+        }
+    }
+    let times = map.entry(key.to_string()).or_default();
+    while times.front().is_some_and(|&t| t < cutoff) {
+        times.pop_front();
+    }
+    if times.len() >= limit {
+        return false;
+    }
+    times.push_back(now);
+    true
+}
 
 // Отдельные таблицы с префиксом mcp_oauth_, чтобы `eesti-trainer-backend seed` их не затрагивал.
 const CREATE_OAUTH_SCHEMA: &str = "
@@ -67,15 +159,23 @@ pub(crate) struct HttpConfig {
 }
 
 impl HttpConfig {
-    pub(crate) fn new(bind: impl Into<String>, public_url: &str, token: impl Into<String>) -> Result<Self, String> {
+    pub(crate) fn new(
+        bind: impl Into<String>,
+        public_url: &str,
+        token: impl Into<String>,
+    ) -> Result<Self, String> {
         let bind = bind.into().trim().to_string();
         if bind.is_empty() {
             return Err("EESTI_MCP_BIND не может быть пустым".to_string());
         }
         let normalized_url = public_url.trim().trim_end_matches('/').to_string();
-        let parsed = Url::parse(&normalized_url).map_err(|error| format!("неверный EESTI_MCP_PUBLIC_URL: {error}"))?;
+        let parsed = Url::parse(&normalized_url)
+            .map_err(|error| format!("неверный EESTI_MCP_PUBLIC_URL: {error}"))?;
         if !matches!(parsed.scheme(), "http" | "https") || parsed.host_str().is_none() {
-            return Err("EESTI_MCP_PUBLIC_URL должен начинаться с http:// или https:// и содержать хост".to_string());
+            return Err(
+                "EESTI_MCP_PUBLIC_URL должен начинаться с http:// или https:// и содержать хост"
+                    .to_string(),
+            );
         }
         if !parsed.path().is_empty() && parsed.path() != "/" {
             return Err("EESTI_MCP_PUBLIC_URL не должен содержать путь".to_string());
@@ -87,7 +187,9 @@ impl HttpConfig {
         };
         let token = token.into();
         if token.len() < MIN_TOKEN_BYTES {
-            return Err(format!("EESTI_MCP_TOKEN должен быть не короче {MIN_TOKEN_BYTES} символов"));
+            return Err(format!(
+                "EESTI_MCP_TOKEN должен быть не короче {MIN_TOKEN_BYTES} символов"
+            ));
         }
         Ok(Self {
             bind,
@@ -100,8 +202,10 @@ impl HttpConfig {
     #[cfg_attr(test, allow(dead_code))]
     pub(crate) fn from_env() -> Result<Self, String> {
         let bind = std::env::var("EESTI_MCP_BIND").unwrap_or_else(|_| "127.0.0.1:8001".to_string());
-        let public_url = std::env::var("EESTI_MCP_PUBLIC_URL").unwrap_or_else(|_| "https://ee.hara.center".to_string());
-        let token = std::env::var("EESTI_MCP_TOKEN").map_err(|_| "EESTI_MCP_TOKEN не задан".to_string())?;
+        let public_url = std::env::var("EESTI_MCP_PUBLIC_URL")
+            .unwrap_or_else(|_| "https://ee.hara.center".to_string());
+        let token =
+            std::env::var("EESTI_MCP_TOKEN").map_err(|_| "EESTI_MCP_TOKEN не задан".to_string())?;
         Self::new(bind, &public_url, token)
     }
 
@@ -153,14 +257,24 @@ pub(crate) fn router(tools: TrainerTools, pool: Pool, config: HttpConfig) -> Rou
 
     let oauth_routes = Router::new()
         .route("/health", get(health))
-        .route("/.well-known/oauth-protected-resource", get(protected_resource))
-        .route("/.well-known/oauth-protected-resource/mcp", get(protected_resource))
-        .route("/.well-known/oauth-authorization-server", get(authorization_server))
+        .route(
+            "/.well-known/oauth-protected-resource",
+            get(protected_resource),
+        )
+        .route(
+            "/.well-known/oauth-protected-resource/mcp",
+            get(protected_resource),
+        )
+        .route(
+            "/.well-known/oauth-authorization-server",
+            get(authorization_server),
+        )
         .route("/register", post(register))
         .route("/authorize", get(authorize_page).post(authorize_submit))
         .route("/token", post(token))
         .route("/revoke", post(revoke))
-        .with_state(state);
+        .with_state(state)
+        .layer(DefaultBodyLimit::max(MAX_OAUTH_BODY_BYTES));
 
     oauth_routes
         .merge(mcp_routes)
@@ -176,9 +290,12 @@ pub(crate) async fn serve_http(
     let bind = config.bind.clone();
     let app = router(tools, pool, config);
     let listener = tokio::net::TcpListener::bind(&bind).await?;
-    axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
-        .await?;
+    axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await?;
     Ok(())
 }
 
@@ -189,7 +306,9 @@ async fn shutdown_signal() {
     };
     #[cfg(unix)]
     let terminate = async {
-        if let Ok(mut signal) = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
+        if let Ok(mut signal) =
+            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+        {
             signal.recv().await;
         }
     };
@@ -238,7 +357,10 @@ fn resource_matches(public_url: &str, resource: &str) -> bool {
 pub(crate) fn bearer_token(headers: &HeaderMap) -> Option<&str> {
     let header = headers.get(header::AUTHORIZATION)?.to_str().ok()?;
     let (scheme, token) = header.split_once(' ')?;
-    if !scheme.eq_ignore_ascii_case("bearer") || token.is_empty() || token.contains(char::is_whitespace) {
+    if !scheme.eq_ignore_ascii_case("bearer")
+        || token.is_empty()
+        || token.contains(char::is_whitespace)
+    {
         return None;
     }
     Some(token)
@@ -287,7 +409,10 @@ fn no_store_json(status: StatusCode, body: Value) -> Response {
 }
 
 fn oauth_error(status: StatusCode, code: &str, description: &str) -> Response {
-    no_store_json(status, json!({"error": code, "error_description": description}))
+    no_store_json(
+        status,
+        json!({"error": code, "error_description": description}),
+    )
 }
 
 async fn health() -> impl IntoResponse {
@@ -373,17 +498,52 @@ async fn is_valid_access_token(pool: &Pool, token: &str) -> bool {
         .is_some()
 }
 
-async fn register(State(state): State<Arc<AppState>>, Json(body): Json<Value>) -> Response {
+async fn prune_expired_oauth(db: &tokio_postgres::Client) {
+    let _ = db
+        .execute("DELETE FROM mcp_oauth_codes WHERE expires_at <= now()", &[])
+        .await;
+    let _ = db
+        .execute(
+            "DELETE FROM mcp_oauth_tokens WHERE expires_at <= now()",
+            &[],
+        )
+        .await;
+}
+
+async fn register(
+    State(state): State<Arc<AppState>>,
+    ClientIp(ip): ClientIp,
+    Json(body): Json<Value>,
+) -> Response {
+    if !check_oauth_rate("register", &ip, 30) {
+        return oauth_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "rate_limit_exceeded",
+            "слишком много запросов",
+        );
+    }
     let Some(object) = body.as_object() else {
-        return oauth_error(StatusCode::BAD_REQUEST, "invalid_client_metadata", "ожидался JSON-объект");
+        return oauth_error(
+            StatusCode::BAD_REQUEST,
+            "invalid_client_metadata",
+            "ожидался JSON-объект",
+        );
     };
     let Some(raw_uris) = object.get("redirect_uris").and_then(Value::as_array) else {
-        return oauth_error(StatusCode::BAD_REQUEST, "invalid_redirect_uri", "требуется redirect_uris");
+        return oauth_error(
+            StatusCode::BAD_REQUEST,
+            "invalid_redirect_uri",
+            "требуется redirect_uris",
+        );
     };
     let mut redirect_uris = Vec::with_capacity(raw_uris.len());
     for entry in raw_uris {
         let Some(uri) = entry.as_str() else {
-            return oauth_error(StatusCode::BAD_REQUEST, "invalid_redirect_uri", "некорректный redirect_uri");
+            return oauth_error(
+                StatusCode::BAD_REQUEST,
+                "invalid_redirect_uri",
+                "некорректный redirect_uri",
+            );
         };
         if !redirect_allowed(uri) {
             return oauth_error(
@@ -406,7 +566,10 @@ async fn register(State(state): State<Arc<AppState>>, Json(body): Json<Value>) -
         .get("token_endpoint_auth_method")
         .and_then(Value::as_str)
         .unwrap_or("none");
-    if !matches!(auth_method, "none" | "client_secret_post" | "client_secret_basic") {
+    if !matches!(
+        auth_method,
+        "none" | "client_secret_post" | "client_secret_basic"
+    ) {
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_client_metadata",
@@ -419,6 +582,7 @@ async fn register(State(state): State<Arc<AppState>>, Json(body): Json<Value>) -
         .and_then(Value::as_str)
         .unwrap_or("MCP-клиент")
         .chars()
+        .filter(|ch| !ch.is_control())
         .take(MAX_CLIENT_NAME_CHARS)
         .collect();
 
@@ -427,8 +591,33 @@ async fn register(State(state): State<Arc<AppState>>, Json(body): Json<Value>) -
     let client_secret_hash = client_secret.as_deref().map(hash_token);
 
     let Ok(db) = state.pool.get().await else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        );
     };
+    prune_expired_oauth(&db).await;
+    let client_count: i64 = match db
+        .query_one("SELECT count(*) FROM mcp_oauth_clients", &[])
+        .await
+    {
+        Ok(row) => row.get(0),
+        Err(_) => {
+            return oauth_error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "server_error",
+                "ошибка проверки лимита клиентов",
+            );
+        }
+    };
+    if client_count >= MAX_DCR_CLIENTS {
+        return oauth_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "too_many_clients",
+            "превышен лимит зарегистрированных клиентов",
+        );
+    }
     if db
         .execute(
             "INSERT INTO mcp_oauth_clients (client_id, client_name, redirect_uris, token_endpoint_auth_method, client_secret_hash)
@@ -488,7 +677,10 @@ impl IntoResponse for OAuthFailure {
     }
 }
 
-async fn verify_authorize(state: &AppState, params: &AuthorizeParams) -> Result<VerifiedAuthorize, OAuthFailure> {
+async fn verify_authorize(
+    state: &AppState,
+    params: &AuthorizeParams,
+) -> Result<VerifiedAuthorize, OAuthFailure> {
     if params.response_type != "code"
         || params.code_challenge_method != "S256"
         || params.code_challenge.is_empty()
@@ -514,7 +706,11 @@ async fn verify_authorize(state: &AppState, params: &AuthorizeParams) -> Result<
     }
 
     let Ok(db) = state.pool.get().await else {
-        return Err(OAuthFailure(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна"));
+        return Err(OAuthFailure(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        ));
     };
     let row = db
         .query_opt(
@@ -522,9 +718,19 @@ async fn verify_authorize(state: &AppState, params: &AuthorizeParams) -> Result<
             &[&params.client_id],
         )
         .await
-        .map_err(|_| OAuthFailure(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "ошибка чтения клиента"))?;
+        .map_err(|_| {
+            OAuthFailure(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "server_error",
+                "ошибка чтения клиента",
+            )
+        })?;
     let Some(row) = row else {
-        return Err(OAuthFailure(StatusCode::BAD_REQUEST, "invalid_client", "клиент не найден"));
+        return Err(OAuthFailure(
+            StatusCode::BAD_REQUEST,
+            "invalid_client",
+            "клиент не найден",
+        ));
     };
     let client_name: String = row.get(0);
     let uris: Vec<String> = row.get(1);
@@ -545,13 +751,20 @@ async fn verify_authorize(state: &AppState, params: &AuthorizeParams) -> Result<
     })
 }
 
-fn consent_page(params: &AuthorizeParams, verified: &VerifiedAuthorize, error: Option<&str>) -> String {
+fn consent_page(
+    params: &AuthorizeParams,
+    verified: &VerifiedAuthorize,
+    error: Option<&str>,
+) -> String {
     let mut hidden_fields = vec![
         ("client_id", params.client_id.as_str()),
         ("redirect_uri", verified.redirect_uri.as_str()),
         ("response_type", params.response_type.as_str()),
         ("code_challenge", params.code_challenge.as_str()),
-        ("code_challenge_method", params.code_challenge_method.as_str()),
+        (
+            "code_challenge_method",
+            params.code_challenge_method.as_str(),
+        ),
     ];
     if let Some(value) = params.state.as_deref() {
         hidden_fields.push(("state", value));
@@ -564,7 +777,12 @@ fn consent_page(params: &AuthorizeParams, verified: &VerifiedAuthorize, error: O
     }
     let hidden: String = hidden_fields
         .iter()
-        .map(|(name, value)| format!(r#"<input type="hidden" name="{name}" value="{}">"#, escape_html(value)))
+        .map(|(name, value)| {
+            format!(
+                r#"<input type="hidden" name="{name}" value="{}">"#,
+                escape_html(value)
+            )
+        })
         .collect();
     let error_line = error
         .map(|message| format!(r#"<p class="error">{}</p>"#, escape_html(message)))
@@ -594,7 +812,18 @@ fn consent_page(params: &AuthorizeParams, verified: &VerifiedAuthorize, error: O
     )
 }
 
-async fn authorize_page(State(state): State<Arc<AppState>>, Query(params): Query<AuthorizeParams>) -> Response {
+async fn authorize_page(
+    State(state): State<Arc<AppState>>,
+    ClientIp(ip): ClientIp,
+    Query(params): Query<AuthorizeParams>,
+) -> Response {
+    if !check_oauth_rate("authorize_get", &ip, 60) {
+        return oauth_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "rate_limit_exceeded",
+            "слишком много запросов",
+        );
+    }
     let verified = match verify_authorize(&state, &params).await {
         Ok(verified) => verified,
         Err(failure) => return failure.into_response(),
@@ -610,7 +839,18 @@ async fn authorize_page(State(state): State<Arc<AppState>>, Query(params): Query
         .into_response()
 }
 
-async fn authorize_submit(State(state): State<Arc<AppState>>, Form(form): Form<AuthorizeForm>) -> Response {
+async fn authorize_submit(
+    State(state): State<Arc<AppState>>,
+    ClientIp(ip): ClientIp,
+    Form(form): Form<AuthorizeForm>,
+) -> Response {
+    if !check_oauth_rate("authorize_post", &ip, 30) {
+        return oauth_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "rate_limit_exceeded",
+            "слишком много запросов",
+        );
+    }
     let verified = match verify_authorize(&state, &form.params).await {
         Ok(verified) => verified,
         Err(failure) => return failure.into_response(),
@@ -631,8 +871,15 @@ async fn authorize_submit(State(state): State<Arc<AppState>>, Form(form): Form<A
     let code = random_token();
     let code_hash = hash_token(&code);
     let Ok(db) = state.pool.get().await else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        );
     };
+    let _ = db
+        .execute("DELETE FROM mcp_oauth_codes WHERE expires_at <= now()", &[])
+        .await;
     if db
         .execute(
             "INSERT INTO mcp_oauth_codes (code_hash, client_id, redirect_uri, code_challenge, expires_at)
@@ -652,7 +899,11 @@ async fn authorize_submit(State(state): State<Arc<AppState>>, Form(form): Form<A
     }
 
     let Ok(mut target) = Url::parse(&verified.redirect_uri) else {
-        return oauth_error(StatusCode::BAD_REQUEST, "invalid_request", "некорректный redirect_uri");
+        return oauth_error(
+            StatusCode::BAD_REQUEST,
+            "invalid_request",
+            "некорректный redirect_uri",
+        );
     };
     {
         let mut pairs = target.query_pairs_mut();
@@ -709,7 +960,11 @@ async fn authenticate_client(
     };
 
     let Ok(db) = state.pool.get().await else {
-        return Err(OAuthFailure(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна"));
+        return Err(OAuthFailure(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        ));
     };
     let row = db
         .query_opt(
@@ -719,7 +974,11 @@ async fn authenticate_client(
         .await
         .map_err(|_| OAuthFailure(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "ошибка проверки клиента"))?;
     let Some(row) = row else {
-        return Err(OAuthFailure(StatusCode::UNAUTHORIZED, "invalid_client", "неизвестный клиент"));
+        return Err(OAuthFailure(
+            StatusCode::UNAUTHORIZED,
+            "invalid_client",
+            "неизвестный клиент",
+        ));
     };
 
     let auth_method: String = row.get(0);
@@ -735,18 +994,22 @@ async fn authenticate_client(
             }
         }
         "client_secret_basic" | "client_secret_post" => {
-            let presented = match auth_method.as_str() {
-                "client_secret_basic" => basic.as_ref().map(|(_, secret)| secret.as_str()).ok_or(OAuthFailure(
-                    StatusCode::UNAUTHORIZED,
-                    "invalid_client",
-                    "требуется HTTP Basic авторизация клиента",
-                ))?,
-                _ => form_client_secret.ok_or(OAuthFailure(
-                    StatusCode::UNAUTHORIZED,
-                    "invalid_client",
-                    "требуется client_secret",
-                ))?,
-            };
+            let presented =
+                match auth_method.as_str() {
+                    "client_secret_basic" => basic
+                        .as_ref()
+                        .map(|(_, secret)| secret.as_str())
+                        .ok_or(OAuthFailure(
+                            StatusCode::UNAUTHORIZED,
+                            "invalid_client",
+                            "требуется HTTP Basic авторизация клиента",
+                        ))?,
+                    _ => form_client_secret.ok_or(OAuthFailure(
+                        StatusCode::UNAUTHORIZED,
+                        "invalid_client",
+                        "требуется client_secret",
+                    ))?,
+                };
             let matches = expected_secret_hash
                 .as_deref()
                 .is_some_and(|expected| constant_time_eq(&hash_token(presented), expected));
@@ -759,7 +1022,11 @@ async fn authenticate_client(
             }
         }
         _ => {
-            return Err(OAuthFailure(StatusCode::UNAUTHORIZED, "invalid_client", "неподдерживаемый клиент"));
+            return Err(OAuthFailure(
+                StatusCode::UNAUTHORIZED,
+                "invalid_client",
+                "неподдерживаемый клиент",
+            ));
         }
     }
 
@@ -768,9 +1035,17 @@ async fn authenticate_client(
 
 async fn token(
     State(state): State<Arc<AppState>>,
+    ClientIp(ip): ClientIp,
     headers: HeaderMap,
     Form(form): Form<TokenForm>,
 ) -> Response {
+    if !check_oauth_rate("token", &ip, 60) {
+        return oauth_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "rate_limit_exceeded",
+            "слишком много запросов",
+        );
+    }
     let client_id = match authenticate_client(
         &state,
         &headers,
@@ -803,7 +1078,11 @@ async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Respon
         );
     };
     let Ok(db) = pool.get().await else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        );
     };
     let code_hash = hash_token(code);
     let row = db
@@ -815,10 +1094,18 @@ async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Respon
         )
         .await;
     let Ok(row) = row else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "ошибка обмена кода");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "ошибка обмена кода",
+        );
     };
     let Some(row) = row else {
-        return oauth_error(StatusCode::BAD_REQUEST, "invalid_grant", "код недействителен или истёк");
+        return oauth_error(
+            StatusCode::BAD_REQUEST,
+            "invalid_grant",
+            "код недействителен или истёк",
+        );
     };
 
     let bound_client: String = row.get(0);
@@ -826,7 +1113,11 @@ async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Respon
     let challenge: String = row.get(2);
     let uri_matches = form.redirect_uri.as_deref() == Some(bound_uri.as_str());
     if bound_client != client_id || !uri_matches || !pkce_matches(verifier, &challenge) {
-        return oauth_error(StatusCode::BAD_REQUEST, "invalid_grant", "проверка кода не пройдена");
+        return oauth_error(
+            StatusCode::BAD_REQUEST,
+            "invalid_grant",
+            "проверка кода не пройдена",
+        );
     }
 
     issue_tokens(pool, client_id).await
@@ -834,10 +1125,18 @@ async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Respon
 
 async fn rotate_refresh_token(pool: &Pool, client_id: &str, form: &TokenForm) -> Response {
     let Some(refresh) = &form.refresh_token else {
-        return oauth_error(StatusCode::BAD_REQUEST, "invalid_request", "требуется refresh_token");
+        return oauth_error(
+            StatusCode::BAD_REQUEST,
+            "invalid_request",
+            "требуется refresh_token",
+        );
     };
     let Ok(db) = pool.get().await else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        );
     };
     let refresh_hash = hash_token(refresh);
     let row = db
@@ -849,10 +1148,18 @@ async fn rotate_refresh_token(pool: &Pool, client_id: &str, form: &TokenForm) ->
         )
         .await;
     let Ok(row) = row else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "ошибка обновления токена");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "ошибка обновления токена",
+        );
     };
     if row.is_none() {
-        return oauth_error(StatusCode::BAD_REQUEST, "invalid_grant", "refresh_token недействителен");
+        return oauth_error(
+            StatusCode::BAD_REQUEST,
+            "invalid_grant",
+            "refresh_token недействителен",
+        );
     }
 
     issue_tokens(pool, client_id).await
@@ -862,10 +1169,18 @@ async fn issue_tokens(pool: &Pool, client_id: &str) -> Response {
     let access = random_token();
     let refresh = random_token();
     let Ok(mut db) = pool.get().await else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        );
     };
     let Ok(tx) = db.transaction().await else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "не удалось начать транзакцию");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "не удалось начать транзакцию",
+        );
     };
 
     for (raw, kind, ttl) in [
@@ -882,11 +1197,19 @@ async fn issue_tokens(pool: &Pool, client_id: &str) -> Response {
             .await
             .is_err()
         {
-            return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "не удалось выдать токены");
+            return oauth_error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "server_error",
+                "не удалось выдать токены",
+            );
         }
     }
     if tx.commit().await.is_err() {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "не удалось сохранить токены");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "не удалось сохранить токены",
+        );
     }
 
     no_store_json(
@@ -908,17 +1231,40 @@ struct RevokeForm {
     token_type_hint: Option<String>,
 }
 
-async fn revoke(State(state): State<Arc<AppState>>, Form(form): Form<RevokeForm>) -> Response {
+async fn revoke(
+    State(state): State<Arc<AppState>>,
+    ClientIp(ip): ClientIp,
+    Form(form): Form<RevokeForm>,
+) -> Response {
+    if !check_oauth_rate("revoke", &ip, 60) {
+        return oauth_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "rate_limit_exceeded",
+            "слишком много запросов",
+        );
+    }
     let Ok(db) = state.pool.get().await else {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "база OAuth недоступна");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "база OAuth недоступна",
+        );
     };
+    prune_expired_oauth(&db).await;
     let hash = hash_token(&form.token);
     if db
-        .execute("DELETE FROM mcp_oauth_tokens WHERE token_hash = $1", &[&hash])
+        .execute(
+            "DELETE FROM mcp_oauth_tokens WHERE token_hash = $1",
+            &[&hash],
+        )
         .await
         .is_err()
     {
-        return oauth_error(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "не удалось отозвать токен");
+        return oauth_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "server_error",
+            "не удалось отозвать токен",
+        );
     }
     no_store_json(StatusCode::OK, json!({}))
 }

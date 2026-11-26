@@ -62,7 +62,6 @@ ALTER TABLE verbs ADD COLUMN IF NOT EXISTS da_color TEXT;
 ALTER TABLE verbs ADD COLUMN IF NOT EXISTS n_color TEXT;
 ALTER TABLE verbs ADD COLUMN IF NOT EXISTS level TEXT NOT NULL DEFAULT ''";
 
-
 // Таблицы словаря, которые можно менять через MCP: имя, колонка-ключ, редактируемые колонки и те, что могут быть пустыми.
 pub struct Table {
     pub name: &'static str,
@@ -87,7 +86,20 @@ pub const TABLES: &[Table] = &[
     Table {
         name: "verbs",
         key: "id",
-        columns: &["ma", "da", "n", "translation", "ru", "tr", "highlight", "picture", "ma_color", "da_color", "n_color", "level"],
+        columns: &[
+            "ma",
+            "da",
+            "n",
+            "translation",
+            "ru",
+            "tr",
+            "highlight",
+            "picture",
+            "ma_color",
+            "da_color",
+            "n_color",
+            "level",
+        ],
         nullable: &["picture", "ma_color", "da_color", "n_color"],
     },
     Table {
@@ -117,8 +129,15 @@ mod tests {
     #[test]
     fn turkish_is_editable_and_required_when_supplied_for_every_dictionary_table() {
         for table in TABLES {
-            assert!(table.columns.contains(&"tr"), "нет турецкого поля в {}", table.name);
-            assert!(!table.nullable.contains(&"tr"), "турецкое поле не принимает NULL");
+            assert!(
+                table.columns.contains(&"tr"),
+                "нет турецкого поля в {}",
+                table.name
+            );
+            assert!(
+                !table.nullable.contains(&"tr"),
+                "турецкое поле не принимает NULL"
+            );
         }
     }
 
@@ -131,7 +150,12 @@ mod tests {
                 "таблицы {} нет в схеме",
                 table.name
             );
-            for column in table.columns.iter().copied().chain(std::iter::once(table.key)) {
+            for column in table
+                .columns
+                .iter()
+                .copied()
+                .chain(std::iter::once(table.key))
+            {
                 let defined = CREATE_DICTIONARY.contains(&format!("    {column} "))
                     || CREATE_DICTIONARY.contains(&format!("EXISTS {column} "));
                 assert!(defined, "колонки {}.{column} нет в схеме", table.name);

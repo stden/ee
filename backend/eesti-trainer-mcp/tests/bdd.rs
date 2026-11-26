@@ -73,11 +73,20 @@ fn mcp_url(path: &str) -> String {
     format!("{MCP_PUBLIC_URL}{path}")
 }
 
-fn store_response(world: &mut McpWorld, status: u16, headers: &reqwest::header::HeaderMap, text: String) {
+fn store_response(
+    world: &mut McpWorld,
+    status: u16,
+    headers: &reqwest::header::HeaderMap,
+    text: String,
+) {
     world.status = status;
     world.headers = headers
         .iter()
-        .filter_map(|(k, v)| v.to_str().ok().map(|s| (k.as_str().to_ascii_lowercase(), s.to_string())))
+        .filter_map(|(k, v)| {
+            v.to_str()
+                .ok()
+                .map(|s| (k.as_str().to_ascii_lowercase(), s.to_string()))
+        })
         .collect();
     world.body_text = text.clone();
     world.body_json = serde_json::from_str(&text).unwrap_or(Value::Null);
@@ -97,7 +106,12 @@ fn parse_mcp_payload(text: &str) -> Value {
     serde_json::from_str(text).unwrap_or(Value::Null)
 }
 
-async fn post_mcp(world: &mut McpWorld, token: Option<&str>, session: Option<&str>, payload: Value) -> Value {
+async fn post_mcp(
+    world: &mut McpWorld,
+    token: Option<&str>,
+    session: Option<&str>,
+    payload: Value,
+) -> Value {
     let client = no_redirect_client();
     let mut req = client
         .post(mcp_url("/mcp"))
@@ -136,7 +150,10 @@ async fn open_session_with(world: &mut McpWorld, token: &str) {
     )
     .await;
     assert_eq!(world.status, 200, "initialize failed: {}", world.body_text);
-    assert!(init.get("result").is_some(), "initialize JSON-RPC result missing: {init}");
+    assert!(
+        init.get("result").is_some(),
+        "initialize JSON-RPC result missing: {init}"
+    );
     let sid = world.headers.get("mcp-session-id").cloned();
     if let Some(ref s) = sid {
         post_mcp(
@@ -146,7 +163,11 @@ async fn open_session_with(world: &mut McpWorld, token: &str) {
             json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }),
         )
         .await;
-        assert!(matches!(world.status, 200 | 202 | 204), "notifications/initialized status {}", world.status);
+        assert!(
+            matches!(world.status, 200 | 202 | 204),
+            "notifications/initialized status {}",
+            world.status
+        );
     }
     world.session_id = sid;
     world.session_token = token.to_string();
@@ -168,7 +189,11 @@ async fn call_tool(world: &mut McpWorld, name: &str, arguments: Value) {
         }),
     )
     .await;
-    assert_eq!(world.status, 200, "tools/call {name} HTTP {}: {}", world.status, world.body_text);
+    assert_eq!(
+        world.status, 200,
+        "tools/call {name} HTTP {}: {}",
+        world.status, world.body_text
+    );
     if let Some(err) = rpc.get("error") {
         world.tool_error = Some(err.clone());
         world.tool_json = Value::Null;
@@ -187,7 +212,11 @@ async fn call_tool(world: &mut McpWorld, name: &str, arguments: Value) {
 
 #[when(regex = r#"^я отправляю GET на MCP "([^"]+)"$"#)]
 async fn get_mcp(world: &mut McpWorld, path: String) {
-    let resp = no_redirect_client().get(mcp_url(&path)).send().await.expect("GET на MCP");
+    let resp = no_redirect_client()
+        .get(mcp_url(&path))
+        .send()
+        .await
+        .expect("GET на MCP");
     let status = resp.status().as_u16();
     let headers = resp.headers().clone();
     let text = resp.text().await.expect("тело ответа");
@@ -222,7 +251,11 @@ async fn mcp_json_fields(world: &mut McpWorld, list: String) {
             Value::Object(map) => !map.is_empty(),
             _ => false,
         };
-        assert!(ok, "поле {field} отсутствует или пустое в {}", world.body_json);
+        assert!(
+            ok,
+            "поле {field} отсутствует или пустое в {}",
+            world.body_json
+        );
     }
 }
 
@@ -231,7 +264,11 @@ async fn pkce_supported(world: &mut McpWorld, method: String) {
     let methods = world.body_json["code_challenge_methods_supported"]
         .as_array()
         .expect("массив code_challenge_methods_supported");
-    assert!(methods.iter().any(|item| item == &json!(method)), "PKCE: {}", world.body_json);
+    assert!(
+        methods.iter().any(|item| item == &json!(method)),
+        "PKCE: {}",
+        world.body_json
+    );
 }
 
 #[then(regex = r#"^заголовок "([^"]+)" содержит "([^"]+)" и "([^"]+)"$"#)]
@@ -240,7 +277,10 @@ async fn header_contains_two(world: &mut McpWorld, name: String, first: String, 
         .headers
         .get(&name.to_ascii_lowercase())
         .unwrap_or_else(|| panic!("заголовок {name} отсутствует: {:?}", world.headers));
-    assert!(value.contains(&first) && value.contains(&second), "{name}: {value}");
+    assert!(
+        value.contains(&first) && value.contains(&second),
+        "{name}: {value}"
+    );
 }
 
 #[given("зарегистрирован публичный OAuth-клиент")]
@@ -266,7 +306,11 @@ async fn register_public_client(world: &mut McpWorld) {
     let headers = resp.headers().clone();
     let text = resp.text().await.expect("тело /register");
     store_response(world, status, &headers, text);
-    assert_eq!(world.status, 201, "ожидался 201 от /register: {}", world.body_text);
+    assert_eq!(
+        world.status, 201,
+        "ожидался 201 от /register: {}",
+        world.body_text
+    );
     world.client_id = world.body_json["client_id"]
         .as_str()
         .expect("client_id в /register")
@@ -320,7 +364,11 @@ async fn request_authorize_page(world: &mut McpWorld) {
 
 #[when(regex = r#"^клиент отправляет форму "/authorize" с (неверным|верным) ключом(?: и PKCE)?$"#)]
 async fn submit_authorize(world: &mut McpWorld, validity: String) {
-    let token = if validity == "верным" { MCP_TOKEN } else { "wrong-token" };
+    let token = if validity == "верным" {
+        MCP_TOKEN
+    } else {
+        "wrong-token"
+    };
     let cid = world.client_id.clone();
     let cc = world.code_challenge.clone();
     let st = world.state_param.clone();
@@ -345,7 +393,10 @@ async fn redirect_has_code_and_state(world: &mut McpWorld) {
     let loc = world.headers.get("location").expect("заголовок location");
     let parsed = Url::parse(loc).expect("корректный Location URL");
     let pairs: HashMap<String, String> = parsed.query_pairs().into_owned().collect();
-    assert_eq!(pairs.get("state").map(String::as_str), Some(world.state_param.as_str()));
+    assert_eq!(
+        pairs.get("state").map(String::as_str),
+        Some(world.state_param.as_str())
+    );
     world.auth_code = pairs.get("code").cloned().expect("code в redirect");
     assert!(!world.auth_code.is_empty());
 }
@@ -380,13 +431,24 @@ async fn replay_auth_code(world: &mut McpWorld) {
 
 #[then(regex = r#"^ошибка OAuth равна "([^"]+)"$"#)]
 async fn oauth_error_is(world: &mut McpWorld, code: String) {
-    assert_eq!(world.body_json["error"], json!(code), "тело: {}", world.body_text);
+    assert_eq!(
+        world.body_json["error"],
+        json!(code),
+        "тело: {}",
+        world.body_text
+    );
 }
 
 #[then("выданы access_token и refresh_token")]
 async fn tokens_issued(world: &mut McpWorld) {
-    world.access_token = world.body_json["access_token"].as_str().expect("access_token").to_string();
-    world.refresh_token = world.body_json["refresh_token"].as_str().expect("refresh_token").to_string();
+    world.access_token = world.body_json["access_token"]
+        .as_str()
+        .expect("access_token")
+        .to_string();
+    world.refresh_token = world.body_json["refresh_token"]
+        .as_str()
+        .expect("refresh_token")
+        .to_string();
     assert!(!world.access_token.is_empty());
     assert!(!world.refresh_token.is_empty());
 }
@@ -417,7 +479,11 @@ async fn open_oauth_session_and_list_tools(world: &mut McpWorld) {
 async fn mcp_tools_list_contains(world: &mut McpWorld, expected_csv: String) {
     for raw in expected_csv.split(',') {
         let name = raw.trim();
-        assert!(world.tool_names.iter().any(|t| t == name), "нет инструмента {name}: {:?}", world.tool_names);
+        assert!(
+            world.tool_names.iter().any(|t| t == name),
+            "нет инструмента {name}: {:?}",
+            world.tool_names
+        );
     }
 }
 
@@ -440,8 +506,14 @@ async fn refresh_oauth_token(world: &mut McpWorld) {
 
 #[then("выдана новая пара токенов")]
 async fn new_token_pair_issued(world: &mut McpWorld) {
-    let new_access = world.body_json["access_token"].as_str().expect("access_token").to_string();
-    let new_refresh = world.body_json["refresh_token"].as_str().expect("refresh_token").to_string();
+    let new_access = world.body_json["access_token"]
+        .as_str()
+        .expect("access_token")
+        .to_string();
+    let new_refresh = world.body_json["refresh_token"]
+        .as_str()
+        .expect("refresh_token")
+        .to_string();
     assert_ne!(new_access, world.access_token);
     assert_ne!(new_refresh, world.prev_refresh_token);
     world.access_token = new_access;
@@ -497,9 +569,23 @@ async fn call_tool_no_args(world: &mut McpWorld, tool_name: String) {
 
 #[then("JSON-результат инструмента имеет ok = true и пустой список problems")]
 async fn tool_ok_and_no_problems(world: &mut McpWorld) {
-    assert!(world.tool_error.is_none(), "ошибка инструмента: {:?}", world.tool_error);
-    assert_eq!(world.tool_json["ok"], json!(true), "результат: {}", world.tool_json);
-    assert_eq!(world.tool_json["problems"], json!([]), "problems: {}", world.tool_json);
+    assert!(
+        world.tool_error.is_none(),
+        "ошибка инструмента: {:?}",
+        world.tool_error
+    );
+    assert_eq!(
+        world.tool_json["ok"],
+        json!(true),
+        "результат: {}",
+        world.tool_json
+    );
+    assert_eq!(
+        world.tool_json["problems"],
+        json!([]),
+        "problems: {}",
+        world.tool_json
+    );
 }
 
 #[then(regex = r"^инструмент вернул не меньше (\d+) глаголов$")]
@@ -572,9 +658,17 @@ async fn update_verb_via_mcp(world: &mut McpWorld, id: i64, field: String, value
 #[then(regex = r"^вызов MCP-инструмента завершился (ошибкой|успешно)$")]
 async fn tool_call_outcome(world: &mut McpWorld, outcome: String) {
     if outcome == "ошибкой" {
-        assert!(world.tool_error.is_some(), "ожидалась ошибка, получено: {}", world.tool_json);
+        assert!(
+            world.tool_error.is_some(),
+            "ожидалась ошибка, получено: {}",
+            world.tool_json
+        );
     } else {
-        assert!(world.tool_error.is_none(), "неожиданная ошибка: {:?}", world.tool_error);
+        assert!(
+            world.tool_error.is_none(),
+            "неожиданная ошибка: {:?}",
+            world.tool_error
+        );
     }
 }
 
@@ -582,11 +676,17 @@ async fn tool_call_outcome(world: &mut McpWorld, outcome: String) {
 async fn got_b1_prompt(world: &mut McpWorld, fields: String, forbidden: String) {
     assert!(world.tool_error.is_none(), "ошибка: {:?}", world.tool_error);
     world.challenge_id = Some(world.tool_json["id"].as_i64().expect("id задания B1"));
-    assert!(world.tool_json.get(&forbidden).is_none(), "поле {forbidden} не должно выдаваться: {}", world.tool_json);
+    assert!(
+        world.tool_json.get(&forbidden).is_none(),
+        "поле {forbidden} не должно выдаваться: {}",
+        world.tool_json
+    );
     for raw in fields.split(',') {
         let field = raw.trim();
         assert!(
-            world.tool_json[field].as_str().is_some_and(|s| !s.trim().is_empty()),
+            world.tool_json[field]
+                .as_str()
+                .is_some_and(|s| !s.trim().is_empty()),
             "пустое поле {field}: {}",
             world.tool_json
         );
@@ -596,13 +696,23 @@ async fn got_b1_prompt(world: &mut McpWorld, fields: String, forbidden: String) 
 #[when(regex = r#"^я проверяю задание B1 через MCP неверным ответом "([^"]+)"$"#)]
 async fn check_b1_wrong(world: &mut McpWorld, answer: String) {
     let id = world.challenge_id.expect("id из vocabulary_next");
-    call_tool(world, "vocabulary_check", json!({ "id": id, "answer": answer })).await;
+    call_tool(
+        world,
+        "vocabulary_check",
+        json!({ "id": id, "answer": answer }),
+    )
+    .await;
 }
 
 #[then("проверка B1 вернула correct = false и правильное слово")]
 async fn verify_b1_wrong_result(world: &mut McpWorld) {
     assert!(world.tool_error.is_none(), "ошибка: {:?}", world.tool_error);
-    assert_eq!(world.tool_json["correct"], json!(false), "результат: {}", world.tool_json);
+    assert_eq!(
+        world.tool_json["correct"],
+        json!(false),
+        "результат: {}",
+        world.tool_json
+    );
     let word = world.tool_json["word"].as_str().expect("word в ответе");
     assert!(!word.trim().is_empty());
     world.checked_word = word.to_string();
@@ -623,8 +733,16 @@ async fn mcp_answers_contains_wrong(world: &mut McpWorld, answer: String) {
         .as_array()
         .expect("массив ответов")
         .iter()
-        .any(|row| row["word"] == expected_word && row["answer"] == answer && row["correct"] == json!(false));
-    assert!(found, "нет записи ({expected_word}, {answer}, false) в {}", world.tool_json);
+        .any(|row| {
+            row["word"] == expected_word
+                && row["answer"] == answer
+                && row["correct"] == json!(false)
+        });
+    assert!(
+        found,
+        "нет записи ({expected_word}, {answer}, false) в {}",
+        world.tool_json
+    );
 }
 
 // ---------- Встроенный API-мост к тестовой базе для автономного запуска MCP ----------
@@ -682,11 +800,17 @@ async fn api_verbs(State(pool): State<Pool>) -> impl IntoResponse {
 async fn api_vocabulary(State(pool): State<Pool>) -> impl IntoResponse {
     let client = pool.get().await.expect("db");
     let themes = client
-        .query("SELECT id, theme, ru, translation, tr FROM b1_themes ORDER BY id", &[])
+        .query(
+            "SELECT id, theme, ru, translation, tr FROM b1_themes ORDER BY id",
+            &[],
+        )
         .await
         .expect("SELECT b1_themes");
     let words = client
-        .query("SELECT theme_id, word, translation, ru, tr FROM b1_words ORDER BY id", &[])
+        .query(
+            "SELECT theme_id, word, translation, ru, tr FROM b1_words ORDER BY id",
+            &[],
+        )
         .await
         .expect("SELECT b1_words");
     let mut by_theme: HashMap<i32, Vec<Value>> = HashMap::new();
@@ -742,7 +866,10 @@ async fn api_progress(State(pool): State<Pool>) -> impl IntoResponse {
     Json(Value::Array(out))
 }
 
-async fn api_record_progress(State(pool): State<Pool>, Json(body): Json<ProgressBody>) -> impl IntoResponse {
+async fn api_record_progress(
+    State(pool): State<Pool>,
+    Json(body): Json<ProgressBody>,
+) -> impl IntoResponse {
     let word = body.word.trim().to_lowercase();
     if word.is_empty() {
         return (StatusCode::BAD_REQUEST, "word is empty").into_response();
@@ -817,7 +944,8 @@ fn build_pool(db_url: &str) -> Pool {
     cfg.manager = Some(ManagerConfig {
         recycling_method: RecyclingMethod::Fast,
     });
-    cfg.create_pool(Some(Runtime::Tokio1), NoTls).expect("пул БД для MCP BDD")
+    cfg.create_pool(Some(Runtime::Tokio1), NoTls)
+        .expect("пул БД для MCP BDD")
 }
 
 async fn ensure_progress_tables(pool: &Pool) {
@@ -910,7 +1038,11 @@ async fn main() {
         return;
     };
     assert!(
-        db_url.rsplit('/').next().unwrap_or_default().ends_with("_test"),
+        db_url
+            .rsplit('/')
+            .next()
+            .unwrap_or_default()
+            .ends_with("_test"),
         "тестовая база должна оканчиваться на _test, чтобы не трогать рабочую"
     );
 
@@ -929,7 +1061,9 @@ async fn main() {
         .with_state(pool.clone());
     let listener = TcpListener::bind(API_BIND).await.expect("bind API bridge");
     let api_task = tokio::spawn(async move {
-        axum::serve(listener, api_router).await.expect("serve API bridge");
+        axum::serve(listener, api_router)
+            .await
+            .expect("serve API bridge");
     });
 
     let mcp_server = ChildGuard(

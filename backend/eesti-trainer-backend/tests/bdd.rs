@@ -34,7 +34,12 @@ async fn get(world: &mut Api, path: &str) {
 }
 
 async fn post_progress(world: &mut Api, payload: Value) {
-    let response = reqwest::Client::new().post(url("/progress")).json(&payload).send().await.expect("POST к бэкенду");
+    let response = reqwest::Client::new()
+        .post(url("/progress"))
+        .json(&payload)
+        .send()
+        .await
+        .expect("POST к бэкенду");
     world.status = response.status().as_u16();
     world.body = response.json().await.unwrap_or(Value::Null);
 }
@@ -44,11 +49,15 @@ fn items(world: &Api) -> &Vec<Value> {
 }
 
 fn fields(list: &str) -> Vec<String> {
-    list.split(',').map(|field| field.trim().to_string()).collect()
+    list.split(',')
+        .map(|field| field.trim().to_string())
+        .collect()
 }
 
 fn filled(item: &Value, field: &str) -> bool {
-    item[field].as_str().is_some_and(|text| !text.trim().is_empty())
+    item[field]
+        .as_str()
+        .is_some_and(|text| !text.trim().is_empty())
 }
 
 #[when(regex = r"^я запрашиваю GET (\S+)$")]
@@ -63,7 +72,11 @@ async fn status_is(world: &mut Api, status: u16) {
 
 #[then(regex = r"^в списке не меньше (\d+) запис(?:ей|и|ь)$")]
 async fn at_least(world: &mut Api, count: usize) {
-    assert!(items(world).len() >= count, "записей: {}", items(world).len());
+    assert!(
+        items(world).len() >= count,
+        "записей: {}",
+        items(world).len()
+    );
 }
 
 #[then(regex = r"^в списке ровно (\d+) запис(?:ей|и|ь)$")]
@@ -96,7 +109,12 @@ async fn themes_count(world: &mut Api, count: usize) {
 async fn theme_words(world: &mut Api, count: usize, list: String) {
     for theme in world.body["themes"].as_array().expect("themes") {
         let words = theme["words"].as_array().expect("words");
-        assert!(words.len() >= count, "тема {}: {} слов", theme["theme"], words.len());
+        assert!(
+            words.len() >= count,
+            "тема {}: {} слов",
+            theme["theme"],
+            words.len()
+        );
         for word in words {
             for field in fields(&list) {
                 assert!(filled(word, &field), "поле {field} пустое в {word}");
@@ -107,7 +125,11 @@ async fn theme_words(world: &mut Api, count: usize, list: String) {
 
 #[given("новое слово")]
 async fn fresh_word(world: &mut Api) {
-    world.word = format!("bdd-{}-{}", std::process::id(), WORD_COUNTER.fetch_add(1, Ordering::Relaxed));
+    world.word = format!(
+        "bdd-{}-{}",
+        std::process::id(),
+        WORD_COUNTER.fetch_add(1, Ordering::Relaxed)
+    );
 }
 
 #[when(regex = r#"^я отвечаю (верно|неверно) и пишу "(.*)"$"#)]
@@ -118,17 +140,31 @@ async fn answer(world: &mut Api, verdict: String, typed: String) {
 
 #[when("я отправляю ответ без слова")]
 async fn answer_without_word(world: &mut Api) {
-    post_progress(world, json!({ "word": "  ", "correct": true, "answer": "" })).await;
+    post_progress(
+        world,
+        json!({ "word": "  ", "correct": true, "answer": "" }),
+    )
+    .await;
 }
 
 #[then(regex = r"^счётчик верных равен (\d+)$")]
 async fn correct_count(world: &mut Api, count: i64) {
-    assert_eq!(world.body["correct_count"], json!(count), "тело: {}", world.body);
+    assert_eq!(
+        world.body["correct_count"],
+        json!(count),
+        "тело: {}",
+        world.body
+    );
 }
 
 #[then(regex = r"^счётчик неверных равен (\d+)$")]
 async fn wrong_count(world: &mut Api, count: i64) {
-    assert_eq!(world.body["wrong_count"], json!(count), "тело: {}", world.body);
+    assert_eq!(
+        world.body["wrong_count"],
+        json!(count),
+        "тело: {}",
+        world.body
+    );
 }
 
 #[then(regex = r"^серия равна (\d+)$")]
@@ -138,14 +174,22 @@ async fn streak(world: &mut Api, count: i64) {
 
 #[then(regex = r"^время последнего верного ответа (заполнено|пусто)$")]
 async fn last_correct(world: &mut Api, state: String) {
-    assert_eq!(world.body["last_correct_at"].is_string(), state == "заполнено", "тело: {}", world.body);
+    assert_eq!(
+        world.body["last_correct_at"].is_string(),
+        state == "заполнено",
+        "тело: {}",
+        world.body
+    );
 }
 
 #[then("в прогрессе есть это слово")]
 async fn in_progress(world: &mut Api) {
     let word = world.word.clone();
     get(world, "/progress").await;
-    assert!(items(world).iter().any(|row| row["word"] == word), "нет слова {word}");
+    assert!(
+        items(world).iter().any(|row| row["word"] == word),
+        "нет слова {word}"
+    );
 }
 
 #[when("я запрашиваю журнал этого слова")]
@@ -162,14 +206,22 @@ async fn log_count(world: &mut Api, count: usize) {
 #[then(regex = r#"^(первая|последняя) запись журнала: написано "(.*)", (верно|неверно)$"#)]
 async fn log_entry(world: &mut Api, which: String, typed: String, verdict: String) {
     let rows = items(world);
-    let row = if which == "первая" { rows.first() } else { rows.last() }.expect("журнал пуст");
+    let row = if which == "первая" {
+        rows.first()
+    } else {
+        rows.last()
+    }
+    .expect("журнал пуст");
     assert_eq!(row["answer"], json!(typed), "запись: {row}");
     assert_eq!(row["correct"], json!(verdict == "верно"), "запись: {row}");
 }
 
 #[then(regex = r#"^в списке ровно (\d+) глаголов уровня "(A1|A2|B1)"$"#)]
 async fn count_by_level(world: &mut Api, count: usize, level: String) {
-    let actual = items(world).iter().filter(|item| item["level"] == level).count();
+    let actual = items(world)
+        .iter()
+        .filter(|item| item["level"] == level)
+        .count();
     assert_eq!(actual, count, "глаголов уровня {level}: {actual}");
 }
 
@@ -208,14 +260,20 @@ async fn valid_form_colors(world: &mut Api) {
             match &item[field] {
                 Value::Null => {}
                 Value::String(color) => {
-                    assert!(allowed.contains(&color.as_str()), "неизвестный цвет {color} в {item}");
+                    assert!(
+                        allowed.contains(&color.as_str()),
+                        "неизвестный цвет {color} в {item}"
+                    );
                     has_colored = true;
                 }
                 other => panic!("некорректный тип {field}: {other}"),
             }
         }
     }
-    assert!(has_colored, "должен быть хотя бы один глагол с подсветкой форм");
+    assert!(
+        has_colored,
+        "должен быть хотя бы один глагол с подсветкой форм"
+    );
 }
 
 #[when(regex = r"^я запрашиваю журнал этого слова с лимитом (\d+)$")]
@@ -229,7 +287,8 @@ fn test_database_url() -> Option<String> {
         return Some(url);
     }
     let url = std::env::var("EESTI_DATABASE_URL").ok()?;
-    url.strip_suffix("/eesti_trainer").map(|base| format!("{base}/eesti_trainer_test"))
+    url.strip_suffix("/eesti_trainer")
+        .map(|base| format!("{base}/eesti_trainer_test"))
 }
 
 async fn wait_for_health() {
@@ -265,7 +324,10 @@ async fn reset_database(db_url: &str) {
         .await
         .expect("подключение к тестовой базе");
     tokio::spawn(connection);
-    client.batch_execute("TRUNCATE word_progress, answers").await.expect("очистка тестовой базы");
+    client
+        .batch_execute("TRUNCATE word_progress, answers")
+        .await
+        .expect("очистка тестовой базы");
 }
 
 struct Server(Child);
@@ -283,7 +345,10 @@ async fn main() {
         eprintln!("EESTI_TEST_DATABASE_URL не задан, BDD-тесты пропущены");
         return;
     };
-    assert!(db_url.ends_with("_test"), "тестовая база должна оканчиваться на _test, чтобы не трогать рабочую");
+    assert!(
+        db_url.ends_with("_test"),
+        "тестовая база должна оканчиваться на _test, чтобы не трогать рабочую"
+    );
     let _db_lock = acquire_advisory_lock(&db_url).await;
     let server = Server(
         Command::new(env!("CARGO_BIN_EXE_eesti-trainer-backend"))
@@ -296,7 +361,11 @@ async fn main() {
     );
     wait_for_health().await;
     reset_database(&db_url).await;
-    let failed = Api::cucumber().fail_on_skipped().run(FEATURES).await.execution_has_failed();
+    let failed = Api::cucumber()
+        .fail_on_skipped()
+        .run(FEATURES)
+        .await
+        .execution_has_failed();
     drop(server);
     if failed {
         std::process::exit(1);

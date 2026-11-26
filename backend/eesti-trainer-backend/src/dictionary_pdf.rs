@@ -10,12 +10,24 @@ use actix_web::{
 use deadpool_postgres::Pool;
 use serde::Deserialize;
 use std::{error::Error, io, process::Stdio, time::Duration};
-use tokio::{fs, process::Command, sync::Semaphore, time::timeout};
+use tokio::{
+    fs,
+    process::Command,
+    sync::{Mutex, RwLock, Semaphore},
+    time::timeout,
+};
 
 const TEMPLATE: &str = include_str!("../data/dictionary.typ");
 const DATABASE_TIMEOUT: Duration = Duration::from_secs(5);
 const RENDER_TIMEOUT: Duration = Duration::from_secs(20);
 static RENDER_SLOTS: Semaphore = Semaphore::const_new(2);
+static BUILD_LOCK: Mutex<()> = Mutex::const_new(());
+static PDF_CACHE: RwLock<Option<CachedPdf>> = RwLock::const_new(None);
+
+struct CachedPdf {
+    snapshot: String,
+    pdf: Vec<u8>,
+}
 
 #[derive(Deserialize)]
 pub(crate) struct Download {
@@ -88,20 +100,55 @@ fn pdf_error(status: StatusCode, message: &'static str) -> HttpResponse {
         .body(message)
 }
 
+fn pdf_response(pdf: Vec<u8>, download: bool) -> HttpResponse {
+    let disposition = if download {
+        "attachment; filename=\"eesti-sonastik.pdf\""
+    } else {
+        "inline; filename=\"eesti-sonastik.pdf\""
+    };
+    HttpResponse::Ok()
+        .insert_header((header::CACHE_CONTROL, "no-store"))
+        .insert_header((header::CONTENT_DISPOSITION, disposition))
+        .content_type("application/pdf")
+        .body(pdf)
+}
+
 #[get("/dictionary.pdf")]
 pub(crate) async fn get_dictionary_pdf(
     pool: web::Data<Pool>,
     query: web::Query<Download>,
 ) -> HttpResponse {
+    let Ok(Ok(snapshot)) = timeout(DATABASE_TIMEOUT, dictionary_snapshot(&pool)).await else {
+        return pdf_error(StatusCode::SERVICE_UNAVAILABLE, "Dictionary is unavailable");
+    };
+    let download = query.download.as_deref() == Some("1");
+    if let Some(pdf) = PDF_CACHE
+        .read()
+        .await
+        .as_ref()
+        .filter(|cached| cached.snapshot == snapshot)
+        .map(|cached| cached.pdf.clone())
+    {
+        return pdf_response(pdf, download);
+    }
+
     let Ok(_slot) = RENDER_SLOTS.try_acquire() else {
         return HttpResponse::ServiceUnavailable()
             .insert_header((header::CACHE_CONTROL, "no-store"))
             .insert_header((header::RETRY_AFTER, "5"))
             .body("PDF generation is busy");
     };
-    let Ok(Ok(snapshot)) = timeout(DATABASE_TIMEOUT, dictionary_snapshot(&pool)).await else {
-        return pdf_error(StatusCode::SERVICE_UNAVAILABLE, "Dictionary is unavailable");
-    };
+    let _build = BUILD_LOCK.lock().await;
+    if let Some(pdf) = PDF_CACHE
+        .read()
+        .await
+        .as_ref()
+        .filter(|cached| cached.snapshot == snapshot)
+        .map(|cached| cached.pdf.clone())
+    {
+        return pdf_response(pdf, download);
+    }
+
     let pdf = match render_pdf(&snapshot).await {
         Ok(pdf) => pdf,
         Err(error) if error.kind() == io::ErrorKind::TimedOut => {
@@ -112,15 +159,10 @@ pub(crate) async fn get_dictionary_pdf(
             return pdf_error(StatusCode::INTERNAL_SERVER_ERROR, "PDF generation failed");
         }
     };
+    *PDF_CACHE.write().await = Some(CachedPdf {
+        snapshot,
+        pdf: pdf.clone(),
+    });
 
-    let disposition = if query.download.as_deref() == Some("1") {
-        "attachment; filename=\"eesti-sonastik.pdf\""
-    } else {
-        "inline; filename=\"eesti-sonastik.pdf\""
-    };
-    HttpResponse::Ok()
-        .insert_header((header::CACHE_CONTROL, "no-store"))
-        .insert_header((header::CONTENT_DISPOSITION, disposition))
-        .content_type("application/pdf")
-        .body(pdf)
+    pdf_response(pdf, download)
 }
