@@ -32,9 +32,10 @@ describe('смысловые рисунки словаря', () => {
   it('покрывает исходные упражнения, все MA/DA/N и оба числа чередования', () => {
     const source = readFileSync(resolve(root, 'backend/eesti-trainer-backend/src/main.rs'), 'utf8');
     const block = (name: string) => source.split(`const ${name}:`)[1].split('\n];')[0];
-    const exercises = [...block('EXERCISES').matchAll(/^\s*\(\d+, "([^"]+)", "([^"]+)"/gm)];
-    const verbs = [...block('VERBS').matchAll(/^\s*\(\d+, "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)"/gm)];
-    const pairs = [...block('GRADATION').matchAll(/^\s*\(\d+, [^,]+, "([^"]+)", "([^"]+)", "([^"]+)"/gm)];
+    // rustfmt разносит поля кортежа по строкам, поэтому между полями допускаем пробелы и переносы.
+    const exercises = [...block('EXERCISES').matchAll(/\(\s*\d+,\s*"([^"]+)",\s*"([^"]+)"/g)];
+    const verbs = [...block('VERBS').matchAll(/\(\s*\d+,\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)"/g)];
+    const pairs = [...block('GRADATION').matchAll(/\(\s*\d+,\s*[^,\s]+,\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)"/g)];
     expect(exercises.length).toBeGreaterThan(0);
     expect(verbs.length).toBeGreaterThan(0);
     expect(pairs.length).toBeGreaterThan(0);
