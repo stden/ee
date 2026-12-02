@@ -1,0 +1,89 @@
+[tools]
+node = "26"
+rust = "1.100.0"
+
+[env]
+EESTI_BUILD_DIR = "{{ env.EESTI_BUILD_DIR | default(value=env.HOME ~ '/.cache/eesti-trainer/build') }}"
+
+[tasks.build]
+depends = ["frontend:build", "backend:release"]
+
+[tasks.check]
+run = "git diff --check"
+
+[tasks."frontend:build"]
+run = '''
+source_dir="$(pwd -P)"
+primary_source_dir="$(realpath -m -- "$(git rev-parse --path-format=absolute --git-common-dir)/../frontend")"
+output_dir="$(realpath -m -- "$EESTI_BUILD_DIR/frontend")"
+for protected_dir in "$source_dir" "$primary_source_dir"; do
+  case "${output_dir%/}/" in
+    "$protected_dir/"*) printf 'Build output must be outside the frontend source directory: %s\n' "$protected_dir" >&2; exit 1 ;;
+  esac
+  case "$protected_dir/" in
+    "${output_dir%/}/"*) printf 'Build output must not contain the frontend source directory: %s\n' "$protected_dir" >&2; exit 1 ;;
+  esac
+done
+npm run build -- --outDir "$output_dir" --emptyOutDir
+'''
+dir = "frontend"
+
+[tasks."frontend:test"]
+run = "npm run test"
+dir = "frontend"
+
+[tasks."frontend:dev"]
+run = "npm run dev"
+dir = "frontend"
+
+[tasks."backend:check"]
+run = "cargo check"
+dir = "backend"
+
+[tasks."backend:test"]
+run = "cargo test"
+dir = "backend"
+
+[tasks."backend:build"]
+run = "cargo build"
+dir = "backend"
+
+[tasks."backend:release"]
+run = 'RUSTC_WRAPPER= cargo build --release --locked --workspace --target-dir "$EESTI_BUILD_DIR/cargo"'
+dir = "backend"
+
+[tasks."backend:core:check"]
+run = "cargo check"
+dir = "backend/core"
+
+[tasks."backend:core:test"]
+run = "cargo test"
+dir = "backend/core"
+
+[tasks."backend:core:build"]
+run = "cargo build"
+dir = "backend/core"
+
+[tasks."backend:eesti-trainer-backend:check"]
+run = "cargo check"
+dir = "backend/eesti-trainer-backend"
+
+[tasks."backend:eesti-trainer-backend:test"]
+run = "cargo test"
+dir = "backend/eesti-trainer-backend"
+
+[tasks."backend:eesti-trainer-backend:build"]
+run = "cargo build"
+dir = "backend/eesti-trainer-backend"
+
+[tasks."backend:eesti-trainer-mcp:check"]
+run = "cargo check"
+dir = "backend/eesti-trainer-mcp"
+
+[tasks."backend:eesti-trainer-mcp:test"]
+run = "cargo test"
+dir = "backend/eesti-trainer-mcp"
+
+[tasks."backend:eesti-trainer-mcp:build"]
+run = "cargo build"
+dir = "backend/eesti-trainer-mcp"
