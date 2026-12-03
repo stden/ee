@@ -36,6 +36,7 @@ async fn get(world: &mut Api, path: &str) {
 async fn post_progress(world: &mut Api, payload: Value) {
     let response = reqwest::Client::new()
         .post(url("/progress"))
+        .header(reqwest::header::ORIGIN, "https://ee.hara.center")
         .json(&payload)
         .send()
         .await
