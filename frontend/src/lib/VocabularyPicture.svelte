@@ -8,7 +8,7 @@
     size = 48,
   }: { word: string; hint?: string; picture?: string | null; size?: number } = $props();
 
-  const sprite = `${import.meta.env.BASE_URL}word-illustrations.svg`;
+  const picturesPath = `${import.meta.env.BASE_URL}word-pictures/`;
   const illustration = $derived(wordIllustration(word, hint));
 </script>
 
@@ -16,9 +16,7 @@
   <span class="picture swatch" role="img" aria-label={hint || 'Värv'} style:width={`${size}px`} style:height={`${size}px`} style:background={picture}></span>
 {:else if illustration}
   <span class="picture drawing" role="img" aria-label={hint || 'Sõna illustratsioon'} style:width={`${size}px`} style:height={`${size}px`}>
-    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <use href={`${sprite}#${illustration.icon}`} />
-    </svg>
+    <img src={`${picturesPath}${illustration.icon}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" />
     {#if illustration.badge}<span class="badge" aria-hidden="true" style:font-size={`${size * 0.23}px`}>{illustration.badge}</span>{/if}
   </span>
 {:else if picture}
@@ -42,10 +40,11 @@
     border-radius: 12px;
   }
 
-  svg {
+  img {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
     padding: 2px;
     box-sizing: border-box;
   }
