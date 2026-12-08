@@ -1,0 +1,34 @@
+services:
+  eesti-trainer-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: eesti-trainer:production
+    container_name: eesti-trainer-backend
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - /etc/eesti-trainer.env
+    command: ["/usr/local/bin/eesti-trainer-backend"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  eesti-trainer-mcp:
+    image: eesti-trainer:production
+    container_name: eesti-trainer-mcp
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      - eesti-trainer-backend
+    env_file:
+      - /etc/eesti-trainer.env
+      - /etc/eesti-trainer-mcp.env
+    command: ["/usr/local/bin/eesti-trainer-mcp", "--http"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
