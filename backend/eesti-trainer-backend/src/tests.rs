@@ -294,9 +294,13 @@ fn schema_and_seed_need_a_reachable_database() {
     actix_web::rt::System::new().block_on(async {
         assert!(init_schema(&unreachable_pool()).await.is_err());
         assert!(seed_dictionary(&unreachable_pool()).await.is_err());
-        assert!(run(unreachable_pool(), Some("seed"), "127.0.0.1:0")
-            .await
-            .is_err());
+        assert!(run(
+            unreachable_pool(),
+            Command::from(Some("seed")),
+            "127.0.0.1:0"
+        )
+        .await
+        .is_err());
     });
 }
 
@@ -326,8 +330,11 @@ async fn run_without_command_serves_until_stopped() {
     let Some((_guard, pool)) = test_pool().await else {
         return;
     };
-    let stopped =
-        tokio::time::timeout(Duration::from_millis(300), run(pool, None, "127.0.0.1:0")).await;
+    let stopped = tokio::time::timeout(
+        Duration::from_millis(300),
+        run(pool, Command::from(None), "127.0.0.1:0"),
+    )
+    .await;
     assert!(
         stopped.is_err(),
         "сервер должен работать, пока его не остановят"
@@ -345,7 +352,7 @@ async fn seed_command_copies_dictionary_and_keeps_progress() {
         .await
         .unwrap()
         .get(0);
-    run(pool.clone(), Some("seed"), "127.0.0.1:0")
+    run(pool.clone(), Command::from(Some("seed")), "127.0.0.1:0")
         .await
         .unwrap();
     let progress_after: i64 = client
