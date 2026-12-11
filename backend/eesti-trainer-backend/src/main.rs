@@ -2399,12 +2399,26 @@ fn configure(cfg: &mut web::ServiceConfig) {
         .service(list_answers);
 }
 
+enum Command {
+    Seed,
+    Serve,
+}
+
+impl From<Option<&str>> for Command {
+    fn from(argument: Option<&str>) -> Self {
+        match argument {
+            Some("seed") => Self::Seed,
+            _ => Self::Serve,
+        }
+    }
+}
+
 // Схема создаётся при каждом запуске. Команда `seed` копирует словарь в базу и завершается, сервер не запускается.
-async fn run(pool: Pool, command: Option<&str>, bind: &str) -> std::io::Result<()> {
+async fn run(pool: Pool, command: Command, bind: &str) -> std::io::Result<()> {
     init_schema(&pool).await.map_err(std::io::Error::other)?;
     match command {
-        Some("seed") => seed_dictionary(&pool).await.map_err(std::io::Error::other),
-        _ => server(pool, bind)?.await,
+        Command::Seed => seed_dictionary(&pool).await.map_err(std::io::Error::other),
+        Command::Serve => server(pool, bind)?.await,
     }
 }
 
@@ -2413,7 +2427,8 @@ async fn run(pool: Pool, command: Option<&str>, bind: &str) -> std::io::Result<(
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     let pool = pool_from_env().map_err(std::io::Error::other)?;
-    run(pool, std::env::args().nth(1).as_deref(), &bind_address()).await
+    let command = Command::from(std::env::args().nth(1).as_deref());
+    run(pool, command, &bind_address()).await
 }
 
 // Адрес сервера из EESTI_BIND; по умолчанию — локальный порт, за которым смотрит Caddy.
