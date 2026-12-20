@@ -1,0 +1,2137 @@
+{
+  "ajama": {
+    "icon": "run",
+    "badge": "→"
+  },
+  "alandama": {
+    "icon": "chart",
+    "badge": "↓"
+  },
+  "algama": {
+    "icon": "clock",
+    "badge": "▶"
+  },
+  "algatama": {
+    "icon": "flag",
+    "badge": "▶"
+  },
+  "alla andma": {
+    "icon": "flag",
+    "badge": "↓"
+  },
+  "alla hindama": {
+    "icon": "scales",
+    "badge": "↓"
+  },
+  "alles jätma": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "alluma": {
+    "icon": "person",
+    "badge": "↓"
+  },
+  "alustama": {
+    "icon": "flag",
+    "badge": "▶"
+  },
+  "analüüsima": {
+    "icon": "chart",
+    "badge": "?"
+  },
+  "andestama": {
+    "icon": "heart",
+    "badge": "✓"
+  },
+  "arendama": {
+    "icon": "tools",
+    "badge": "↑"
+  },
+  "arenema": {
+    "icon": "chart",
+    "badge": "↑"
+  },
+  "armuma": {
+    "icon": "heart",
+    "badge": "♥"
+  },
+  "aru andma": {
+    "icon": "document",
+    "badge": "→"
+  },
+  "aru saama": {
+    "icon": "thought",
+    "badge": "✓"
+  },
+  "arutlema": {
+    "icon": "speech",
+    "badge": "?"
+  },
+  "arvama": {
+    "icon": "thought",
+    "badge": "?"
+  },
+  "arvesse võtma": {
+    "icon": "thought",
+    "badge": "✓"
+  },
+  "arvestama": {
+    "icon": "scales",
+    "badge": "✓"
+  },
+  "arvutama": {
+    "icon": "scales",
+    "badge": "+"
+  },
+  "asendama": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "aset leidma": {
+    "icon": "calendar",
+    "badge": "!"
+  },
+  "asetama": {
+    "icon": "carry",
+    "badge": "↓"
+  },
+  "astuma": {
+    "icon": "stairs",
+    "badge": "→"
+  },
+  "asuma": {
+    "icon": "pin"
+  },
+  "asutama": {
+    "icon": "building",
+    "badge": "+"
+  },
+  "avalduma": {
+    "icon": "eye",
+    "badge": "→"
+  },
+  "avalikustama": {
+    "icon": "news",
+    "badge": "!"
+  },
+  "avama": {
+    "icon": "door",
+    "badge": "→"
+  },
+  "avanema": {
+    "icon": "door",
+    "badge": "→"
+  },
+  "avastama": {
+    "icon": "search",
+    "badge": "!"
+  },
+  "ebaõnnestuma": {
+    "icon": "cross"
+  },
+  "edasi andma": {
+    "icon": "mail",
+    "badge": "→"
+  },
+  "edasi jõudma": {
+    "icon": "chart",
+    "badge": "↑"
+  },
+  "edastama": {
+    "icon": "mail",
+    "badge": "→"
+  },
+  "edenema": {
+    "icon": "chart",
+    "badge": "↑"
+  },
+  "eeldama": {
+    "icon": "thought",
+    "badge": "→"
+  },
+  "eelistama": {
+    "icon": "heart",
+    "badge": "✓"
+  },
+  "eemaldama": {
+    "icon": "trash",
+    "badge": "−"
+  },
+  "ehitama": {
+    "icon": "tools",
+    "badge": "+"
+  },
+  "ehmatama": {
+    "icon": "face",
+    "badge": "!"
+  },
+  "eitama": {
+    "icon": "cross"
+  },
+  "eksima": {
+    "icon": "map",
+    "badge": "?"
+  },
+  "eksisteerima": {
+    "icon": "person",
+    "badge": "✓"
+  },
+  "ellu viima": {
+    "icon": "tools",
+    "badge": "✓"
+  },
+  "ennustama": {
+    "icon": "clock",
+    "badge": "→"
+  },
+  "eraldama": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "erinema": {
+    "icon": "scales",
+    "badge": "≠"
+  },
+  "eristama": {
+    "icon": "search",
+    "badge": "≠"
+  },
+  "esindama": {
+    "icon": "person",
+    "badge": "⚑"
+  },
+  "esitlema": {
+    "icon": "document",
+    "badge": "→"
+  },
+  "ette kujutama": {
+    "icon": "thought",
+    "badge": "?"
+  },
+  "ette valmistama": {
+    "icon": "document",
+    "badge": "✓"
+  },
+  "ette võtma": {
+    "icon": "tools",
+    "badge": "▶"
+  },
+  "filmima": {
+    "icon": "film"
+  },
+  "garanteerima": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "haigeks jääma": {
+    "icon": "thermometer",
+    "badge": "+"
+  },
+  "haisema": {
+    "icon": "nose",
+    "badge": "×"
+  },
+  "hakkama": {
+    "icon": "flag",
+    "badge": "▶"
+  },
+  "hakkama saama": {
+    "icon": "medal",
+    "badge": "✓"
+  },
+  "halvenema": {
+    "icon": "chart",
+    "badge": "↓"
+  },
+  "hankima": {
+    "icon": "basket",
+    "badge": "+"
+  },
+  "harima": {
+    "icon": "school",
+    "badge": "+"
+  },
+  "harjuma": {
+    "icon": "arrows",
+    "badge": "↻"
+  },
+  "heaks kiitma": {
+    "icon": "medal",
+    "badge": "✓"
+  },
+  "heitma": {
+    "icon": "ball",
+    "badge": "→"
+  },
+  "hingama": {
+    "icon": "wind"
+  },
+  "hirmutama": {
+    "icon": "face",
+    "badge": "!"
+  },
+  "hoiatama": {
+    "icon": "stop",
+    "badge": "!"
+  },
+  "hoidma": {
+    "icon": "hand",
+    "badge": "♥"
+  },
+  "hoiduma": {
+    "icon": "shield",
+    "badge": "×"
+  },
+  "hoolima": {
+    "icon": "heart"
+  },
+  "hukka mõistma": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "hukkuma": {
+    "icon": "person",
+    "badge": "×"
+  },
+  "huvitama": {
+    "icon": "thought",
+    "badge": "?"
+  },
+  "häbenema": {
+    "icon": "face",
+    "badge": "↓"
+  },
+  "häirima": {
+    "icon": "argument",
+    "badge": "!"
+  },
+  "hävima": {
+    "icon": "building",
+    "badge": "×"
+  },
+  "hävitama": {
+    "icon": "tools",
+    "badge": "×"
+  },
+  "hüppama": {
+    "icon": "sport",
+    "badge": "↑"
+  },
+  "hüüdma": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "iiveldama": {
+    "icon": "stomach",
+    "badge": "×"
+  },
+  "ilma jääma": {
+    "icon": "bag",
+    "badge": "×"
+  },
+  "ilmnema": {
+    "icon": "eye",
+    "badge": "+"
+  },
+  "ilmutama": {
+    "icon": "eye",
+    "badge": "!"
+  },
+  "imetlema": {
+    "icon": "eye",
+    "badge": "♥"
+  },
+  "informeerima": {
+    "icon": "news"
+  },
+  "investeerima": {
+    "icon": "money",
+    "badge": "↑"
+  },
+  "iseloomustama": {
+    "icon": "person",
+    "badge": "…"
+  },
+  "jaguma": {
+    "icon": "scales",
+    "badge": "✓"
+  },
+  "jagunema": {
+    "icon": "chart",
+    "badge": "÷"
+  },
+  "jaksama": {
+    "icon": "muscle",
+    "badge": "✓"
+  },
+  "jaotama": {
+    "icon": "arrows",
+    "badge": "÷"
+  },
+  "joonistama": {
+    "icon": "pencil"
+  },
+  "juhatama": {
+    "icon": "compass",
+    "badge": "→"
+  },
+  "juhtuma": {
+    "icon": "calendar",
+    "badge": "!"
+  },
+  "julgema": {
+    "icon": "shield",
+    "badge": "!"
+  },
+  "jutustama": {
+    "icon": "speech",
+    "badge": "…"
+  },
+  "järele andma": {
+    "icon": "flag",
+    "badge": "↓"
+  },
+  "järgnema": {
+    "icon": "walk",
+    "badge": "→"
+  },
+  "jätkama": {
+    "icon": "arrows",
+    "badge": "→"
+  },
+  "jätkuma": {
+    "icon": "arrows",
+    "badge": "→"
+  },
+  "kaaluma": {
+    "icon": "scales"
+  },
+  "kaasa tegema": {
+    "icon": "people",
+    "badge": "+"
+  },
+  "kaasa tundma": {
+    "icon": "heart",
+    "badge": "♥"
+  },
+  "kaduma": {
+    "icon": "search",
+    "badge": "?"
+  },
+  "kaevama": {
+    "icon": "tools",
+    "badge": "↓"
+  },
+  "kahanema": {
+    "icon": "chart",
+    "badge": "↓"
+  },
+  "kahjustama": {
+    "icon": "bandage",
+    "badge": "×"
+  },
+  "kahtlema": {
+    "icon": "thought",
+    "badge": "?"
+  },
+  "kahtlustama": {
+    "icon": "search",
+    "badge": "?"
+  },
+  "kaitsma": {
+    "icon": "shield"
+  },
+  "kallistama": {
+    "icon": "people",
+    "badge": "♥"
+  },
+  "kammima": {
+    "icon": "hair"
+  },
+  "kandma": {
+    "icon": "carry"
+  },
+  "kannatama": {
+    "icon": "bandage",
+    "badge": "…"
+  },
+  "karistama": {
+    "icon": "stop",
+    "badge": "×"
+  },
+  "karjuma": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "kartma": {
+    "icon": "face",
+    "badge": "!"
+  },
+  "kasutama": {
+    "icon": "tools",
+    "badge": "✓"
+  },
+  "kasvama": {
+    "icon": "tree",
+    "badge": "↑"
+  },
+  "katki tegema": {
+    "icon": "tools",
+    "badge": "×"
+  },
+  "katma": {
+    "icon": "bed",
+    "badge": "↓"
+  },
+  "katsetama": {
+    "icon": "tools",
+    "badge": "?"
+  },
+  "katsuma": {
+    "icon": "hand"
+  },
+  "kaunistama": {
+    "icon": "flower"
+  },
+  "kauplema": {
+    "icon": "shop",
+    "badge": "↔"
+  },
+  "kavandama": {
+    "icon": "document",
+    "badge": "→"
+  },
+  "kavatsema": {
+    "icon": "thought",
+    "badge": "→"
+  },
+  "keelama": {
+    "icon": "stop"
+  },
+  "keema": {
+    "icon": "pot",
+    "badge": "!"
+  },
+  "keerama": {
+    "icon": "arrows",
+    "badge": "↻"
+  },
+  "kihla vedama": {
+    "icon": "handshake",
+    "badge": "?"
+  },
+  "kiirendama": {
+    "icon": "run",
+    "badge": "↑"
+  },
+  "kindlustama": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "kinni panema": {
+    "icon": "lock",
+    "badge": "✓"
+  },
+  "kinni pidama": {
+    "icon": "stop"
+  },
+  "kinnitama": {
+    "icon": "lock",
+    "badge": "✓"
+  },
+  "kleepima": {
+    "icon": "tools",
+    "badge": "+"
+  },
+  "kogema": {
+    "icon": "road",
+    "badge": "✓"
+  },
+  "koguma": {
+    "icon": "bag",
+    "badge": "+"
+  },
+  "kogunema": {
+    "icon": "people",
+    "badge": "+"
+  },
+  "kohanema": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "kohtama": {
+    "icon": "handshake"
+  },
+  "kokku hoidma": {
+    "icon": "money",
+    "badge": "−"
+  },
+  "kokku langema": {
+    "icon": "calendar",
+    "badge": "="
+  },
+  "kokku puutuma": {
+    "icon": "network",
+    "badge": "↔"
+  },
+  "kokku saama": {
+    "icon": "handshake"
+  },
+  "kokku sobima": {
+    "icon": "puzzle",
+    "badge": "✓"
+  },
+  "kokku tulema": {
+    "icon": "people",
+    "badge": "+"
+  },
+  "kokku viima": {
+    "icon": "network",
+    "badge": "+"
+  },
+  "kokku võtma": {
+    "icon": "document",
+    "badge": "≡"
+  },
+  "kolima": {
+    "icon": "home",
+    "badge": "→"
+  },
+  "kommenteerima": {
+    "icon": "speech",
+    "badge": "+"
+  },
+  "kontrollima": {
+    "icon": "check"
+  },
+  "koosnema": {
+    "icon": "puzzle"
+  },
+  "koostama": {
+    "icon": "document",
+    "badge": "+"
+  },
+  "koputama": {
+    "icon": "door",
+    "badge": "!"
+  },
+  "korda minema": {
+    "icon": "heart",
+    "badge": "!"
+  },
+  "korraldama": {
+    "icon": "calendar",
+    "badge": "✓"
+  },
+  "korrutama": {
+    "icon": "chart",
+    "badge": "×"
+  },
+  "kraadima": {
+    "icon": "thermometer"
+  },
+  "kritiseerima": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "kuduma": {
+    "icon": "clothes"
+  },
+  "kuivama": {
+    "icon": "sun"
+  },
+  "kuivatama": {
+    "icon": "wind",
+    "badge": "→"
+  },
+  "kujundama": {
+    "icon": "palette"
+  },
+  "kujunema": {
+    "icon": "puzzle",
+    "badge": "→"
+  },
+  "kujutama": {
+    "icon": "palette"
+  },
+  "kukkuma": {
+    "icon": "person",
+    "badge": "↓"
+  },
+  "kuluma": {
+    "icon": "clothes",
+    "badge": "−"
+  },
+  "kursis olema": {
+    "icon": "news",
+    "badge": "✓"
+  },
+  "kurssi viima": {
+    "icon": "news",
+    "badge": "→"
+  },
+  "kurtma": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "kustutama": {
+    "icon": "fire",
+    "badge": "×"
+  },
+  "kuuluma": {
+    "icon": "network",
+    "badge": "✓"
+  },
+  "kuulutama": {
+    "icon": "news",
+    "badge": "!"
+  },
+  "käskima": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "kätte maksma": {
+    "icon": "argument",
+    "badge": "!"
+  },
+  "kõlama": {
+    "icon": "music"
+  },
+  "kõlbama": {
+    "icon": "check"
+  },
+  "kõnelema": {
+    "icon": "speech"
+  },
+  "kõrvale jätma": {
+    "icon": "people",
+    "badge": "−"
+  },
+  "kõrvale jääma": {
+    "icon": "people",
+    "badge": "−"
+  },
+  "külastama": {
+    "icon": "door",
+    "badge": "♥"
+  },
+  "küpsema": {
+    "icon": "food",
+    "badge": "✓"
+  },
+  "kütma": {
+    "icon": "fire",
+    "badge": "+"
+  },
+  "laadima": {
+    "icon": "computer",
+    "badge": "↓"
+  },
+  "laenama": {
+    "icon": "money",
+    "badge": "↔"
+  },
+  "laenutama": {
+    "icon": "book",
+    "badge": "→"
+  },
+  "lahendama": {
+    "icon": "puzzle",
+    "badge": "✓"
+  },
+  "lahkuma": {
+    "icon": "door",
+    "badge": "→"
+  },
+  "lahti saama": {
+    "icon": "trash",
+    "badge": "−"
+  },
+  "lahti tegema": {
+    "icon": "door",
+    "badge": "→"
+  },
+  "lahustama": {
+    "icon": "water",
+    "badge": "+"
+  },
+  "lahutama": {
+    "icon": "scales",
+    "badge": "−"
+  },
+  "laiali ajama": {
+    "icon": "people",
+    "badge": "↔"
+  },
+  "laiali minema": {
+    "icon": "people",
+    "badge": "↔"
+  },
+  "laiendama": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "laienema": {
+    "icon": "chart",
+    "badge": "↑"
+  },
+  "lakkama": {
+    "icon": "stop"
+  },
+  "lamama": {
+    "icon": "bed"
+  },
+  "langema": {
+    "icon": "chart",
+    "badge": "↓"
+  },
+  "langetama": {
+    "icon": "chart",
+    "badge": "↓"
+  },
+  "laskma": {
+    "icon": "hand",
+    "badge": "→"
+  },
+  "lavastama": {
+    "icon": "theatre"
+  },
+  "leidma": {
+    "icon": "search",
+    "badge": "✓"
+  },
+  "leiduma": {
+    "icon": "search",
+    "badge": "✓"
+  },
+  "lendama": {
+    "icon": "plane"
+  },
+  "leppima": {
+    "icon": "handshake",
+    "badge": "✓"
+  },
+  "levima": {
+    "icon": "network",
+    "badge": "→"
+  },
+  "libisema": {
+    "icon": "snow",
+    "badge": "→"
+  },
+  "ligi tõmbama": {
+    "icon": "heart",
+    "badge": "←"
+  },
+  "liiga tegema": {
+    "icon": "bandage",
+    "badge": "!"
+  },
+  "liigutama": {
+    "icon": "arrows",
+    "badge": "→"
+  },
+  "liikuma": {
+    "icon": "walk",
+    "badge": "→"
+  },
+  "liimima": {
+    "icon": "tools",
+    "badge": "+"
+  },
+  "liitma": {
+    "icon": "puzzle",
+    "badge": "+"
+  },
+  "liituma": {
+    "icon": "people",
+    "badge": "+"
+  },
+  "lisama": {
+    "icon": "arrows",
+    "badge": "+"
+  },
+  "lohutama": {
+    "icon": "heart",
+    "badge": "♥"
+  },
+  "loobuma": {
+    "icon": "hand",
+    "badge": "×"
+  },
+  "loojuma": {
+    "icon": "sun",
+    "badge": "↓"
+  },
+  "looma": {
+    "icon": "palette",
+    "badge": "+"
+  },
+  "lootma": {
+    "icon": "thought",
+    "badge": "♥"
+  },
+  "lubama": {
+    "icon": "check"
+  },
+  "lugu pidama": {
+    "icon": "medal",
+    "badge": "♥"
+  },
+  "läbi astuma": {
+    "icon": "door",
+    "badge": "←"
+  },
+  "läbi elama": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "läbi käima": {
+    "icon": "network",
+    "badge": "↔"
+  },
+  "läbi viima": {
+    "icon": "tools",
+    "badge": "✓"
+  },
+  "lähenema": {
+    "icon": "walk",
+    "badge": "←"
+  },
+  "läikima": {
+    "icon": "sun",
+    "badge": "✦"
+  },
+  "lõhkuma": {
+    "icon": "tools",
+    "badge": "×"
+  },
+  "lõhnama": {
+    "icon": "nose",
+    "badge": "♥"
+  },
+  "lõikama": {
+    "icon": "knife"
+  },
+  "lõpetama": {
+    "icon": "flag",
+    "badge": "✓"
+  },
+  "lõppema": {
+    "icon": "stop",
+    "badge": "✓"
+  },
+  "lõpule viima": {
+    "icon": "check"
+  },
+  "lööma": {
+    "icon": "hand",
+    "badge": "!"
+  },
+  "lükkama": {
+    "icon": "hand",
+    "badge": "→"
+  },
+  "lülitama": {
+    "icon": "plug",
+    "badge": "↔"
+  },
+  "maalima": {
+    "icon": "palette"
+  },
+  "mahtuma": {
+    "icon": "parcel",
+    "badge": "✓"
+  },
+  "mainima": {
+    "icon": "speech",
+    "badge": "…"
+  },
+  "matma": {
+    "icon": "earth",
+    "badge": "↓"
+  },
+  "meelde jääma": {
+    "icon": "thought",
+    "badge": "✓"
+  },
+  "meelde tulema": {
+    "icon": "thought",
+    "badge": "!"
+  },
+  "meeldima": {
+    "icon": "heart",
+    "badge": "✓"
+  },
+  "meeles pidama": {
+    "icon": "thought",
+    "badge": "✓"
+  },
+  "meenuma": {
+    "icon": "thought",
+    "badge": "↶"
+  },
+  "meenutama": {
+    "icon": "thought",
+    "badge": "←"
+  },
+  "meilima": {
+    "icon": "mail",
+    "badge": "@"
+  },
+  "moodustama": {
+    "icon": "puzzle",
+    "badge": "+"
+  },
+  "murdma": {
+    "icon": "tools",
+    "badge": "×"
+  },
+  "muretsema": {
+    "icon": "thought",
+    "badge": "!"
+  },
+  "muutma": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "muutuma": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "mäletama": {
+    "icon": "thought",
+    "badge": "✓"
+  },
+  "märkama": {
+    "icon": "eye",
+    "badge": "!"
+  },
+  "märkima": {
+    "icon": "pencil",
+    "badge": "✓"
+  },
+  "määrama": {
+    "icon": "document",
+    "badge": "→"
+  },
+  "määrima": {
+    "icon": "bread",
+    "badge": "↔"
+  },
+  "mõistma": {
+    "icon": "thought",
+    "badge": "✓"
+  },
+  "mõjuma": {
+    "icon": "arrows",
+    "badge": "⇒"
+  },
+  "mõtisklema": {
+    "icon": "thought",
+    "badge": "…"
+  },
+  "mõõtma": {
+    "icon": "scales",
+    "badge": "↔"
+  },
+  "müristama": {
+    "icon": "cloud",
+    "badge": "⚡"
+  },
+  "naeratama": {
+    "icon": "face",
+    "badge": "♥"
+  },
+  "nimetama": {
+    "icon": "speech",
+    "badge": "A"
+  },
+  "näitama": {
+    "icon": "hand",
+    "badge": "→"
+  },
+  "nõu andma": {
+    "icon": "speech",
+    "badge": "✓"
+  },
+  "nõu pidama": {
+    "icon": "speech",
+    "badge": "↔"
+  },
+  "nõudma": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "nõus olema": {
+    "icon": "handshake",
+    "badge": "✓"
+  },
+  "nõustama": {
+    "icon": "teach",
+    "badge": "♥"
+  },
+  "ohkama": {
+    "icon": "face",
+    "badge": "…"
+  },
+  "ohustama": {
+    "icon": "shield",
+    "badge": "!"
+  },
+  "oksendama": {
+    "icon": "stomach",
+    "badge": "↑"
+  },
+  "olenema": {
+    "icon": "network",
+    "badge": "↔"
+  },
+  "oletama": {
+    "icon": "thought",
+    "badge": "?"
+  },
+  "omaks võtma": {
+    "icon": "heart",
+    "badge": "✓"
+  },
+  "omama": {
+    "icon": "hand",
+    "badge": "+"
+  },
+  "organiseerima": {
+    "icon": "calendar",
+    "badge": "✓"
+  },
+  "osa võtma": {
+    "icon": "people",
+    "badge": "+"
+  },
+  "otsa saama": {
+    "icon": "hourglass",
+    "badge": "×"
+  },
+  "otsustama": {
+    "icon": "thought",
+    "badge": "✓"
+  },
+  "pahandama": {
+    "icon": "argument",
+    "badge": "!"
+  },
+  "paigutama": {
+    "icon": "carry",
+    "badge": "↓"
+  },
+  "paika pidama": {
+    "icon": "check"
+  },
+  "paiknema": {
+    "icon": "pin"
+  },
+  "paistma": {
+    "icon": "sun"
+  },
+  "pakkima": {
+    "icon": "suitcase"
+  },
+  "paluma": {
+    "icon": "hand",
+    "badge": "?"
+  },
+  "palvetama": {
+    "icon": "hand",
+    "badge": "🙏"
+  },
+  "panustama": {
+    "icon": "money",
+    "badge": "+"
+  },
+  "pealt kuulama": {
+    "icon": "ear",
+    "badge": "?"
+  },
+  "peatama": {
+    "icon": "stop"
+  },
+  "peatuma": {
+    "icon": "stop",
+    "badge": "↓"
+  },
+  "peitma": {
+    "icon": "eye",
+    "badge": "×"
+  },
+  "peituma": {
+    "icon": "person",
+    "badge": "?"
+  },
+  "peksma": {
+    "icon": "hand",
+    "badge": "!"
+  },
+  "petma": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "pettuma": {
+    "icon": "heart",
+    "badge": "×"
+  },
+  "pidama": {
+    "icon": "hand",
+    "badge": "✓"
+  },
+  "pidurdama": {
+    "icon": "car",
+    "badge": "↓"
+  },
+  "piirama": {
+    "icon": "stop",
+    "badge": "↔"
+  },
+  "piisama": {
+    "icon": "scales",
+    "badge": "✓"
+  },
+  "pingutama": {
+    "icon": "muscle",
+    "badge": "!"
+  },
+  "plaanima": {
+    "icon": "calendar",
+    "badge": "…"
+  },
+  "planeerima": {
+    "icon": "calendar",
+    "badge": "…"
+  },
+  "pressima": {
+    "icon": "hand",
+    "badge": "↓"
+  },
+  "proovima": {
+    "icon": "clothes",
+    "badge": "?"
+  },
+  "pruukima": {
+    "icon": "tools",
+    "badge": "?"
+  },
+  "puhastama": {
+    "icon": "washing",
+    "badge": "✓"
+  },
+  "puhkema": {
+    "icon": "flower",
+    "badge": "↑"
+  },
+  "puhuma": {
+    "icon": "wind",
+    "badge": "→"
+  },
+  "purjetama": {
+    "icon": "boat",
+    "badge": "≈"
+  },
+  "puudu jääma": {
+    "icon": "scales",
+    "badge": "−"
+  },
+  "puudu olema": {
+    "icon": "search",
+    "badge": "×"
+  },
+  "puudust tundma": {
+    "icon": "heart",
+    "badge": "−"
+  },
+  "puudutama": {
+    "icon": "hand",
+    "badge": "→"
+  },
+  "puutuma": {
+    "icon": "hand"
+  },
+  "päevitama": {
+    "icon": "beach",
+    "badge": "☀"
+  },
+  "pärima": {
+    "icon": "family",
+    "badge": "←"
+  },
+  "pärinema": {
+    "icon": "tree",
+    "badge": "←"
+  },
+  "pärit olema": {
+    "icon": "map",
+    "badge": "←"
+  },
+  "pääsema": {
+    "icon": "door",
+    "badge": "→"
+  },
+  "päästma": {
+    "icon": "help",
+    "badge": "✓"
+  },
+  "põgenema": {
+    "icon": "run",
+    "badge": "→"
+  },
+  "põhinema": {
+    "icon": "building",
+    "badge": "↓"
+  },
+  "põhjendama": {
+    "icon": "speech",
+    "badge": "∵"
+  },
+  "põhjustama": {
+    "icon": "arrows",
+    "badge": "⇒"
+  },
+  "põlema": {
+    "icon": "fire"
+  },
+  "pöörduma": {
+    "icon": "arrows",
+    "badge": "↶"
+  },
+  "pühendama": {
+    "icon": "heart",
+    "badge": "→"
+  },
+  "pühkima": {
+    "icon": "broom"
+  },
+  "püsima": {
+    "icon": "person",
+    "badge": "="
+  },
+  "püsti tõusma": {
+    "icon": "person",
+    "badge": "↑"
+  },
+  "püstitama": {
+    "icon": "building",
+    "badge": "↑"
+  },
+  "püüdma": {
+    "icon": "hand",
+    "badge": "←"
+  },
+  "rahastama": {
+    "icon": "money",
+    "badge": "→"
+  },
+  "rahul olema": {
+    "icon": "face",
+    "badge": "✓"
+  },
+  "rahuldama": {
+    "icon": "check",
+    "badge": "♥"
+  },
+  "rahule jätma": {
+    "icon": "person",
+    "badge": "✓"
+  },
+  "rahule jääma": {
+    "icon": "face",
+    "badge": "✓"
+  },
+  "rahustama": {
+    "icon": "heart",
+    "badge": "✓"
+  },
+  "raiskama": {
+    "icon": "trash",
+    "badge": "€"
+  },
+  "rajama": {
+    "icon": "building",
+    "badge": "+"
+  },
+  "rajanema": {
+    "icon": "building",
+    "badge": "↓"
+  },
+  "rakendama": {
+    "icon": "tools",
+    "badge": "✓"
+  },
+  "raputama": {
+    "icon": "hand",
+    "badge": "↔"
+  },
+  "reageerima": {
+    "icon": "face",
+    "badge": "!"
+  },
+  "reguleerima": {
+    "icon": "tools",
+    "badge": "↔"
+  },
+  "reklaamima": {
+    "icon": "news",
+    "badge": "!"
+  },
+  "reserveerima": {
+    "icon": "ticket",
+    "badge": "✓"
+  },
+  "riidesse panema": {
+    "icon": "clothes",
+    "badge": "+"
+  },
+  "riidlema": {
+    "icon": "argument"
+  },
+  "rippuma": {
+    "icon": "clothes",
+    "badge": "↓"
+  },
+  "riputama": {
+    "icon": "clothes",
+    "badge": "↑"
+  },
+  "ristima": {
+    "icon": "child",
+    "badge": "✝"
+  },
+  "ronima": {
+    "icon": "mountain",
+    "badge": "↑"
+  },
+  "roomama": {
+    "icon": "child",
+    "badge": "→"
+  },
+  "ruttama": {
+    "icon": "run",
+    "badge": "!"
+  },
+  "rõhutama": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "rõõmustama": {
+    "icon": "face",
+    "badge": "♥"
+  },
+  "röövima": {
+    "icon": "money",
+    "badge": "!"
+  },
+  "ründama": {
+    "icon": "shield",
+    "badge": "!"
+  },
+  "saabuma": {
+    "icon": "door",
+    "badge": "←"
+  },
+  "saavutama": {
+    "icon": "trophy",
+    "badge": "✓"
+  },
+  "sadama": {
+    "icon": "rain"
+  },
+  "salvestama": {
+    "icon": "computer",
+    "badge": "↓"
+  },
+  "sattuma": {
+    "icon": "pin",
+    "badge": "?"
+  },
+  "segama": {
+    "icon": "pot",
+    "badge": "↔"
+  },
+  "segi ajama": {
+    "icon": "thought",
+    "badge": "?"
+  },
+  "seisma": {
+    "icon": "person",
+    "badge": "="
+  },
+  "seisnema": {
+    "icon": "puzzle",
+    "badge": "="
+  },
+  "sekkuma": {
+    "icon": "people",
+    "badge": "→"
+  },
+  "seletama": {
+    "icon": "teach",
+    "badge": "…"
+  },
+  "selgitama": {
+    "icon": "teach",
+    "badge": "?"
+  },
+  "selguma": {
+    "icon": "lamp",
+    "badge": "!"
+  },
+  "siduma": {
+    "icon": "clothes",
+    "badge": "∞"
+  },
+  "silma paistma": {
+    "icon": "eye",
+    "badge": "!"
+  },
+  "silma torkama": {
+    "icon": "eye",
+    "badge": "!"
+  },
+  "silmas pidama": {
+    "icon": "thought",
+    "badge": "→"
+  },
+  "sisaldama": {
+    "icon": "bowl",
+    "badge": "⊂"
+  },
+  "sisenema": {
+    "icon": "door",
+    "badge": "←"
+  },
+  "sisse magama": {
+    "icon": "clock",
+    "badge": "×"
+  },
+  "sisse murdma": {
+    "icon": "lock",
+    "badge": "×"
+  },
+  "sisse saama": {
+    "icon": "door",
+    "badge": "←"
+  },
+  "solvuma": {
+    "icon": "heart",
+    "badge": "!"
+  },
+  "soovima": {
+    "icon": "heart",
+    "badge": "→"
+  },
+  "startima": {
+    "icon": "flag",
+    "badge": "→"
+  },
+  "suhtuma": {
+    "icon": "heart",
+    "badge": "↔"
+  },
+  "suitsetama": {
+    "icon": "person",
+    "badge": "🚬"
+  },
+  "sulatama": {
+    "icon": "snow",
+    "badge": "↘"
+  },
+  "sulgema": {
+    "icon": "door",
+    "badge": "×"
+  },
+  "sundima": {
+    "icon": "hand",
+    "badge": "!"
+  },
+  "surema": {
+    "icon": "heart",
+    "badge": "×"
+  },
+  "suruma": {
+    "icon": "hand",
+    "badge": "↓"
+  },
+  "suunama": {
+    "icon": "compass",
+    "badge": "→"
+  },
+  "suurendama": {
+    "icon": "chart",
+    "badge": "↑"
+  },
+  "suurenema": {
+    "icon": "chart",
+    "badge": "↑"
+  },
+  "suusatama": {
+    "icon": "snow",
+    "badge": "⛷"
+  },
+  "suutma": {
+    "icon": "muscle",
+    "badge": "✓"
+  },
+  "säilima": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "säilitama": {
+    "icon": "lock",
+    "badge": "✓"
+  },
+  "sõdima": {
+    "icon": "shield",
+    "badge": "⚔"
+  },
+  "sõidutama": {
+    "icon": "car",
+    "badge": "→"
+  },
+  "sõlmima": {
+    "icon": "handshake",
+    "badge": "✓"
+  },
+  "sõltuma": {
+    "icon": "network",
+    "badge": "↔"
+  },
+  "sõna kuulama": {
+    "icon": "ear",
+    "badge": "✓"
+  },
+  "sõnastama": {
+    "icon": "speech",
+    "badge": "A"
+  },
+  "sõudma": {
+    "icon": "boat",
+    "badge": "↔"
+  },
+  "söötma": {
+    "icon": "food",
+    "badge": "→"
+  },
+  "sündima": {
+    "icon": "child",
+    "badge": "+"
+  },
+  "sünnitama": {
+    "icon": "family",
+    "badge": "+"
+  },
+  "süttima": {
+    "icon": "fire",
+    "badge": "!"
+  },
+  "süüdistama": {
+    "icon": "argument",
+    "badge": "→"
+  },
+  "tagasi astuma": {
+    "icon": "briefcase",
+    "badge": "×"
+  },
+  "tagasi lükkama": {
+    "icon": "cross"
+  },
+  "tajuma": {
+    "icon": "eye",
+    "badge": "!"
+  },
+  "takistama": {
+    "icon": "stop",
+    "badge": "×"
+  },
+  "tapma": {
+    "icon": "knife",
+    "badge": "×"
+  },
+  "tarbima": {
+    "icon": "basket",
+    "badge": "↓"
+  },
+  "tasuma": {
+    "icon": "receipt",
+    "badge": "✓"
+  },
+  "teada andma": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "teada saama": {
+    "icon": "thought",
+    "badge": "+"
+  },
+  "teenima": {
+    "icon": "briefcase",
+    "badge": "€"
+  },
+  "tegutsema": {
+    "icon": "tools",
+    "badge": "→"
+  },
+  "tekitama": {
+    "icon": "tools",
+    "badge": "+"
+  },
+  "tekkima": {
+    "icon": "puzzle",
+    "badge": "+"
+  },
+  "teoks saama": {
+    "icon": "check"
+  },
+  "teoks tegema": {
+    "icon": "tools",
+    "badge": "✓"
+  },
+  "tervitama": {
+    "icon": "hand",
+    "badge": "♥"
+  },
+  "tohtima": {
+    "icon": "check",
+    "badge": "?"
+  },
+  "toime panema": {
+    "icon": "document",
+    "badge": "!"
+  },
+  "toime tulema": {
+    "icon": "medal",
+    "badge": "✓"
+  },
+  "toimetama": {
+    "icon": "parcel",
+    "badge": "→"
+  },
+  "toitma": {
+    "icon": "food",
+    "badge": "→"
+  },
+  "tootma": {
+    "icon": "factory",
+    "badge": "+"
+  },
+  "torkama": {
+    "icon": "knife",
+    "badge": "→"
+  },
+  "trükkima": {
+    "icon": "computer",
+    "badge": "A"
+  },
+  "tugevdama": {
+    "icon": "muscle",
+    "badge": "+"
+  },
+  "tuiskama": {
+    "icon": "snow",
+    "badge": "≈"
+  },
+  "tulenema": {
+    "icon": "arrows",
+    "badge": "←"
+  },
+  "tulistama": {
+    "icon": "shield",
+    "badge": "➳"
+  },
+  "tunnistama": {
+    "icon": "speech",
+    "badge": "✓"
+  },
+  "tunnustama": {
+    "icon": "medal",
+    "badge": "✓"
+  },
+  "tuttavaks saama": {
+    "icon": "handshake",
+    "badge": "+"
+  },
+  "tähele panema": {
+    "icon": "eye",
+    "badge": "!"
+  },
+  "täide minema": {
+    "icon": "check"
+  },
+  "täide viima": {
+    "icon": "tools",
+    "badge": "✓"
+  },
+  "täitma": {
+    "icon": "document",
+    "badge": "✓"
+  },
+  "täpsustama": {
+    "icon": "search",
+    "badge": "✓"
+  },
+  "tõendama": {
+    "icon": "document",
+    "badge": "✓"
+  },
+  "tõmbama": {
+    "icon": "hand",
+    "badge": "←"
+  },
+  "tõstma": {
+    "icon": "carry",
+    "badge": "↑"
+  },
+  "tõusma": {
+    "icon": "person",
+    "badge": "↑"
+  },
+  "tülitama": {
+    "icon": "argument",
+    "badge": "!"
+  },
+  "uisutama": {
+    "icon": "snow",
+    "badge": "⛸"
+  },
+  "uskuma": {
+    "icon": "thought",
+    "badge": "♥"
+  },
+  "uuendama": {
+    "icon": "arrows",
+    "badge": "↻"
+  },
+  "uurima": {
+    "icon": "search"
+  },
+  "vahele jääma": {
+    "icon": "shield",
+    "badge": "!"
+  },
+  "vahele segama": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "vahetama": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "vaikima": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "vajama": {
+    "icon": "hand",
+    "badge": "?"
+  },
+  "vajutama": {
+    "icon": "hand",
+    "badge": "↓"
+  },
+  "valama": {
+    "icon": "water",
+    "badge": "↓"
+  },
+  "valdama": {
+    "icon": "graduation",
+    "badge": "✓"
+  },
+  "valetama": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "valima": {
+    "icon": "check",
+    "badge": "?"
+  },
+  "valitsema": {
+    "icon": "person",
+    "badge": "♛"
+  },
+  "valmima": {
+    "icon": "tools",
+    "badge": "✓"
+  },
+  "valmis saama": {
+    "icon": "check"
+  },
+  "valvama": {
+    "icon": "eye",
+    "badge": "✓"
+  },
+  "varastama": {
+    "icon": "hand",
+    "badge": "€"
+  },
+  "vastu hakkama": {
+    "icon": "shield",
+    "badge": "!"
+  },
+  "vastu pidama": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "vastu tulema": {
+    "icon": "handshake",
+    "badge": "←"
+  },
+  "vedama": {
+    "icon": "carry",
+    "badge": "→"
+  },
+  "vigastama": {
+    "icon": "bandage",
+    "badge": "!"
+  },
+  "vihastama": {
+    "icon": "face",
+    "badge": "!"
+  },
+  "vihkama": {
+    "icon": "heart",
+    "badge": "×"
+  },
+  "viibima": {
+    "icon": "pin",
+    "badge": "…"
+  },
+  "viitsima": {
+    "icon": "heart",
+    "badge": "?"
+  },
+  "viskama": {
+    "icon": "ball",
+    "badge": "→"
+  },
+  "voolama": {
+    "icon": "water",
+    "badge": "→"
+  },
+  "vormistama": {
+    "icon": "document",
+    "badge": "✓"
+  },
+  "vähendama": {
+    "icon": "chart",
+    "badge": "↓"
+  },
+  "vähenema": {
+    "icon": "chart",
+    "badge": "↓"
+  },
+  "välja andma": {
+    "icon": "book",
+    "badge": "→"
+  },
+  "välja jätma": {
+    "icon": "document",
+    "badge": "−"
+  },
+  "välja kutsuma": {
+    "icon": "phone",
+    "badge": "!"
+  },
+  "välja langema": {
+    "icon": "school",
+    "badge": "×"
+  },
+  "välja mõtlema": {
+    "icon": "thought",
+    "badge": "+"
+  },
+  "välja pakkuma": {
+    "icon": "thought",
+    "badge": "→"
+  },
+  "välja pressima": {
+    "icon": "money",
+    "badge": "!"
+  },
+  "välja surema": {
+    "icon": "tree",
+    "badge": "×"
+  },
+  "välja tegema": {
+    "icon": "money",
+    "badge": "→"
+  },
+  "välja tooma": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "välja tulema": {
+    "icon": "eye",
+    "badge": "!"
+  },
+  "vältima": {
+    "icon": "arrows",
+    "badge": "↗"
+  },
+  "värvima": {
+    "icon": "palette"
+  },
+  "väsima": {
+    "icon": "sleep",
+    "badge": "…"
+  },
+  "võima": {
+    "icon": "check",
+    "badge": "?"
+  },
+  "võistlema": {
+    "icon": "trophy",
+    "badge": "↔"
+  },
+  "võitlema": {
+    "icon": "shield",
+    "badge": "⚔"
+  },
+  "võlgu olema": {
+    "icon": "money",
+    "badge": "−"
+  },
+  "võrdlema": {
+    "icon": "scales",
+    "badge": "↔"
+  },
+  "ära elama": {
+    "icon": "money",
+    "badge": "✓"
+  },
+  "ära hoidma": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "ära jääma": {
+    "icon": "calendar",
+    "badge": "×"
+  },
+  "ära teenima": {
+    "icon": "medal",
+    "badge": "✓"
+  },
+  "ära tegema": {
+    "icon": "check"
+  },
+  "ära tundma": {
+    "icon": "face",
+    "badge": "✓"
+  },
+  "ära viskama": {
+    "icon": "trash",
+    "badge": "→"
+  },
+  "ära ütlema": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "äratama": {
+    "icon": "clock",
+    "badge": "!"
+  },
+  "õigustama": {
+    "icon": "scales",
+    "badge": "✓"
+  },
+  "õmblema": {
+    "icon": "clothes",
+    "badge": "+"
+  },
+  "õnnestuma": {
+    "icon": "check",
+    "badge": "!"
+  },
+  "õnnitlema": {
+    "icon": "gift",
+    "badge": "♥"
+  },
+  "ühinema": {
+    "icon": "people",
+    "badge": "+"
+  },
+  "ülal pidama": {
+    "icon": "money",
+    "badge": "→"
+  },
+  "üle elama": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "üle hindama": {
+    "icon": "scales",
+    "badge": "↑"
+  },
+  "üle jääma": {
+    "icon": "bowl",
+    "badge": "+"
+  },
+  "üle kandma": {
+    "icon": "money",
+    "badge": "→"
+  },
+  "üle kuulama": {
+    "icon": "speech",
+    "badge": "?"
+  },
+  "üle minema": {
+    "icon": "arrows",
+    "badge": "↔"
+  },
+  "üle saama": {
+    "icon": "shield",
+    "badge": "✓"
+  },
+  "üles kutsuma": {
+    "icon": "speech",
+    "badge": "!"
+  },
+  "üles laadima": {
+    "icon": "computer",
+    "badge": "↑"
+  },
+  "üles lugema": {
+    "icon": "chart",
+    "badge": "+"
+  },
+  "üles panema": {
+    "icon": "document",
+    "badge": "↑"
+  },
+  "üles tõusma": {
+    "icon": "person",
+    "badge": "↑"
+  },
+  "üleval pidama": {
+    "icon": "money",
+    "badge": "→"
+  },
+  "üllatama": {
+    "icon": "gift",
+    "badge": "!"
+  },
+  "üllatuma": {
+    "icon": "face",
+    "badge": "!"
+  },
+  "ümber ajama": {
+    "icon": "arrows",
+    "badge": "↻"
+  },
+  "ümber lükkama": {
+    "icon": "speech",
+    "badge": "×"
+  },
+  "ümber mõtlema": {
+    "icon": "thought",
+    "badge": "↻"
+  },
+  "ümber tegema": {
+    "icon": "tools",
+    "badge": "↻"
+  }
+}

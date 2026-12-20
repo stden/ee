@@ -1,0 +1,122 @@
+{
+  "Isik ja perekond": {
+    "groups": [
+      {"et": "Iseloom", "ru": "Характер", "words": ["aus", "kannatlik", "häbelik"]},
+      {"et": "Vanus", "ru": "Возраст", "words": ["teismeline", "täiskasvanu", "eakas"]},
+      {"et": "Perekonnaseis", "ru": "Семейное положение", "words": ["vallaline", "abielus", "lahutatud"]}
+    ],
+    "recall": {"et": "Mu õde on … ega julge võõrastega rääkida.", "ru": "Как назвать застенчивого человека?", "answer": "häbelik"}
+  },
+  "Kodu ja eluase": {
+    "groups": [
+      {"et": "Maja tüübid", "ru": "Типы домов", "words": ["eramu", "ridaelamu", "kortermaja"]},
+      {"et": "Üürimine", "ru": "Аренда", "words": ["üürnik", "üürileandja", "üürileping"]},
+      {"et": "Veeavarii", "ru": "Протечка", "words": ["lekkima", "torumees", "parandama"]}
+    ],
+    "recall": {"et": "Meile tuli … ja vahetas lekkiva kraani välja.", "ru": "Кто чинит протекающий кран?", "answer": "torumees"}
+  },
+  "Igapäevaelu ja aeg": {
+    "groups": [
+      {"et": "Kiire hommik", "ru": "Утро в спешке", "words": ["äratuskell", "unine", "kiirustama"]},
+      {"et": "Kodutööd", "ru": "Дела по дому", "words": ["tolmu võtma", "nõusid pesema", "triikima"]},
+      {"et": "Kui sageli?", "ru": "Как часто?", "words": ["kord nädalas", "igakuine", "iga-aastane"]}
+    ],
+    "recall": {"et": "Käin ujumas …, igal neljapäeval.", "ru": "Как часто я плаваю, если хожу в бассейн только по четвергам?", "answer": "kord nädalas"}
+  },
+  "Vaba aeg ja harrastused": {
+    "groups": [
+      {"et": "Spordivõistlus", "ru": "Соревнование", "words": ["võistkond", "treenima", "võitma"]},
+      {"et": "Kontsert", "ru": "Концерт", "words": ["koor", "esinema", "publik"]},
+      {"et": "Maal puhkamas", "ru": "Отдых за городом", "words": ["suvila", "seenel käima", "grillima"]}
+    ],
+    "recall": {"et": "Kui lauljad lavalt lahkusid, hakkas … plaksutama.", "ru": "Кто зааплодировал певцам?", "answer": "publik"}
+  },
+  "Reisimine ja transport": {
+    "groups": [
+      {"et": "Rongijaamas", "ru": "На вокзале", "words": ["piletikassa", "sõiduplaan", "perroon"]},
+      {"et": "Lennureis", "ru": "Перелёт", "words": ["pardakaart", "õhku tõusma", "maanduma"]},
+      {"et": "Tee leidmine", "ru": "Поиск дороги", "words": ["ära eksima", "teed küsima", "kohale jõudma"]}
+    ],
+    "recall": {"et": "Väravas küsiti, kas mu … on paberil või telefonis.", "ru": "Что показывают перед посадкой в самолёт вместе с паспортом?", "answer": "pardakaart"}
+  },
+  "Suhted ja suhtlemine": {
+    "groups": [
+      {"et": "Sõprus", "ru": "Дружба", "words": ["usaldama", "toetama", "austama"]},
+      {"et": "Külas", "ru": "В гостях", "words": ["kutsuma", "külaline", "külalislahke"]},
+      {"et": "Tülist rahuni", "ru": "От ссоры к миру", "words": ["tülitsema", "vabandama", "ära leppima"]}
+    ],
+    "recall": {"et": "Pean sõbra ees …, sest solvasin teda.", "ru": "Что стоит сделать, если обидел друга?", "answer": "vabandama"}
+  },
+  "Tervis ja heaolu": {
+    "groups": [
+      {"et": "Külmetuse tunnused", "ru": "Признаки простуды", "words": ["nohu", "köha", "palavik"]},
+      {"et": "Arsti juures", "ru": "У врача", "words": ["perearst", "läbi vaatama", "saatekiri"]},
+      {"et": "Apteegis", "ru": "В аптеке", "words": ["retsept", "tablett", "salv"]}
+    ],
+    "recall": {"et": "Mul on kõrge … ja kraadiklaas näitab 39 kraadi.", "ru": "О каком симптоме говорит градусник?", "answer": "palavik"}
+  },
+  "Haridus ja õppimine": {
+    "groups": [
+      {"et": "Kooli valik", "ru": "Выбор школы", "words": ["põhikool", "gümnaasium", "kutsekool"]},
+      {"et": "Enne eksamit", "ru": "Перед экзаменом", "words": ["valmistuma", "harjutama", "kordama"]},
+      {"et": "Loengul", "ru": "На лекции", "words": ["üliõpilane", "õppejõud", "keskenduma"]}
+    ],
+    "recall": {"et": "Mari on esimese kursuse … ja elab ühiselamus.", "ru": "Кто Мари, если она учится на первом курсе университета?", "answer": "üliõpilane"}
+  },
+  "Töö ja elukutse": {
+    "groups": [
+      {"et": "Tööotsing", "ru": "Поиск работы", "words": ["töökuulutus", "kandideerima", "töövestlus"]},
+      {"et": "Tööle asumine", "ru": "Выход на работу", "words": ["tööleping", "katseaeg", "tööülesanne"]},
+      {"et": "Palk", "ru": "Зарплата", "words": ["brutopalk", "netopalk", "palgatõus"]}
+    ],
+    "recall": {"et": "Minu … on summa, mis pärast maksude mahaarvamist kätte jääb.", "ru": "Как называется зарплата после вычета налогов?", "answer": "netopalk"}
+  },
+  "Sisseostud ja teenused": {
+    "groups": [
+      {"et": "Proovikabiinis", "ru": "В примерочной", "words": ["selga proovima", "kitsas", "paras"]},
+      {"et": "Kassas", "ru": "На кассе", "words": ["kliendikaart", "kaardiga maksma", "kviitung"]},
+      {"et": "Paki teekond", "ru": "Путь посылки", "words": ["saatja", "pakiautomaat", "saaja"]}
+    ],
+    "recall": {"et": "Nende pükste värvel on … ja pigistab.", "ru": "Какой пояс у брюк, если он жмёт?", "answer": "kitsas"}
+  },
+  "Toit ja jook": {
+    "groups": [
+      {"et": "Köögis", "ru": "На кухне", "words": ["koorima", "hakkima", "praadima"]},
+      {"et": "Menüü", "ru": "Меню", "words": ["eelroog", "pearoog", "magustoit"]},
+      {"et": "Maitse", "ru": "Вкус", "words": ["vürtsikas", "mõru", "maitsetu"]}
+    ],
+    "recall": {"et": "Pärast praadi toodi lauale …, seekord jäätis marjadega.", "ru": "Как называется блюдо, которое подают после основного?", "answer": "magustoit"}
+  },
+  "Keskkond, loodus ja ilm": {
+    "groups": [
+      {"et": "Talveilm", "ru": "Зимняя погода", "words": ["lörts", "libe", "pakane"]},
+      {"et": "Matkarajal", "ru": "На тропе", "words": ["raba", "oja", "küngas"]},
+      {"et": "Pakendi uus elu", "ru": "Вторая жизнь упаковки", "words": ["pakend", "sorteerima", "taaskasutama"]}
+    ],
+    "recall": {"et": "Jääs kõnnitee on nii …, et ma peaaegu kukkusin.", "ru": "Какой стала обледеневшая дорожка?", "answer": "libe"}
+  },
+  "Keel, kultuur ja meedia": {
+    "groups": [
+      {"et": "Keeled", "ru": "Языки", "words": ["emakeel", "võõrkeel", "riigikeel"]},
+      {"et": "Rahvapidu", "ru": "Народный праздник", "words": ["rahvatants", "laulupidu", "tähistama"]},
+      {"et": "Ajalehetoimetus", "ru": "Редакция газеты", "words": ["ajakirjanik", "artikkel", "pealkiri"]}
+    ],
+    "recall": {"et": "Lehes ilmunud artikli … on „Esimene lumi“.", "ru": "Как называется строка с названием статьи?", "answer": "pealkiri"}
+  },
+  "Riik ja ametiasutused": {
+    "groups": [
+      {"et": "Taotluse esitamine", "ru": "Подача заявления", "words": ["taotlus", "allkirjastama", "esitama"]},
+      {"et": "Maksud", "ru": "Налоги", "words": ["tulumaks", "deklareerima", "maksuamet"]},
+      {"et": "Valimispäev", "ru": "День выборов", "words": ["erakond", "kandidaat", "hääletama"]}
+    ],
+    "recall": {"et": "Läheme pühapäeval …, sest tahame oma kandidaati toetada.", "ru": "Что мы будем делать на избирательном участке?", "answer": "hääletama"}
+  },
+  "Üldsõnavara": {
+    "groups": [
+      {"et": "Mõtete järjekord", "ru": "Порядок мыслей", "words": ["esiteks", "lisaks", "kokkuvõtteks"]},
+      {"et": "Põhjus ja tagajärg", "ru": "Причина и следствие", "words": ["kuna", "seega", "seetõttu"]},
+      {"et": "Kui palju?", "ru": "Сколько?", "words": ["umbes", "vähemalt", "piisavalt"]}
+    ],
+    "recall": {"et": "Saalis on … sada kohta, aga täpset arvu ma ei tea.", "ru": "Как сказать «приблизительно», называя число мест?", "answer": "umbes"}
+  }
+}

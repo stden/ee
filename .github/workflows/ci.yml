@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend · types, tests, coverage, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MISE_ENABLE_TOOLS: node
+      EESTI_BUILD_DIR: ${{ github.workspace }}-build
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Node from mise.toml
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          cache_key_prefix: mise-node
+      - name: Cache npm downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json', 'mise.toml') }}
+      - run: npm ci
+      - name: Check Svelte and TypeScript
+        run: npm run check
+      - name: Run Node tests
+        run: npm run test:unit
+      - name: Run all Vitest tests and enforce coverage thresholds
+        run: npm run test:coverage
+      - name: Save coverage report
+        if: ${{ always() && hashFiles('frontend/coverage/coverage-summary.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Build production frontend
+        working-directory: .
+        run: mise run frontend:build
+      - name: Save frontend build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: frontend-build
+          path: ${{ env.EESTI_BUILD_DIR }}/frontend/
+          retention-days: 14
+          if-no-files-found: error
+
+  backend:
+    name: Backend · Rust, PostgreSQL, BDD, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MISE_ENABLE_TOOLS: rust
+      CARGO_TERM_COLOR: always
+      # Одноразовая база service container; секреты рабочего сервера не нужны.
+      EESTI_TEST_DATABASE_URL: postgres://eesti:eesti@127.0.0.1:5432/eesti_trainer_test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: eesti
+          POSTGRES_PASSWORD: eesti
+          POSTGRES_DB: eesti_trainer_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eesti -d eesti_trainer_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Rust from mise.toml
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          cache_key_prefix: mise-rust
+      - name: Cache Cargo dependencies and build output
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: backend
+      - name: Verify test database and seed dictionaries
+        run: |
+          : "${EESTI_TEST_DATABASE_URL:?test database URL is required}"
+          case "$EESTI_TEST_DATABASE_URL" in
+            *_test) ;;
+            *) printf 'Expected a dedicated database ending in _test\n' >&2; exit 1 ;;
+          esac
+          EESTI_DATABASE_URL="$EESTI_TEST_DATABASE_URL" \
+            cargo run --locked --manifest-path backend/Cargo.toml \
+            --package eesti-trainer-backend -- seed
+      - name: Run all workspace tests, BDD and documentation tests
+        run: cargo test --locked --manifest-path backend/Cargo.toml --workspace
+      - name: Build release binaries
+        run: cargo build --release --locked --manifest-path backend/Cargo.toml --workspace
+
+  generators:
+    name: Generators · morphology, pictures, artwork
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MISE_ENABLE_TOOLS: node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Node from mise.toml
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          cache_key_prefix: mise-node
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install morphology dependencies
+        run: python -m pip install -r tools/requirements.txt
+      - name: Install ImageMagick 7 without FUSE
+        run: |
+          task_imagemagick_dir="$RUNNER_TEMP/imagemagick"
+          mkdir -p "$task_imagemagick_dir"
+          cd "$task_imagemagick_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36-x86_64.AppImage \
+            --output ImageMagick.AppImage
+          printf '%s  %s\n' \
+            68cca0053a8f82206e72400014f32f4b654e9807f45928a2325a1d14d695fb3a \
+            ImageMagick.AppImage | sha256sum --check
+          chmod +x ImageMagick.AppImage
+          ./ImageMagick.AppImage --appimage-extract > /dev/null
+          ln -s "$task_imagemagick_dir/squashfs-root/AppRun" "$task_imagemagick_dir/magick"
+          printf '%s\n' "$task_imagemagick_dir" >> "$GITHUB_PATH"
+      - name: Check ImageMagick installation
+        run: magick -version
+      - name: Test morphology and static verb reference
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - name: Test TypeScript picture mappings
+        run: npx --yes tsx@4.23.15 --test tools/test_gen_verb_pictures.ts
+      - name: Test artwork cropping and manifest validation
+        run: node --test tools/test_build_word_pictures.mjs
+      - name: Build all educational illustrations
+        run: node tools/build_word_pictures.mjs "$RUNNER_TEMP/word-pictures"
