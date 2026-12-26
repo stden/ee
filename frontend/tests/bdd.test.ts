@@ -1,7 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterEach, beforeEach, expect, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, expect, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within, type RenderResult } from '@testing-library/svelte';
 import ExternalCaseTrainer from '../src/lib/ExternalCaseTrainer.svelte';
 import HomeworkPage from '../src/lib/HomeworkPage.svelte';
@@ -490,12 +492,22 @@ steps.define(/^отправка формы \/verb\/ предотвращена$/
 
 let seoDistDir = '';
 
+// Генератор SEO-файлов не зависит от результата vite build, поэтому тест запускает его
+// во временный каталог: frontend/dist на шаге тестов может отсутствовать (как в CI).
+afterAll(() => {
+  if (seoDistDir) rmSync(seoDistDir, { recursive: true, force: true });
+});
+
 function readDistFile(relPath: string): string {
   return readFileSync(resolve(seoDistDir, relPath), 'utf8');
 }
 
 steps.define(/^прочитана директория сборки dist тренажёра ee\.hara\.center$/, () => {
-  seoDistDir = resolve(here, '..', 'dist');
+  if (seoDistDir) return;
+  seoDistDir = mkdtempSync(join(tmpdir(), 'ee-seo-dist-'));
+  execFileSync(process.execPath, [resolve(here, '..', 'scripts', 'generate-seo-pages.mjs'), seoDistDir], {
+    stdio: 'pipe',
+  });
 });
 
 steps.define(

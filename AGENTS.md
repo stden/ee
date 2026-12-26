@@ -44,7 +44,7 @@ Frontend (run inside `frontend/`):
 
 - `npm install`: only when `node_modules` is missing or `package-lock.json` changed.
 - `npm run dev`, `npm run build`, `npm run preview`.
-- Prefer `mise run frontend:build` for the cached, guarded staging build. A direct `npm run build` uses `frontend/dist`, so always pass an external `--outDir` when working in the live checkout.
+- Prefer `mise run frontend:build` for the cached, guarded staging build. A direct `npm run build` uses `frontend/dist`, so always pass an external `--outDir` when working in the live checkout. The `seo-pages` plugin in `vite.config.ts` runs `scripts/generate-seo-pages.mjs` on the real `outDir` (SEO guides, sitemap, robots.txt, llms.txt, IndexNow key); the BDD test `seo_guides.feature` runs the same generator into a temporary directory, so it needs no prior build.
 - `npm run check`: svelte-check plus `tsc` for the Node config. It must report 0 errors.
 - `node --test tests/wordCards.test.mjs tests/estonianSpeech.test.mjs`: list the files. `node --test tests/` fails on Node 24 because it treats the directory as a file.
 - `npm test`: all existing Node test files plus Vitest helper/component tests (including Russian Gherkin BDD scenarios in `frontend/tests/features/*.feature` run via `frontend/tests/bdd.test.ts`). `npm run test:unit` and `npm run test:components` run them separately.
