@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ORIGIN = 'https://ee.hara.center';
-const DIST_DIR = path.resolve(import.meta.dirname, '..', 'dist');
+// Каталог сборки: первый аргумент (его передаёт vite-плагин с учётом --outDir и тест), по умолчанию frontend/dist.
+const DIST_DIR = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, '..', 'dist'));
 const TODAY = new Date().toISOString().slice(0, 10);
 const INDEXNOW_KEY = 'be512705131169ad31aeaf055e6990f8';
 
