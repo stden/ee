@@ -5,16 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-seo-pages.mjs",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
     "test": "npm run test:unit && npm run test:components",
     "test:unit": "node --test tests/wordCards.test.mjs tests/estonianSpeech.test.mjs tests/readingDialogue.test.mjs tests/maDaPictureItems.test.mjs tests/chatgptPrompt.test.mjs",
     "test:components": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:e2e": "playwright test",
+    "test:e2e:prod": "E2E_TARGET=prod playwright test",
+    "test:coverage": "vitest run --coverage",
+    "bench": "vitest bench --run"
   },
   "devDependencies": {
     "@jridgewell/trace-mapping": "^0.3.31",
+    "@playwright/test": "^1.66.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@testing-library/svelte": "^5.4.2",
     "@tsconfig/svelte": "^5.0.9",

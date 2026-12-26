@@ -2,10 +2,10 @@ use actix_web::dev::Server;
 use actix_web::{get, post, web, App, HttpResponse, HttpServer, Responder};
 use deadpool_postgres::{Manager, Pool};
 use eesti_trainer_core::schema::CREATE_DICTIONARY;
-use eesti_trainer_core::{FormColor, FORMS, N_ONLY, PLAIN};
+use eesti_trainer_core::{CefrLevel, FormColor, FORMS, N_ONLY, PLAIN};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, VecDeque};
-use std::net::{IpAddr, Ipv6Addr};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 use std::sync::{LazyLock, Mutex};
 use std::time::{Duration, Instant};
 use tokio_postgres::NoTls;
@@ -18,27 +18,47 @@ const PROGRESS_RATE_WINDOW: Duration = Duration::from_secs(60);
 const PROGRESS_RATE_MAX_REQUESTS: usize = 120;
 const PROGRESS_RATE_MAX_KEYS: usize = 4096;
 
-static PROGRESS_LIMITER: LazyLock<Mutex<HashMap<String, VecDeque<Instant>>>> =
-    LazyLock::new(|| Mutex::new(HashMap::new()));
+/// Ключ ограничения частоты запросов к `/progress`: IPv4, `/64`-префикс IPv6 или неизвестный источник.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum ClientRateKey {
+    IpV4(Ipv4Addr),
+    IpV6Prefix(Ipv6Addr),
+    Unknown,
+}
 
-fn normalize_ip_key(ip: IpAddr) -> String {
-    match ip {
-        IpAddr::V4(v4) => v4.to_string(),
-        IpAddr::V6(v6) => {
-            let seg = v6.segments();
-            Ipv6Addr::new(seg[0], seg[1], seg[2], seg[3], 0, 0, 0, 0).to_string()
+impl ClientRateKey {
+    fn from_ip(ip: IpAddr) -> Self {
+        match ip {
+            IpAddr::V4(v4) => Self::IpV4(v4),
+            IpAddr::V6(v6) => {
+                let seg = v6.segments();
+                Self::IpV6Prefix(Ipv6Addr::new(seg[0], seg[1], seg[2], seg[3], 0, 0, 0, 0))
+            }
         }
     }
 }
 
-fn client_rate_key(req: &actix_web::HttpRequest) -> String {
+impl std::fmt::Display for ClientRateKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::IpV4(v4) => write!(f, "{v4}"),
+            Self::IpV6Prefix(v6) => write!(f, "{v6}"),
+            Self::Unknown => f.write_str("unknown"),
+        }
+    }
+}
+
+static PROGRESS_LIMITER: LazyLock<Mutex<HashMap<ClientRateKey, VecDeque<Instant>>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+
+fn client_rate_key(req: &actix_web::HttpRequest) -> ClientRateKey {
     let headers = req.headers();
     if let Some(ip) = headers
         .get("x-real-ip")
         .and_then(|v| v.to_str().ok())
         .and_then(|s| s.trim().parse::<IpAddr>().ok())
     {
-        return normalize_ip_key(ip);
+        return ClientRateKey::from_ip(ip);
     }
     if let Some(xff) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok()) {
         if let Some(ip) = xff
@@ -46,15 +66,15 @@ fn client_rate_key(req: &actix_web::HttpRequest) -> String {
             .filter_map(|part| part.trim().parse::<IpAddr>().ok())
             .next()
         {
-            return normalize_ip_key(ip);
+            return ClientRateKey::from_ip(ip);
         }
     }
     req.peer_addr()
-        .map(|addr| normalize_ip_key(addr.ip()))
-        .unwrap_or_else(|| "unknown".to_string())
+        .map(|addr| ClientRateKey::from_ip(addr.ip()))
+        .unwrap_or(ClientRateKey::Unknown)
 }
 
-fn allow_progress_request(key: &str) -> bool {
+fn allow_progress_request(key: ClientRateKey) -> bool {
     allow_progress_request_at(
         &PROGRESS_LIMITER,
         key,
@@ -64,14 +84,14 @@ fn allow_progress_request(key: &str) -> bool {
 }
 
 fn allow_progress_request_at(
-    limiter: &Mutex<HashMap<String, VecDeque<Instant>>>,
-    key: &str,
+    limiter: &Mutex<HashMap<ClientRateKey, VecDeque<Instant>>>,
+    key: ClientRateKey,
     now: Instant,
     limit: usize,
 ) -> bool {
     let mut map = limiter.lock().unwrap_or_else(|poison| poison.into_inner());
     let cutoff = now.checked_sub(PROGRESS_RATE_WINDOW).unwrap_or(now);
-    if map.len() >= PROGRESS_RATE_MAX_KEYS && !map.contains_key(key) {
+    if map.len() >= PROGRESS_RATE_MAX_KEYS && !map.contains_key(&key) {
         map.retain(|_, times| {
             while times.front().is_some_and(|&t| t < cutoff) {
                 times.pop_front();
@@ -82,7 +102,7 @@ fn allow_progress_request_at(
             return false;
         }
     }
-    let times = map.entry(key.to_string()).or_default();
+    let times = map.entry(key).or_default();
     while times.front().is_some_and(|&t| t < cutoff) {
         times.pop_front();
     }
@@ -93,13 +113,69 @@ fn allow_progress_request_at(
     true
 }
 
+/// Идентификатор слова или цвета в API.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
+#[serde(transparent)]
+struct WordId(u32);
+
+impl WordId {
+    const fn from_db(id: i32) -> Self {
+        Self(id as u32)
+    }
+}
+
+/// Идентификатор глагола.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+struct VerbId(u32);
+
+impl VerbId {
+    const fn from_db(id: i32) -> Self {
+        Self(id as u32)
+    }
+
+    const fn as_i32(self) -> i32 {
+        self.0 as i32
+    }
+}
+
+/// Идентификатор пары чередования ступеней.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
+#[serde(transparent)]
+struct GradationId(u32);
+
+impl GradationId {
+    const fn from_db(id: i32) -> Self {
+        Self(id as u32)
+    }
+}
+
+/// Идентификатор темы словаря B1.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+struct ThemeId(i32);
+
+/// Перевод на турецкий язык; в JSON сериализуется прозрачно как строка.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+struct TurkishWord(String);
+
+impl TurkishWord {
+    fn new(value: impl Into<String>) -> Self {
+        Self(value.into())
+    }
+
+    fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
 #[derive(Serialize)]
 struct Word {
-    id: u32,
+    id: WordId,
     word: String,
     translation: String,
     ru: String,
-    tr: String,
+    tr: TurkishWord,
     difficulty: String,
     picture: Option<String>,
 }
@@ -946,25 +1022,60 @@ const COLORS: &[(u32, &str, &str, &str, &str)] = &[
 
 #[derive(Serialize)]
 struct Verb {
-    id: u32,
+    id: VerbId,
     ma: String,
     da: String,
     n: String,
     en: String,
     ru: String,
-    tr: String,
+    tr: TurkishWord,
     // Выделение как на листе учителя: "forms" — даны все три формы, "n" — выделена только форма N, "" — без выделения.
     highlight: String,
     picture: Option<String>,
     // Цвет подсветки каждой формы: green, yellow, cyan, magenta или null — без подсветки.
-    ma_color: Option<String>,
-    da_color: Option<String>,
-    n_color: Option<String>,
-    level: String,
+    ma_color: Option<FormColor>,
+    da_color: Option<FormColor>,
+    n_color: Option<FormColor>,
+    #[serde(serialize_with = "serialize_verb_level")]
+    level: Option<CefrLevel>,
+}
+
+fn serialize_verb_level<S: serde::Serializer>(
+    level: &Option<CefrLevel>,
+    serializer: S,
+) -> Result<S::Ok, S::Error> {
+    serializer.serialize_str(level.map_or("", CefrLevel::as_str))
+}
+
+fn parse_verb_level(
+    raw: &str,
+) -> Result<Option<CefrLevel>, eesti_trainer_core::ParseCefrLevelError> {
+    if raw.is_empty() {
+        Ok(None)
+    } else {
+        raw.parse::<CefrLevel>().map(Some)
+    }
+}
+
+fn parse_optional_color(
+    raw: Option<String>,
+) -> Result<Option<FormColor>, eesti_trainer_core::ParseFormColorError> {
+    raw.map(|value| value.parse::<FormColor>()).transpose()
 }
 
 // (id, MA, DA, N, английский, русский, выделение, картинка)
-const VERBS: &[(u32, &str, &str, &str, &str, &str, &str, Option<&str>)] = &[
+type VerbRow = (
+    u32,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    Option<&'static str>,
+);
+
+const VERBS: &[VerbRow] = &[
     (1, "olema", "olla", "olen", "to be", "быть", PLAIN, None),
     (
         2,
@@ -1700,13 +1811,13 @@ const FORM_COLORS: &[(&str, FormColor)] = &[
 
 #[derive(Serialize)]
 struct Gradation {
-    id: u32,
+    id: GradationId,
     group: String,
     sg: String,
     pl: String,
     en: String,
     ru: String,
-    tr: String,
+    tr: TurkishWord,
     picture: Option<String>,
 }
 
@@ -1717,7 +1828,17 @@ const GROUP_LOSS: &str =
 
 // Квадратные скобки отмечают часть слова, которая меняется при чередовании ступеней.
 // (id, группа, единственное, множественное, английский, русский, картинка)
-const GRADATION: &[(u32, &str, &str, &str, &str, &str, Option<&str>)] = &[
+type GradationRow = (
+    u32,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    Option<&'static str>,
+);
+
+const GRADATION: &[GradationRow] = &[
     (
         1,
         GROUP_CONSONANT,
@@ -1938,7 +2059,7 @@ struct B1Theme {
     en: String,
     ru: String,
     #[serde(default)]
-    tr: String,
+    tr: TurkishWord,
     words: Vec<B1Word>,
 }
 
@@ -1948,24 +2069,24 @@ struct B1Word {
     en: String,
     ru: String,
     #[serde(default)]
-    tr: String,
+    tr: TurkishWord,
 }
 
 #[derive(Deserialize)]
 struct B1VerbsCatalog {
-    levels: HashMap<String, String>,
+    levels: HashMap<String, CefrLevel>,
     verbs: Vec<B1VerbSeed>,
 }
 
 #[derive(Deserialize)]
 struct B1VerbSeed {
-    id: u32,
+    id: VerbId,
     ma: String,
     da: String,
     n: String,
     en: String,
     ru: String,
-    level: String,
+    level: CefrLevel,
 }
 
 #[derive(Deserialize)]
@@ -1973,17 +2094,34 @@ struct TurkishTranslation {
     word: String,
     en: String,
     ru: String,
-    tr: String,
+    tr: TurkishWord,
 }
 
-type TurkishTranslations = HashMap<(String, String, String), String>;
+/// Контекстный ключ турецкого перевода: одинаковое эстонское слово может переводиться по-разному.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+struct TranslationKey {
+    word: String,
+    en: String,
+    ru: String,
+}
+
+type TurkishTranslations = HashMap<TranslationKey, TurkishWord>;
 
 fn turkish_translations() -> Result<TurkishTranslations, serde_json::Error> {
     let entries: Vec<TurkishTranslation> =
         serde_json::from_str(include_str!("../data/turkish_translations.json"))?;
     Ok(entries
         .into_iter()
-        .map(|entry| ((entry.word, entry.en, entry.ru), entry.tr))
+        .map(|entry| {
+            (
+                TranslationKey {
+                    word: entry.word,
+                    en: entry.en,
+                    ru: entry.ru,
+                },
+                entry.tr,
+            )
+        })
         .collect())
 }
 
@@ -1992,11 +2130,14 @@ fn turkish_translation<'a>(
     word: &str,
     en: &str,
     ru: &str,
-) -> Result<&'a str, std::io::Error> {
+) -> Result<&'a TurkishWord, std::io::Error> {
     catalog
-        .get(&(word.into(), en.into(), ru.into()))
-        .map(String::as_str)
-        .filter(|translation| !translation.trim().is_empty())
+        .get(&TranslationKey {
+            word: word.into(),
+            en: en.into(),
+            ru: ru.into(),
+        })
+        .filter(|translation| !translation.as_str().trim().is_empty())
         .ok_or_else(|| {
             std::io::Error::new(
                 std::io::ErrorKind::InvalidData,
@@ -2005,11 +2146,11 @@ fn turkish_translation<'a>(
         })
 }
 
-fn form_color(form: &str) -> Option<&'static str> {
+fn form_color(form: &str) -> Option<FormColor> {
     FORM_COLORS
         .iter()
         .find(|(word, _)| *word == form)
-        .map(|(_, color)| color.as_str())
+        .map(|(_, color)| *color)
 }
 
 // Копирует весь словарь в базу одной транзакцией. Таблицы очищаются и заполняются заново,
@@ -2039,7 +2180,7 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
     )
     .await?;
     for &(id, word, translation, ru, difficulty) in EXERCISES {
-        let tr = turkish_translation(&turkish, word, translation, ru)?;
+        let tr = turkish_translation(&turkish, word, translation, ru)?.as_str();
         tx.execute(
             INSERT_EXERCISE,
             &[&(id as i32), &word, &translation, &ru, &difficulty, &tr],
@@ -2047,7 +2188,7 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
         .await?;
     }
     for &(id, word, translation, ru, swatch) in COLORS {
-        let tr = turkish_translation(&turkish, word, translation, ru)?;
+        let tr = turkish_translation(&turkish, word, translation, ru)?.as_str();
         tx.execute(
             INSERT_COLOR,
             &[&(id as i32), &word, &translation, &ru, &swatch, &tr],
@@ -2055,12 +2196,17 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
         .await?;
     }
     for &(id, ma, da, n, translation, ru, highlight, picture) in VERBS {
-        let tr = turkish_translation(&turkish, ma, translation, ru)?;
-        let (ma_color, da_color, n_color) = (form_color(ma), form_color(da), form_color(n));
+        let tr = turkish_translation(&turkish, ma, translation, ru)?.as_str();
+        let (ma_color, da_color, n_color) = (
+            form_color(ma).map(FormColor::as_str),
+            form_color(da).map(FormColor::as_str),
+            form_color(n).map(FormColor::as_str),
+        );
         let level = verb_catalog
             .levels
             .get(ma)
-            .map(String::as_str)
+            .copied()
+            .map(CefrLevel::as_str)
             .unwrap_or("");
         tx.execute(
             INSERT_VERB,
@@ -2083,13 +2229,14 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
         .await?;
     }
     for verb in &verb_catalog.verbs {
-        let tr = turkish_translation(&turkish, &verb.ma, &verb.en, &verb.ru)?;
+        let tr = turkish_translation(&turkish, &verb.ma, &verb.en, &verb.ru)?.as_str();
         let empty = "";
         let none: Option<&str> = None;
+        let level = verb.level.as_str();
         tx.execute(
             INSERT_VERB,
             &[
-                &(verb.id as i32),
+                &verb.id.as_i32(),
                 &verb.ma,
                 &verb.da,
                 &verb.n,
@@ -2101,14 +2248,14 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
                 &none,
                 &none,
                 &tr,
-                &verb.level,
+                &level,
             ],
         )
         .await?;
     }
     for &(id, group, sg, pl, translation, ru, picture) in GRADATION {
         let word = sg.replace(['[', ']'], "").to_lowercase();
-        let tr = turkish_translation(&turkish, &word, translation, ru)?;
+        let tr = turkish_translation(&turkish, &word, translation, ru)?.as_str();
         tx.execute(
             INSERT_GRADATION,
             &[
@@ -2126,14 +2273,14 @@ async fn seed_dictionary(pool: &Pool) -> Result<(), Box<dyn std::error::Error + 
     }
     for (index, theme) in vocabulary.themes.iter().enumerate() {
         let theme_id = index as i32 + 1;
-        let tr = turkish_translation(&turkish, &theme.theme, &theme.en, &theme.ru)?;
+        let tr = turkish_translation(&turkish, &theme.theme, &theme.en, &theme.ru)?.as_str();
         tx.execute(
             INSERT_B1_THEME,
             &[&theme_id, &theme.theme, &theme.ru, &theme.en, &tr],
         )
         .await?;
         for word in &theme.words {
-            let tr = turkish_translation(&turkish, &word.word, &word.en, &word.ru)?;
+            let tr = turkish_translation(&turkish, &word.word, &word.en, &word.ru)?.as_str();
             tx.execute(
                 INSERT_B1_WORD,
                 &[&theme_id, &word.word, &word.en, &word.ru, &tr],
@@ -2177,11 +2324,11 @@ async fn get_exercises(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web:
     let words: Vec<Word> = rows
         .iter()
         .map(|row| Word {
-            id: row.get::<_, i32>("id") as u32,
+            id: WordId::from_db(row.get("id")),
             word: row.get("word"),
             translation: row.get("translation"),
             ru: row.get("ru"),
-            tr: row.get("tr"),
+            tr: TurkishWord::new(row.get::<_, String>("tr")),
             difficulty: row.get("difficulty"),
             picture: None,
         })
@@ -2196,11 +2343,11 @@ async fn get_colors(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Er
     let colors: Vec<Word> = rows
         .iter()
         .map(|row| Word {
-            id: row.get::<_, i32>("id") as u32,
+            id: WordId::from_db(row.get("id")),
             word: row.get("word"),
             translation: row.get("translation"),
             ru: row.get("ru"),
-            tr: row.get("tr"),
+            tr: TurkishWord::new(row.get::<_, String>("tr")),
             difficulty: "Beginner".into(),
             picture: Some(row.get("swatch")),
         })
@@ -2212,24 +2359,27 @@ async fn get_colors(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Er
 async fn get_verbs(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web::Error> {
     let client = pool.get().await.map_err(db_error)?;
     let rows = client.query(SELECT_VERBS, &[]).await.map_err(db_error)?;
-    let verbs: Vec<Verb> = rows
+    let verbs = rows
         .iter()
-        .map(|row| Verb {
-            id: row.get::<_, i32>("id") as u32,
-            ma: row.get("ma"),
-            da: row.get("da"),
-            n: row.get("n"),
-            en: row.get("translation"),
-            ru: row.get("ru"),
-            tr: row.get("tr"),
-            highlight: row.get("highlight"),
-            picture: row.get("picture"),
-            ma_color: row.get("ma_color"),
-            da_color: row.get("da_color"),
-            n_color: row.get("n_color"),
-            level: row.get("level"),
+        .map(|row| {
+            let raw_level: String = row.get("level");
+            Ok(Verb {
+                id: VerbId::from_db(row.get("id")),
+                ma: row.get("ma"),
+                da: row.get("da"),
+                n: row.get("n"),
+                en: row.get("translation"),
+                ru: row.get("ru"),
+                tr: TurkishWord::new(row.get::<_, String>("tr")),
+                highlight: row.get("highlight"),
+                picture: row.get("picture"),
+                ma_color: parse_optional_color(row.get("ma_color")).map_err(db_error)?,
+                da_color: parse_optional_color(row.get("da_color")).map_err(db_error)?,
+                n_color: parse_optional_color(row.get("n_color")).map_err(db_error)?,
+                level: parse_verb_level(&raw_level).map_err(db_error)?,
+            })
         })
-        .collect();
+        .collect::<Result<Vec<Verb>, actix_web::Error>>()?;
     Ok(HttpResponse::Ok().json(verbs))
 }
 
@@ -2243,13 +2393,13 @@ async fn get_gradation(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web:
     let pairs: Vec<Gradation> = rows
         .iter()
         .map(|row| Gradation {
-            id: row.get::<_, i32>("id") as u32,
+            id: GradationId::from_db(row.get("id")),
             group: row.get("grp"),
             sg: row.get("sg"),
             pl: row.get("pl"),
             en: row.get("translation"),
             ru: row.get("ru"),
-            tr: row.get("tr"),
+            tr: TurkishWord::new(row.get::<_, String>("tr")),
             picture: row.get("picture"),
         })
         .collect();
@@ -2264,16 +2414,16 @@ async fn get_vocabulary(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web
         .query(SELECT_THEME_WORDS, &[])
         .await
         .map_err(db_error)?;
-    let mut words_by_theme: HashMap<i32, Vec<B1Word>> = HashMap::new();
+    let mut words_by_theme: HashMap<ThemeId, Vec<B1Word>> = HashMap::new();
     for row in &word_rows {
         let word = B1Word {
             word: row.get("word"),
             en: row.get("translation"),
             ru: row.get("ru"),
-            tr: row.get("tr"),
+            tr: TurkishWord::new(row.get::<_, String>("tr")),
         };
         words_by_theme
-            .entry(row.get("theme_id"))
+            .entry(ThemeId(row.get("theme_id")))
             .or_default()
             .push(word);
     }
@@ -2282,14 +2432,55 @@ async fn get_vocabulary(pool: web::Data<Pool>) -> Result<HttpResponse, actix_web
         .map(|row| B1Theme {
             theme: row.get("theme"),
             ru: row.get("ru"),
-            tr: row.get("tr"),
+            tr: TurkishWord::new(row.get::<_, String>("tr")),
             en: row.get("translation"),
             words: words_by_theme
-                .remove(&row.get::<_, i32>("id"))
+                .remove(&ThemeId(row.get("id")))
                 .unwrap_or_default(),
         })
         .collect();
     Ok(HttpResponse::Ok().json(B1Vocabulary { themes }))
+}
+
+struct NormalizedWord(String);
+struct StudentAnswer(String);
+
+enum ProgressInputError {
+    EmptyWord,
+    TooLong,
+}
+
+impl ProgressInputError {
+    const fn message(self) -> &'static str {
+        match self {
+            Self::EmptyWord => "word is empty",
+            Self::TooLong => "input too long",
+        }
+    }
+}
+
+struct ProgressSubmission {
+    word: NormalizedWord,
+    answer: StudentAnswer,
+    correct: bool,
+}
+
+impl ProgressSubmission {
+    fn parse(raw: &Answer) -> Result<Self, ProgressInputError> {
+        let word = raw.word.trim().to_lowercase();
+        let answer = raw.answer.trim();
+        if word.is_empty() {
+            return Err(ProgressInputError::EmptyWord);
+        }
+        if word.chars().count() > MAX_WORD_CHARS || answer.chars().count() > MAX_ANSWER_CHARS {
+            return Err(ProgressInputError::TooLong);
+        }
+        Ok(Self {
+            word: NormalizedWord(word),
+            answer: StudentAnswer(answer.to_string()),
+            correct: raw.correct,
+        })
+    }
 }
 
 #[get("/progress")]
@@ -2319,26 +2510,32 @@ async fn record_answer(
         return Ok(HttpResponse::Forbidden().body("origin required"));
     }
     let key = client_rate_key(&req);
-    if !allow_progress_request(&key) {
+    if !allow_progress_request(key) {
         return Ok(HttpResponse::TooManyRequests().body("rate limit exceeded"));
     }
-    let word = answer.word.trim().to_lowercase();
-    let answer_text = answer.answer.trim();
-    if word.is_empty() {
-        return Ok(HttpResponse::BadRequest().body("word is empty"));
-    }
-    if word.chars().count() > MAX_WORD_CHARS || answer_text.chars().count() > MAX_ANSWER_CHARS {
-        return Ok(HttpResponse::BadRequest().body("input too long"));
-    }
+    let submission = match ProgressSubmission::parse(&answer) {
+        Ok(submission) => submission,
+        Err(error) => return Ok(HttpResponse::BadRequest().body(error.message())),
+    };
     let mut client = pool.get().await.map_err(db_error)?;
     let transaction = client.transaction().await.map_err(db_error)?;
     let sql = format!("{UPSERT_ANSWER} RETURNING {PROGRESS_COLUMNS}");
     let row = transaction
-        .query_one(sql.as_str(), &[&word, &(answer.correct as i32)])
+        .query_one(
+            sql.as_str(),
+            &[&submission.word.0, &(submission.correct as i32)],
+        )
         .await
         .map_err(db_error)?;
     transaction
-        .execute(INSERT_ANSWER, &[&word, &answer_text, &answer.correct])
+        .execute(
+            INSERT_ANSWER,
+            &[
+                &submission.word.0,
+                &submission.answer.0,
+                &submission.correct,
+            ],
+        )
         .await
         .map_err(db_error)?;
     let _ = transaction

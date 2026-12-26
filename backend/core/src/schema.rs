@@ -162,4 +162,17 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn nullable_columns_are_subsets_of_editable_columns() {
+        for table in TABLES {
+            for col in table.nullable {
+                assert!(
+                    table.columns.contains(col),
+                    "nullable колонка {}.{col} отсутствует в columns",
+                    table.name
+                );
+            }
+        }
+    }
 }

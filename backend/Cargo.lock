@@ -901,6 +901,9 @@ dependencies = [
 [[package]]
 name = "eesti-trainer-core"
 version = "0.1.0"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "eesti-trainer-mcp"

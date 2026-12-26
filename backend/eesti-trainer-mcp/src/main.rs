@@ -1,6 +1,6 @@
 use deadpool_postgres::{Manager, Pool};
 use eesti_trainer_core::schema::{Table, TABLES};
-use eesti_trainer_core::{normalize, FormColor, HIGHLIGHTS, LEARNED_STREAK};
+use eesti_trainer_core::{normalize, CefrLevel, FormColor, HIGHLIGHTS, LEARNED_STREAK};
 use rmcp::{
     handler::server::wrapper::Parameters,
     model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig},
@@ -168,11 +168,26 @@ fn find_table(name: &str) -> Result<&'static Table, ErrorData> {
 }
 
 // SQL-тип колонки: ключи и theme_id — целые числа, остальные — текст.
-fn sql_type(column: &str) -> &'static str {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum SqlType {
+    Integer,
+    Text,
+}
+
+impl SqlType {
+    const fn as_str(self) -> &'static str {
+        match self {
+            Self::Integer => "integer",
+            Self::Text => "text",
+        }
+    }
+}
+
+fn sql_type(column: &str) -> SqlType {
     if column == "id" || column == "theme_id" {
-        "integer"
+        SqlType::Integer
     } else {
-        "text"
+        SqlType::Text
     }
 }
 
@@ -195,14 +210,14 @@ fn clean_value(table: &Table, column: &str, value: Option<&str>) -> Result<Optio
         };
     };
     match column {
-        "ma_color" | "da_color" | "n_color" if !color_names().contains(&text) => Err(format!(
+        "ma_color" | "da_color" | "n_color" if text.parse::<FormColor>().is_err() => Err(format!(
             "цвет {column}: допустимы {}",
             color_names().join(", ")
         )),
         "highlight" if !HIGHLIGHTS.contains(&text) => {
             Err("highlight: допустимы forms, n или пустая строка".to_string())
         }
-        "level" if !matches!(text, "" | "A1" | "A2" | "B1") => {
+        "level" if !text.is_empty() && text.parse::<CefrLevel>().is_err() => {
             Err("level: допустимы A1, A2, B1 или пустая строка".to_string())
         }
         "swatch" if !is_hex_color(text) => {
@@ -427,7 +442,7 @@ impl TrainerTools {
                 let skipped = table.nullable.contains(column)
                     || *column == "highlight"
                     || *column == "level"
-                    || sql_type(column) == "integer";
+                    || sql_type(column) == SqlType::Integer;
                 if skipped {
                     continue;
                 }
@@ -477,10 +492,14 @@ impl TrainerTools {
             &mut problems,
         )
         .await?;
-        let sql = "SELECT id::text AS id FROM verbs WHERE level NOT IN ('', 'A1', 'A2', 'B1')";
+        let level_list = std::iter::once("''".to_string())
+            .chain(CefrLevel::ALL.iter().map(|level| format!("'{level}'")))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let sql = format!("SELECT id::text AS id FROM verbs WHERE level NOT IN ({level_list})");
         collect_problems(
             &client,
-            sql,
+            &sql,
             "verbs",
             "неизвестное значение level",
             &mut problems,
@@ -537,7 +556,7 @@ impl TrainerTools {
             "UPDATE {table} SET {field} = ($1::text)::{ty} WHERE {key} = $2::bigint",
             table = table.name,
             field = args.field,
-            ty = sql_type(&args.field),
+            ty = sql_type(&args.field).as_str(),
             key = table.key,
         );
         let changed = self
@@ -607,7 +626,7 @@ impl TrainerTools {
         let placeholders: Vec<String> = names
             .iter()
             .enumerate()
-            .map(|(index, column)| format!("(${}::text)::{}", index + 1, sql_type(column)))
+            .map(|(index, column)| format!("(${}::text)::{}", index + 1, sql_type(column).as_str()))
             .collect();
         let sql = format!(
             "INSERT INTO {} ({}) VALUES ({}) RETURNING {}",

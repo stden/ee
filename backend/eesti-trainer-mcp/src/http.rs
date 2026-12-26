@@ -18,12 +18,14 @@ use deadpool_postgres::Pool;
 use rmcp::transport::streamable_http_server::{
     session::local::LocalSessionManager, StreamableHttpServerConfig, StreamableHttpService,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, VecDeque};
 use std::convert::Infallible;
+use std::fmt;
 use std::net::{IpAddr, Ipv6Addr, SocketAddr};
+use std::str::FromStr;
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::{Duration, Instant};
 use subtle::ConstantTimeEq;
@@ -86,10 +88,31 @@ impl<S: Send + Sync> FromRequestParts<S> for ClientIp {
     }
 }
 
-fn check_oauth_rate(bucket: &str, client_ip: &str, limit: usize) -> bool {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum OAuthRateBucket {
+    Register,
+    AuthorizeGet,
+    AuthorizePost,
+    Token,
+    Revoke,
+}
+
+impl OAuthRateBucket {
+    const fn as_str(self) -> &'static str {
+        match self {
+            Self::Register => "register",
+            Self::AuthorizeGet => "authorize_get",
+            Self::AuthorizePost => "authorize_post",
+            Self::Token => "token",
+            Self::Revoke => "revoke",
+        }
+    }
+}
+
+fn check_oauth_rate(bucket: OAuthRateBucket, client_ip: &str, limit: usize) -> bool {
     check_oauth_rate_at(
         &OAUTH_LIMITER,
-        &format!("{bucket}:{client_ip}"),
+        &format!("{}:{client_ip}", bucket.as_str()),
         Instant::now(),
         limit,
     )
@@ -150,12 +173,297 @@ CREATE TABLE IF NOT EXISTS mcp_oauth_tokens (
 );
 ";
 
-#[derive(Clone)]
+/// Тип OAuth 2.1 ответа авторизации (`response_type`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+pub(crate) enum OAuthResponseType {
+    #[serde(rename = "code")]
+    Code,
+}
+
+impl OAuthResponseType {
+    pub(crate) const ALL: [Self; 1] = [Self::Code];
+
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            Self::Code => "code",
+        }
+    }
+}
+
+impl fmt::Display for OAuthResponseType {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl FromStr for OAuthResponseType {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "code" => Ok(Self::Code),
+            _ => Err(()),
+        }
+    }
+}
+
+/// Тип OAuth 2.1 grant (`grant_type`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum OAuthGrantType {
+    AuthorizationCode,
+    RefreshToken,
+}
+
+impl OAuthGrantType {
+    pub(crate) const ALL: [Self; 2] = [Self::AuthorizationCode, Self::RefreshToken];
+
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            Self::AuthorizationCode => "authorization_code",
+            Self::RefreshToken => "refresh_token",
+        }
+    }
+}
+
+impl fmt::Display for OAuthGrantType {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl FromStr for OAuthGrantType {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "authorization_code" => Ok(Self::AuthorizationCode),
+            "refresh_token" => Ok(Self::RefreshToken),
+            _ => Err(()),
+        }
+    }
+}
+
+/// Метод PKCE (`code_challenge_method`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+pub(crate) enum CodeChallengeMethod {
+    S256,
+}
+
+impl CodeChallengeMethod {
+    pub(crate) const ALL: [Self; 1] = [Self::S256];
+
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            Self::S256 => "S256",
+        }
+    }
+}
+
+impl fmt::Display for CodeChallengeMethod {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl FromStr for CodeChallengeMethod {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "S256" => Ok(Self::S256),
+            _ => Err(()),
+        }
+    }
+}
+
+/// Метод аутентификации клиента на token/revocation endpoint.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum TokenEndpointAuthMethod {
+    None,
+    ClientSecretPost,
+    ClientSecretBasic,
+}
+
+impl TokenEndpointAuthMethod {
+    pub(crate) const ALL: [Self; 3] = [Self::None, Self::ClientSecretPost, Self::ClientSecretBasic];
+
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            Self::None => "none",
+            Self::ClientSecretPost => "client_secret_post",
+            Self::ClientSecretBasic => "client_secret_basic",
+        }
+    }
+}
+
+impl FromStr for TokenEndpointAuthMethod {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "none" => Ok(Self::None),
+            "client_secret_post" => Ok(Self::ClientSecretPost),
+            "client_secret_basic" => Ok(Self::ClientSecretBasic),
+            _ => Err(()),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum TokenKind {
+    Access,
+    Refresh,
+}
+
+impl TokenKind {
+    const fn as_str(self) -> &'static str {
+        match self {
+            Self::Access => "access",
+            Self::Refresh => "refresh",
+        }
+    }
+}
+
+/// Идентификатор зарегистрированного OAuth-клиента.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub(crate) struct ClientId(String);
+
+impl ClientId {
+    pub(crate) fn generate() -> Self {
+        Self(random_token())
+    }
+
+    pub(crate) fn new(id: impl Into<String>) -> Self {
+        Self(id.into())
+    }
+
+    pub(crate) fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+/// OAuth access token или статический ключ доступа MCP; в `Debug` маскируется.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub(crate) struct AccessToken(String);
+
+impl AccessToken {
+    pub(crate) fn generate() -> Self {
+        Self(random_token())
+    }
+
+    pub(crate) fn new(token: impl Into<String>) -> Self {
+        Self(token.into())
+    }
+
+    pub(crate) fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    pub(crate) fn hash(&self) -> String {
+        hash_token(&self.0)
+    }
+
+    pub(crate) fn constant_time_eq(&self, other: &Self) -> bool {
+        constant_time_eq(&self.0, &other.0)
+    }
+}
+
+impl fmt::Debug for AccessToken {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
+/// OAuth refresh token; в `Debug` маскируется.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub(crate) struct RefreshToken(String);
+
+impl RefreshToken {
+    pub(crate) fn generate() -> Self {
+        Self(random_token())
+    }
+
+    #[cfg_attr(not(test), allow(dead_code))]
+    pub(crate) fn new(token: impl Into<String>) -> Self {
+        Self(token.into())
+    }
+
+    pub(crate) fn hash(&self) -> String {
+        hash_token(&self.0)
+    }
+}
+
+impl fmt::Debug for RefreshToken {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
+/// Секрет конфиденциального OAuth-клиента; в `Debug` маскируется.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub(crate) struct ClientSecret(String);
+
+impl ClientSecret {
+    pub(crate) fn generate() -> Self {
+        Self(random_token())
+    }
+
+    pub(crate) fn new(secret: impl Into<String>) -> Self {
+        Self(secret.into())
+    }
+
+    pub(crate) fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    pub(crate) fn hash(&self) -> String {
+        hash_token(&self.0)
+    }
+}
+
+impl fmt::Debug for ClientSecret {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
+/// Временный authorization code; в `Debug` маскируется.
+#[derive(Clone, PartialEq, Eq, Deserialize)]
+#[serde(transparent)]
+pub(crate) struct AuthorizationCode(String);
+
+impl AuthorizationCode {
+    pub(crate) fn generate() -> Self {
+        Self(random_token())
+    }
+
+    pub(crate) fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    pub(crate) fn hash(&self) -> String {
+        hash_token(&self.0)
+    }
+}
+
+impl fmt::Debug for AuthorizationCode {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
+#[derive(Clone, Debug)]
 pub(crate) struct HttpConfig {
     pub bind: String,
     pub public_url: String,
     pub public_authority: String,
-    pub token: String,
+    pub token: AccessToken,
 }
 
 impl HttpConfig {
@@ -195,7 +503,7 @@ impl HttpConfig {
             bind,
             public_url: normalized_url,
             public_authority,
-            token,
+            token: AccessToken::new(token),
         })
     }
 
@@ -354,7 +662,7 @@ fn resource_matches(public_url: &str, resource: &str) -> bool {
     trimmed == public_url || trimmed == format!("{public_url}/mcp")
 }
 
-pub(crate) fn bearer_token(headers: &HeaderMap) -> Option<&str> {
+pub(crate) fn bearer_token(headers: &HeaderMap) -> Option<AccessToken> {
     let header = headers.get(header::AUTHORIZATION)?.to_str().ok()?;
     let (scheme, token) = header.split_once(' ')?;
     if !scheme.eq_ignore_ascii_case("bearer")
@@ -363,7 +671,7 @@ pub(crate) fn bearer_token(headers: &HeaderMap) -> Option<&str> {
     {
         return None;
     }
-    Some(token)
+    Some(AccessToken::new(token))
 }
 
 fn percent_decode_component(raw: &str) -> String {
@@ -373,7 +681,7 @@ fn percent_decode_component(raw: &str) -> String {
         .unwrap_or_else(|| raw.to_string())
 }
 
-pub(crate) fn basic_client_credentials(headers: &HeaderMap) -> Option<(String, String)> {
+pub(crate) fn basic_client_credentials(headers: &HeaderMap) -> Option<(ClientId, ClientSecret)> {
     let header = headers.get(header::AUTHORIZATION)?.to_str().ok()?;
     let (scheme, encoded) = header.split_once(' ')?;
     if !scheme.eq_ignore_ascii_case("basic") {
@@ -383,8 +691,8 @@ pub(crate) fn basic_client_credentials(headers: &HeaderMap) -> Option<(String, S
     let text = String::from_utf8(decoded).ok()?;
     let (raw_id, raw_secret) = text.split_once(':')?;
     Some((
-        percent_decode_component(raw_id),
-        percent_decode_component(raw_secret),
+        ClientId::new(percent_decode_component(raw_id)),
+        ClientSecret::new(percent_decode_component(raw_secret)),
     ))
 }
 
@@ -437,11 +745,11 @@ pub(crate) fn authorization_server_metadata(public_url: &str) -> Value {
         "registration_endpoint": format!("{public_url}/register"),
         "revocation_endpoint": format!("{public_url}/revoke"),
         "scopes_supported": ["mcp"],
-        "response_types_supported": ["code"],
-        "grant_types_supported": ["authorization_code", "refresh_token"],
-        "code_challenge_methods_supported": ["S256"],
-        "token_endpoint_auth_methods_supported": ["none", "client_secret_post", "client_secret_basic"],
-        "revocation_endpoint_auth_methods_supported": ["none", "client_secret_post", "client_secret_basic"],
+        "response_types_supported": OAuthResponseType::ALL,
+        "grant_types_supported": OAuthGrantType::ALL,
+        "code_challenge_methods_supported": CodeChallengeMethod::ALL,
+        "token_endpoint_auth_methods_supported": TokenEndpointAuthMethod::ALL,
+        "revocation_endpoint_auth_methods_supported": TokenEndpointAuthMethod::ALL,
         "service_documentation": format!("{public_url}/"),
     })
 }
@@ -460,10 +768,10 @@ async fn authorize_mcp(
     next: Next,
 ) -> Response {
     if let Some(token) = bearer_token(request.headers()) {
-        if constant_time_eq(token, &state.config.token) {
+        if token.constant_time_eq(&state.config.token) {
             return next.run(request).await;
         }
-        if is_valid_access_token(&state.pool, token).await {
+        if is_valid_access_token(&state.pool, &token).await {
             return next.run(request).await;
         }
     }
@@ -482,16 +790,17 @@ async fn authorize_mcp(
         .into_response()
 }
 
-async fn is_valid_access_token(pool: &Pool, token: &str) -> bool {
+async fn is_valid_access_token(pool: &Pool, token: &AccessToken) -> bool {
     let Ok(client) = pool.get().await else {
         return false;
     };
-    let hash = hash_token(token);
+    let hash = token.hash();
+    let sql = format!(
+        "SELECT 1 FROM mcp_oauth_tokens WHERE token_hash = $1 AND kind = '{}' AND expires_at > now()",
+        TokenKind::Access.as_str()
+    );
     client
-        .query_opt(
-            "SELECT 1 FROM mcp_oauth_tokens WHERE token_hash = $1 AND kind = 'access' AND expires_at > now()",
-            &[&hash],
-        )
+        .query_opt(&sql, &[&hash])
         .await
         .ok()
         .flatten()
@@ -515,7 +824,7 @@ async fn register(
     ClientIp(ip): ClientIp,
     Json(body): Json<Value>,
 ) -> Response {
-    if !check_oauth_rate("register", &ip, 10) {
+    if !check_oauth_rate(OAuthRateBucket::Register, &ip, 10) {
         return oauth_error(
             StatusCode::TOO_MANY_REQUESTS,
             "rate_limit_exceeded",
@@ -562,20 +871,17 @@ async fn register(
         );
     }
 
-    let auth_method = object
+    let Ok(auth_method) = object
         .get("token_endpoint_auth_method")
         .and_then(Value::as_str)
-        .unwrap_or("none");
-    if !matches!(
-        auth_method,
-        "none" | "client_secret_post" | "client_secret_basic"
-    ) {
+        .map_or(Ok(TokenEndpointAuthMethod::None), str::parse)
+    else {
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_client_metadata",
             "неподдерживаемый token_endpoint_auth_method",
         );
-    }
+    };
 
     let client_name: String = object
         .get("client_name")
@@ -586,9 +892,9 @@ async fn register(
         .take(MAX_CLIENT_NAME_CHARS)
         .collect();
 
-    let client_id = random_token();
-    let client_secret = (auth_method != "none").then(random_token);
-    let client_secret_hash = client_secret.as_deref().map(hash_token);
+    let client_id = ClientId::generate();
+    let client_secret = (auth_method != TokenEndpointAuthMethod::None).then(ClientSecret::generate);
+    let client_secret_hash = client_secret.as_ref().map(ClientSecret::hash);
 
     let Ok(db) = state.pool.get().await else {
         return oauth_error(
@@ -638,7 +944,13 @@ async fn register(
         .execute(
             "INSERT INTO mcp_oauth_clients (client_id, client_name, redirect_uris, token_endpoint_auth_method, client_secret_hash)
              VALUES ($1, $2, $3, $4, $5)",
-            &[&client_id, &client_name, &redirect_uris, &auth_method, &client_secret_hash],
+            &[
+                &client_id.as_str(),
+                &client_name,
+                &redirect_uris,
+                &auth_method.as_str(),
+                &client_secret_hash,
+            ],
         )
         .await
         .is_err()
@@ -651,8 +963,8 @@ async fn register(
         "client_name": client_name,
         "redirect_uris": redirect_uris,
         "token_endpoint_auth_method": auth_method,
-        "grant_types": ["authorization_code", "refresh_token"],
-        "response_types": ["code"],
+        "grant_types": OAuthGrantType::ALL,
+        "response_types": OAuthResponseType::ALL,
     });
     if let Some(secret) = client_secret {
         response["client_secret"] = json!(secret);
@@ -663,7 +975,7 @@ async fn register(
 
 #[derive(Deserialize)]
 struct AuthorizeParams {
-    client_id: String,
+    client_id: ClientId,
     redirect_uri: Option<String>,
     response_type: String,
     code_challenge: String,
@@ -677,12 +989,14 @@ struct AuthorizeParams {
 struct AuthorizeForm {
     #[serde(flatten)]
     params: AuthorizeParams,
-    token: String,
+    token: AccessToken,
 }
 
 struct VerifiedAuthorize {
     client_name: String,
     redirect_uri: String,
+    response_type: OAuthResponseType,
+    code_challenge_method: CodeChallengeMethod,
 }
 
 struct OAuthFailure(StatusCode, &'static str, &'static str);
@@ -697,9 +1011,17 @@ async fn verify_authorize(
     state: &AppState,
     params: &AuthorizeParams,
 ) -> Result<VerifiedAuthorize, OAuthFailure> {
-    if params.response_type != "code"
-        || params.code_challenge_method != "S256"
-        || params.code_challenge.is_empty()
+    let (Ok(response_type), Ok(code_challenge_method)) = (
+        params.response_type.parse::<OAuthResponseType>(),
+        params.code_challenge_method.parse::<CodeChallengeMethod>(),
+    ) else {
+        return Err(OAuthFailure(
+            StatusCode::BAD_REQUEST,
+            "invalid_request",
+            "требуется response_type=code и PKCE S256",
+        ));
+    };
+    if params.code_challenge.is_empty()
         || !params
             .code_challenge
             .bytes()
@@ -731,7 +1053,7 @@ async fn verify_authorize(
     let row = db
         .query_opt(
             "SELECT client_name, redirect_uris FROM mcp_oauth_clients WHERE client_id = $1",
-            &[&params.client_id],
+            &[&params.client_id.as_str()],
         )
         .await
         .map_err(|_| {
@@ -764,6 +1086,8 @@ async fn verify_authorize(
     Ok(VerifiedAuthorize {
         client_name,
         redirect_uri: resolved_redirect,
+        response_type,
+        code_challenge_method,
     })
 }
 
@@ -775,11 +1099,11 @@ fn consent_page(
     let mut hidden_fields = vec![
         ("client_id", params.client_id.as_str()),
         ("redirect_uri", verified.redirect_uri.as_str()),
-        ("response_type", params.response_type.as_str()),
+        ("response_type", verified.response_type.as_str()),
         ("code_challenge", params.code_challenge.as_str()),
         (
             "code_challenge_method",
-            params.code_challenge_method.as_str(),
+            verified.code_challenge_method.as_str(),
         ),
     ];
     if let Some(value) = params.state.as_deref() {
@@ -833,7 +1157,7 @@ async fn authorize_page(
     ClientIp(ip): ClientIp,
     Query(params): Query<AuthorizeParams>,
 ) -> Response {
-    if !check_oauth_rate("authorize_get", &ip, 60) {
+    if !check_oauth_rate(OAuthRateBucket::AuthorizeGet, &ip, 60) {
         return oauth_error(
             StatusCode::TOO_MANY_REQUESTS,
             "rate_limit_exceeded",
@@ -860,7 +1184,7 @@ async fn authorize_submit(
     ClientIp(ip): ClientIp,
     Form(form): Form<AuthorizeForm>,
 ) -> Response {
-    if !check_oauth_rate("authorize_post", &ip, 30) {
+    if !check_oauth_rate(OAuthRateBucket::AuthorizePost, &ip, 30) {
         return oauth_error(
             StatusCode::TOO_MANY_REQUESTS,
             "rate_limit_exceeded",
@@ -871,7 +1195,7 @@ async fn authorize_submit(
         Ok(verified) => verified,
         Err(failure) => return failure.into_response(),
     };
-    if !constant_time_eq(form.token.trim(), &state.config.token) {
+    if !constant_time_eq(form.token.as_str().trim(), state.config.token.as_str()) {
         let html = consent_page(&form.params, &verified, Some("Неверный ключ доступа"));
         return (
             StatusCode::UNAUTHORIZED,
@@ -884,8 +1208,8 @@ async fn authorize_submit(
             .into_response();
     }
 
-    let code = random_token();
-    let code_hash = hash_token(&code);
+    let code = AuthorizationCode::generate();
+    let code_hash = code.hash();
     let Ok(db) = state.pool.get().await else {
         return oauth_error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -902,7 +1226,7 @@ async fn authorize_submit(
              VALUES ($1, $2, $3, $4, now() + ($5::bigint * interval '1 second'))",
             &[
                 &code_hash,
-                &form.params.client_id,
+                &form.params.client_id.as_str(),
                 &verified.redirect_uri,
                 &form.params.code_challenge,
                 &CODE_TTL_SECS,
@@ -923,7 +1247,7 @@ async fn authorize_submit(
     };
     {
         let mut pairs = target.query_pairs_mut();
-        pairs.append_pair("code", &code);
+        pairs.append_pair("code", code.as_str());
         if let Some(state_value) = form.params.state.as_deref() {
             pairs.append_pair("state", state_value);
         }
@@ -941,22 +1265,22 @@ async fn authorize_submit(
 #[derive(Deserialize)]
 struct TokenForm {
     grant_type: String,
-    client_id: Option<String>,
-    client_secret: Option<String>,
-    code: Option<String>,
+    client_id: Option<ClientId>,
+    client_secret: Option<ClientSecret>,
+    code: Option<AuthorizationCode>,
     redirect_uri: Option<String>,
     code_verifier: Option<String>,
-    refresh_token: Option<String>,
+    refresh_token: Option<RefreshToken>,
 }
 
 async fn authenticate_client(
     state: &AppState,
     headers: &HeaderMap,
-    form_client_id: Option<&str>,
-    form_client_secret: Option<&str>,
-) -> Result<String, OAuthFailure> {
+    form_client_id: Option<&ClientId>,
+    form_client_secret: Option<&ClientSecret>,
+) -> Result<ClientId, OAuthFailure> {
     let basic = basic_client_credentials(headers);
-    let client_id = match (basic.as_ref().map(|(id, _)| id.as_str()), form_client_id) {
+    let client_id = match (basic.as_ref().map(|(id, _)| id), form_client_id) {
         (Some(basic_id), Some(form_id)) if basic_id != form_id => {
             return Err(OAuthFailure(
                 StatusCode::BAD_REQUEST,
@@ -964,8 +1288,8 @@ async fn authenticate_client(
                 "несовпадающий client_id",
             ));
         }
-        (Some(basic_id), _) => basic_id.to_string(),
-        (None, Some(form_id)) if !form_id.is_empty() => form_id.to_string(),
+        (Some(basic_id), _) => basic_id.clone(),
+        (None, Some(form_id)) if !form_id.as_str().is_empty() => form_id.clone(),
         _ => {
             return Err(OAuthFailure(
                 StatusCode::BAD_REQUEST,
@@ -985,7 +1309,7 @@ async fn authenticate_client(
     let row = db
         .query_opt(
             "SELECT token_endpoint_auth_method, client_secret_hash FROM mcp_oauth_clients WHERE client_id = $1",
-            &[&client_id],
+            &[&client_id.as_str()],
         )
         .await
         .map_err(|_| OAuthFailure(StatusCode::INTERNAL_SERVER_ERROR, "server_error", "ошибка проверки клиента"))?;
@@ -999,9 +1323,11 @@ async fn authenticate_client(
 
     let auth_method: String = row.get(0);
     let expected_secret_hash: Option<String> = row.get(1);
-    match auth_method.as_str() {
-        "none" => {
-            if basic.is_some() || form_client_secret.is_some_and(|secret| !secret.is_empty()) {
+    match auth_method.parse::<TokenEndpointAuthMethod>() {
+        Ok(TokenEndpointAuthMethod::None) => {
+            if basic.is_some()
+                || form_client_secret.is_some_and(|secret| !secret.as_str().is_empty())
+            {
                 return Err(OAuthFailure(
                     StatusCode::UNAUTHORIZED,
                     "invalid_client",
@@ -1009,23 +1335,27 @@ async fn authenticate_client(
                 ));
             }
         }
-        "client_secret_basic" | "client_secret_post" => {
-            let presented =
-                match auth_method.as_str() {
-                    "client_secret_basic" => basic
-                        .as_ref()
-                        .map(|(_, secret)| secret.as_str())
-                        .ok_or(OAuthFailure(
-                            StatusCode::UNAUTHORIZED,
-                            "invalid_client",
-                            "требуется HTTP Basic авторизация клиента",
-                        ))?,
-                    _ => form_client_secret.ok_or(OAuthFailure(
+        Ok(
+            method @ (TokenEndpointAuthMethod::ClientSecretBasic
+            | TokenEndpointAuthMethod::ClientSecretPost),
+        ) => {
+            let presented = match method {
+                TokenEndpointAuthMethod::ClientSecretBasic => basic
+                    .as_ref()
+                    .map(|(_, secret)| secret.as_str())
+                    .ok_or(OAuthFailure(
+                        StatusCode::UNAUTHORIZED,
+                        "invalid_client",
+                        "требуется HTTP Basic авторизация клиента",
+                    ))?,
+                _ => form_client_secret
+                    .map(ClientSecret::as_str)
+                    .ok_or(OAuthFailure(
                         StatusCode::UNAUTHORIZED,
                         "invalid_client",
                         "требуется client_secret",
                     ))?,
-                };
+            };
             let matches = expected_secret_hash
                 .as_deref()
                 .is_some_and(|expected| constant_time_eq(&hash_token(presented), expected));
@@ -1037,7 +1367,7 @@ async fn authenticate_client(
                 ));
             }
         }
-        _ => {
+        Err(_) => {
             return Err(OAuthFailure(
                 StatusCode::UNAUTHORIZED,
                 "invalid_client",
@@ -1055,7 +1385,7 @@ async fn token(
     headers: HeaderMap,
     Form(form): Form<TokenForm>,
 ) -> Response {
-    if !check_oauth_rate("token", &ip, 60) {
+    if !check_oauth_rate(OAuthRateBucket::Token, &ip, 60) {
         return oauth_error(
             StatusCode::TOO_MANY_REQUESTS,
             "rate_limit_exceeded",
@@ -1065,8 +1395,8 @@ async fn token(
     let client_id = match authenticate_client(
         &state,
         &headers,
-        form.client_id.as_deref(),
-        form.client_secret.as_deref(),
+        form.client_id.as_ref(),
+        form.client_secret.as_ref(),
     )
     .await
     {
@@ -1074,10 +1404,14 @@ async fn token(
         Err(failure) => return failure.into_response(),
     };
 
-    match form.grant_type.as_str() {
-        "authorization_code" => exchange_code(&state.pool, &client_id, &form).await,
-        "refresh_token" => rotate_refresh_token(&state.pool, &client_id, &form).await,
-        _ => oauth_error(
+    match form.grant_type.parse::<OAuthGrantType>() {
+        Ok(OAuthGrantType::AuthorizationCode) => {
+            exchange_code(&state.pool, &client_id, &form).await
+        }
+        Ok(OAuthGrantType::RefreshToken) => {
+            rotate_refresh_token(&state.pool, &client_id, &form).await
+        }
+        Err(_) => oauth_error(
             StatusCode::BAD_REQUEST,
             "unsupported_grant_type",
             "поддерживаются только authorization_code и refresh_token",
@@ -1085,7 +1419,7 @@ async fn token(
     }
 }
 
-async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Response {
+async fn exchange_code(pool: &Pool, client_id: &ClientId, form: &TokenForm) -> Response {
     let (Some(code), Some(verifier)) = (&form.code, &form.code_verifier) else {
         return oauth_error(
             StatusCode::BAD_REQUEST,
@@ -1100,7 +1434,7 @@ async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Respon
             "база OAuth недоступна",
         );
     };
-    let code_hash = hash_token(code);
+    let code_hash = code.hash();
     let row = db
         .query_opt(
             "DELETE FROM mcp_oauth_codes
@@ -1124,11 +1458,11 @@ async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Respon
         );
     };
 
-    let bound_client: String = row.get(0);
+    let bound_client = ClientId::new(row.get::<_, String>(0));
     let bound_uri: String = row.get(1);
     let challenge: String = row.get(2);
     let uri_matches = form.redirect_uri.as_deref() == Some(bound_uri.as_str());
-    if bound_client != client_id || !uri_matches || !pkce_matches(verifier, &challenge) {
+    if bound_client != *client_id || !uri_matches || !pkce_matches(verifier, &challenge) {
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_grant",
@@ -1139,7 +1473,7 @@ async fn exchange_code(pool: &Pool, client_id: &str, form: &TokenForm) -> Respon
     issue_tokens(pool, client_id).await
 }
 
-async fn rotate_refresh_token(pool: &Pool, client_id: &str, form: &TokenForm) -> Response {
+async fn rotate_refresh_token(pool: &Pool, client_id: &ClientId, form: &TokenForm) -> Response {
     let Some(refresh) = &form.refresh_token else {
         return oauth_error(
             StatusCode::BAD_REQUEST,
@@ -1154,14 +1488,15 @@ async fn rotate_refresh_token(pool: &Pool, client_id: &str, form: &TokenForm) ->
             "база OAuth недоступна",
         );
     };
-    let refresh_hash = hash_token(refresh);
+    let refresh_hash = refresh.hash();
+    let sql = format!(
+        "DELETE FROM mcp_oauth_tokens
+         WHERE token_hash = $1 AND kind = '{}' AND client_id = $2 AND expires_at > now()
+         RETURNING client_id",
+        TokenKind::Refresh.as_str()
+    );
     let row = db
-        .query_opt(
-            "DELETE FROM mcp_oauth_tokens
-             WHERE token_hash = $1 AND kind = 'refresh' AND client_id = $2 AND expires_at > now()
-             RETURNING client_id",
-            &[&refresh_hash, &client_id],
-        )
+        .query_opt(&sql, &[&refresh_hash, &client_id.as_str()])
         .await;
     let Ok(row) = row else {
         return oauth_error(
@@ -1181,9 +1516,9 @@ async fn rotate_refresh_token(pool: &Pool, client_id: &str, form: &TokenForm) ->
     issue_tokens(pool, client_id).await
 }
 
-async fn issue_tokens(pool: &Pool, client_id: &str) -> Response {
-    let access = random_token();
-    let refresh = random_token();
+async fn issue_tokens(pool: &Pool, client_id: &ClientId) -> Response {
+    let access = AccessToken::generate();
+    let refresh = RefreshToken::generate();
     let Ok(mut db) = pool.get().await else {
         return oauth_error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -1199,16 +1534,15 @@ async fn issue_tokens(pool: &Pool, client_id: &str) -> Response {
         );
     };
 
-    for (raw, kind, ttl) in [
-        (&access, "access", ACCESS_TTL_SECS),
-        (&refresh, "refresh", REFRESH_TTL_SECS),
+    for (hash, kind, ttl) in [
+        (access.hash(), TokenKind::Access, ACCESS_TTL_SECS),
+        (refresh.hash(), TokenKind::Refresh, REFRESH_TTL_SECS),
     ] {
-        let hash = hash_token(raw);
         if tx
             .execute(
                 "INSERT INTO mcp_oauth_tokens (token_hash, client_id, kind, expires_at)
                  VALUES ($1, $2, $3, now() + ($4::bigint * interval '1 second'))",
-                &[&hash, &client_id, &kind, &ttl],
+                &[&hash, &client_id.as_str(), &kind.as_str(), &ttl],
             )
             .await
             .is_err()
@@ -1242,7 +1576,7 @@ async fn issue_tokens(pool: &Pool, client_id: &str) -> Response {
 
 #[derive(Deserialize)]
 struct RevokeForm {
-    token: String,
+    token: AccessToken,
     #[allow(dead_code)]
     token_type_hint: Option<String>,
 }
@@ -1252,7 +1586,7 @@ async fn revoke(
     ClientIp(ip): ClientIp,
     Form(form): Form<RevokeForm>,
 ) -> Response {
-    if !check_oauth_rate("revoke", &ip, 60) {
+    if !check_oauth_rate(OAuthRateBucket::Revoke, &ip, 60) {
         return oauth_error(
             StatusCode::TOO_MANY_REQUESTS,
             "rate_limit_exceeded",
@@ -1267,7 +1601,7 @@ async fn revoke(
         );
     };
     prune_expired_oauth(&db).await;
-    let hash = hash_token(&form.token);
+    let hash = form.token.hash();
     if db
         .execute(
             "DELETE FROM mcp_oauth_tokens WHERE token_hash = $1",

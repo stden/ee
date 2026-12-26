@@ -488,6 +488,83 @@ steps.define(/^отправка формы \/verb\/ предотвращена$/
   expect(ctx.submitPrevented).toBe(true);
 });
 
+let seoDistDir = '';
+
+function readDistFile(relPath: string): string {
+  return readFileSync(resolve(seoDistDir, relPath), 'utf8');
+}
+
+steps.define(/^прочитана директория сборки dist тренажёра ee\.hara\.center$/, () => {
+  seoDistDir = resolve(here, '..', 'dist');
+});
+
+steps.define(
+  /^каждый SEO-гайд имеет canonical, OG\/Twitter, JSON-LD FAQPage и BreadcrumbList и ссылку в тренажёр:$/,
+  () => {},
+  (_ctx, table) => {
+    const rows = table.slice(1);
+    expect(rows.length).toBe(4);
+    for (const [slug, anchor] of rows) {
+      const html = readDistFile(resolve(seoDistDir, slug, 'index.html'));
+      const expectedCanonical = `https://ee.hara.center/${slug}/`;
+      expect(html).toContain(`<link rel="canonical" href="${expectedCanonical}" />`);
+      expect(html).toContain(`<meta property="og:url" content="${expectedCanonical}" />`);
+      expect(html).toContain('property="og:title"');
+      expect(html).toContain('name="twitter:card" content="summary_large_image"');
+      expect(html).toContain(`href="/${anchor}"`);
+
+      const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      const ldTypes = ldMatches.map((m) => (JSON.parse(m[1]) as { '@type'?: string })['@type']);
+      expect(ldTypes).toContain('BreadcrumbList');
+      expect(ldTypes).toContain('FAQPage');
+    }
+  },
+);
+
+steps.define(/^в файле "([^"]+)" из dist содержатся все 5 канонических URL гайдов и главной страницы$/, (_ctx, fileName) => {
+  const xml = readDistFile(fileName);
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(locs).toEqual([
+    'https://ee.hara.center/',
+    'https://ee.hara.center/14-kaanet/',
+    'https://ee.hara.center/a2-b1-eksam/',
+    'https://ee.hara.center/tegusona-vormid/',
+    'https://ee.hara.center/igapaevased-fraasid/',
+  ]);
+});
+
+steps.define(/^в файле "([^"]+)" из dist указан "([^"]+)"$/, (_ctx, fileName, expectedLine) => {
+  const content = readDistFile(fileName);
+  expect(content).toContain(expectedLine);
+});
+
+steps.define(/^в файле "([^"]+)" из dist перечислены все 4 гайда$/, (_ctx, fileName) => {
+  const llms = readDistFile(fileName);
+  for (const slug of ['14-kaanet', 'a2-b1-eksam', 'tegusona-vormid', 'igapaevased-fraasid']) {
+    expect(llms).toContain(`https://ee.hara.center/${slug}/`);
+  }
+});
+
+steps.define(/^файл ключа IndexNow "([^"]+)" из dist содержит 32-символьный ключ$/, (_ctx, keyFile) => {
+  const expectedKey = keyFile.replace(/\.txt$/, '');
+  const content = readDistFile(keyFile).trim();
+  expect(content).toBe(expectedKey);
+  expect(content).toHaveLength(32);
+});
+
+steps.define(/^исходный index\.html содержит ссылки на все 4 гайда внутри контейнера приложения$/, () => {
+  const html = readFileSync(resolve(here, '..', 'index.html'), 'utf8');
+  const appStart = html.indexOf('<div id="app">');
+  const scriptStart = html.indexOf('<script type="module"');
+  expect(appStart).toBeGreaterThan(-1);
+  expect(scriptStart).toBeGreaterThan(appStart);
+  const appSlice = html.slice(appStart, scriptStart);
+  for (const slug of ['14-kaanet', 'a2-b1-eksam', 'tegusona-vormid', 'igapaevased-fraasid']) {
+    expect(appSlice).toContain(`href="/${slug}/"`);
+  }
+});
+
 runFeature(readFeature('external_cases.feature'), createContext, steps);
 runFeature(readFeature('kodutoo.feature'), createContext, steps);
 runFeature(readFeature('verbs_b1.feature'), createContext, steps);
+runFeature(readFeature('seo_guides.feature'), createContext, steps);

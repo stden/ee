@@ -21,3 +21,6 @@ mise.lock
 
 # Python data generators and their tests.
 /tools/__pycache__/
+frontend/playwright-report/
+frontend/test-results/
+frontend/coverage/
