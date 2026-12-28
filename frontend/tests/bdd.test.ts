@@ -492,8 +492,11 @@ steps.define(/^отправка формы \/verb\/ предотвращена$/
 
 let seoDistDir = '';
 
-// Генератор SEO-файлов не зависит от результата vite build, поэтому тест запускает его
-// во временный каталог: frontend/dist на шаге тестов может отсутствовать (как в CI).
+// Тест выполняет настоящую `vite build` во временный каталог: так проверяются плагин seo-pages из
+// vite.config.ts и сам генератор, а frontend/dist на шаге тестов может отсутствовать (как в CI).
+const frontendDir = resolve(here, '..');
+const viteBin = resolve(frontendDir, 'node_modules', 'vite', 'bin', 'vite.js');
+
 afterAll(() => {
   if (seoDistDir) rmSync(seoDistDir, { recursive: true, force: true });
 });
@@ -505,7 +508,9 @@ function readDistFile(relPath: string): string {
 steps.define(/^прочитана директория сборки dist тренажёра ee\.hara\.center$/, () => {
   if (seoDistDir) return;
   seoDistDir = mkdtempSync(join(tmpdir(), 'ee-seo-dist-'));
-  execFileSync(process.execPath, [resolve(here, '..', 'scripts', 'generate-seo-pages.mjs'), seoDistDir], {
+  execFileSync(process.execPath, [viteBin, 'build', '--outDir', seoDistDir, '--emptyOutDir'], {
+    cwd: frontendDir,
+    env: { ...process.env, NODE_ENV: 'production' },
     stdio: 'pipe',
   });
 });
