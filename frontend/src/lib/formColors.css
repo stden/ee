@@ -1,0 +1,26 @@
+/* Подсветка форм глаголов как на листе учителя: цвет приходит из базы (verbs.ma_color, da_color, n_color). */
+.form-green,
+.form-yellow,
+.form-cyan,
+.form-magenta {
+  color: #000;
+  padding: 1px 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.form-green {
+  background-color: #00ff00;
+}
+
+.form-yellow {
+  background-color: #ffff00;
+}
+
+.form-cyan {
+  background-color: #00ffff;
+}
+
+.form-magenta {
+  background-color: #ff00ff;
+}

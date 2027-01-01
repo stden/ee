@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Сгенерировано tools/gen_verb_reference.py; шаблон: tools/verb_reference.html. -->
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{COUNT}} eesti verbi · A1–B1 · Olevik ja lihtminevik</title>
+<link rel="stylesheet" href="style.css?v=20261124-b1-verbs">
+<script type="module" src="search.js?v=20261124-b1-verbs"></script>
+</head>
+<body>
+<main>
+<header>
+<h1>Eesti verbid · A1–B1</h1>
+<p class="lead">{{COUNT}} verbi ametlikust EKI A1–B1 sõnavaraloendist. MA, DA, lihtminevik, olevik, eitus ja käskiv kõneviis.</p>
+<a class="back" href="/">← Eesti keele treener</a>
+<p class="legend">Värvilised lõpud: <span class="end end-inf">tegevusnimi</span> · <span class="end end-past">minevik</span> · <span class="end end-pres">olevik</span> · <span class="end end-neg">eitus</span>. Rööpvormid on eraldatud kaldkriipsuga.</p>
+<form class="search" role="search">
+<label for="verb-search">Otsi verbi, vormi või tõlget</label>
+<input id="verb-search" type="search" placeholder="Näiteks uskuma, usun, believe, верить…" autocomplete="off" aria-controls="verb-cards">
+<div class="level-filters" role="group" aria-label="Tase · Уровень">
+<button type="button" data-level-filter="" aria-pressed="true">Kõik</button>
+<button type="button" data-level-filter="A1" aria-pressed="false">A1</button>
+<button type="button" data-level-filter="A2" aria-pressed="false">A2</button>
+<button type="button" data-level-filter="B1" aria-pressed="false">B1</button>
+</div>
+<output id="verb-count" for="verb-search" aria-live="polite">{{COUNT}} / {{COUNT}} verbi</output>
+</form>
+<p id="verb-empty" hidden>Ühtegi sobivat verbi ei leitud.</p>
+<details class="memo" id="meelespea">
+<summary>Meelespea · 6 memory rules</summary>
+<ol class="memo-rules" lang="en">
+<li><h2>Learn three anchors</h2><p>Remember MA, DA and “mina” together. A stem can change between them.</p><p class="memo-example" lang="et">uskuma → uskuda → usun<br>lugema → lugeda → loen</p></li>
+<li><h2>Present: n · d · b · me · te · vad</h2><p>For regular verbs, remove <strong>-n</strong> from the mina-form and add the person’s ending.</p><p class="memo-example" lang="et">usu<strong>n</strong> · usu<strong>d</strong> · usu<strong>b</strong><br>usu<strong>me</strong> · usu<strong>te</strong> · usu<strong>vad</strong></p></li>
+<li><h2>Past: sin · sid · s · sime · site · sid</h2><p>Many verbs use this pattern. Learn i-past and irregular past forms separately.</p><p class="memo-example" lang="et">usku<strong>sin</strong> · usku<strong>sid</strong> · usku<strong>s</strong><br>tegema → tegin · minema → läksin</p></li>
+<li><h2>Ei: no person ending</h2><p>The negative form is the same for all persons. Present: ei + the negative stem. Past: ei + the -nud form.</p><p class="memo-example" lang="et">ma ei usu = nad ei usu<br>ma ei uskunud = nad ei uskunud</p></li>
+<li><h2>Hakkan + MA · tahan + DA</h2><p>Use a short sentence as a memory hook. Learn which infinitive goes with the first verb.</p><p class="memo-example" lang="et">hakkan õppima · lähen õppima<br>tahan õppida · oskan õppida</p></li>
+<li><h2>Keep exceptions and particles</h2><p>The imperative can differ from the negative stem. In a multiword verb, keep its other part.</p><p class="memo-example" lang="et">minema → mine! · ei lähe<br>aru saama → saan aru · saa aru!</p></li>
+</ol>
+<p class="memo-note" lang="en">Memory hooks describe common patterns. Check the card for irregular verbs such as <span lang="et">olema, minema, tegema</span>.</p>
+<p class="usage-note">Ühendverbides muutub tegusõna: aru saama → saan aru, ei saa aru. Ilmaverbidel (nt sadama) kasutatakse tavaliselt ainsuse 3. pööret; tabel näitab ka teisi vorme.</p>
+</details>
+</header>
+<div id="verb-cards" class="grid">
+{{CARDS}}
+</div>
+<footer>
+<p class="source">Allikas: <a href="https://arhiiv.eki.ee/litsents/idkaart/A1A2B1/A1A2B1.txt">Eesti Keele Instituut · A1–B1 sõnavaraloend</a>, ainult tegusõnad (V). Vormid: Vabamorf / EstNLTK 1.7.5. Mitmeosaliste verbide kohta: <a href="https://eki.ee/teatmik/mitmeosaliste-tegusonade-pooramine/">EKI teatmik</a>.</p>
+</footer>
+</main>
+</body>
+</html>

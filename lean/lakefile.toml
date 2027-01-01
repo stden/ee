@@ -1,0 +1,10 @@
+name = "eesti_spec"
+version = "0.1.0"
+defaultTargets = ["EestiSpec", "eesti-spec-check"]
+
+[[lean_lib]]
+name = "EestiSpec"
+
+[[lean_exe]]
+name = "eesti-spec-check"
+root = "Main"

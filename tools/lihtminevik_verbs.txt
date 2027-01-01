@@ -1,0 +1,815 @@
+# Инфинитивы ma для тренажёра «Lihtminevik». По одному на строке, строки с # игнорируются.
+panema
+andma
+saama
+saatma
+naerma
+nutma
+maksma
+pesema
+reisima
+tõlkima
+hilinema
+helistama
+tegema
+rääkima
+abielluma
+aitama
+ajama
+alandama
+algama
+algatama
+alla andma
+alla hindama
+alla kirjutama
+alla laadima
+alles hoidma
+alles jätma
+alles jääma
+alluma
+alustama
+analüüsima
+andeks andma
+andeks paluma
+andestama
+arendama
+arenema
+armastama
+armuma
+aru andma
+aru saama
+arutama
+arutlema
+arvama
+arvesse võtma
+arvestama
+arvutama
+asendama
+aset leidma
+asetama
+astuma
+asuma
+asutama
+austama
+avaldama
+avalduma
+avalikustama
+avama
+avanema
+avastama
+broneerima
+deklareerima
+ebaõnnestuma
+edasi andma
+edasi jõudma
+edasi lükkama
+edastama
+edenema
+eeldama
+eelistama
+eemaldama
+ehitama
+ehmatama
+eitama
+eksima
+eksisteerima
+elama
+ellu viima
+ennustama
+eraldama
+erinema
+eristama
+esindama
+esinema
+esitama
+esitlema
+ette kirjutama
+ette kujutama
+ette lugema
+ette teatama
+ette valmistama
+ette võtma
+ette ütlema
+filmima
+garanteerima
+grillima
+haigeks jääma
+haisema
+hakkama
+hakkama saama
+halvenema
+hankima
+harima
+harjuma
+harjutama
+heaks kiitma
+heitma
+hiljaks jääma
+hindama
+hingama
+hirmutama
+hoiatama
+hoidma
+hoiduma
+hoolima
+hoolitsema
+hukka mõistma
+hukkuma
+huvitama
+häbenema
+häirima
+hävima
+hävitama
+hääletama
+hüppama
+hüüdma
+iiveldama
+ilma jääma
+ilmnema
+ilmuma
+ilmutama
+imetlema
+informeerima
+investeerima
+iseloomustama
+istuma
+jagama
+jaguma
+jagunema
+jaksama
+jalutama
+jaotama
+jooksma
+jooma
+joonistama
+juhatama
+juhtima
+juhtuma
+julgema
+juttu ajama
+jutustama
+jõudma
+jälgima
+järele aitama
+järele andma
+järele mõtlema
+järgima
+järgnema
+jätkama
+jätkuma
+jätma
+jääma
+kaaluma
+kaasa aitama
+kaasa elama
+kaasa tegema
+kaasa tooma
+kaasa tundma
+kaasa võtma
+kaduma
+kaebama
+kaevama
+kahanema
+kahetsema
+kahjustama
+kahtlema
+kahtlustama
+kaitsma
+kallistama
+kammima
+kandideerima
+kandma
+kannatama
+kaotama
+karistama
+karjuma
+kartma
+kasutama
+kasvama
+kasvatama
+katkestama
+katki minema
+katki tegema
+katma
+katsetama
+katsuma
+kaunistama
+kauplema
+kavandama
+kavatsema
+keelama
+keelduma
+keema
+keerama
+keetma
+kehtima
+keskenduma
+kestma
+kihla vedama
+kiirendama
+kiirustama
+kiitma
+kindlustama
+kinkima
+kinni hoidma
+kinni keerama
+kinni maksma
+kinni panema
+kinni pidama
+kinni püüdma
+kinni võtma
+kinnitama
+kirjeldama
+kirjutama
+kleepima
+kogema
+koguma
+kogunema
+kohanema
+kohtama
+kohtuma
+kokku hoidma
+kokku langema
+kokku leppima
+kokku pakkima
+kokku puutuma
+kokku saama
+kokku sobima
+kokku tulema
+kokku viima
+kokku võtma
+kolima
+kommenteerima
+kontrollima
+koondama
+koosnema
+koostama
+koputama
+korda minema
+kordama
+koristama
+korjama
+korraldama
+korrutama
+kraadima
+kritiseerima
+kuduma
+kuivama
+kuivatama
+kujundama
+kujunema
+kujutama
+kukkuma
+kuluma
+kulutama
+kursis olema
+kurssi viima
+kurtma
+kustutama
+kutsuma
+kuulama
+kuulma
+kuuluma
+kuulutama
+kõlama
+kõlbama
+kõndima
+kõnelema
+kõrvale jätma
+kõrvale jääma
+käima
+käituma
+käskima
+kätte maksma
+kätte saama
+külastama
+küpsema
+küpsetama
+küsima
+kütma
+laadima
+laenama
+laenutama
+lahendama
+lahku minema
+lahkuma
+lahti keerama
+lahti laskma
+lahti saama
+lahti tegema
+lahustama
+lahutama
+laiali ajama
+laiali minema
+laiali saatma
+laiendama
+laienema
+lakkama
+lamama
+langema
+langetama
+laskma
+laulma
+lavastama
+leidma
+leiduma
+lendama
+leppima
+levima
+libisema
+ligi tõmbama
+liiga tegema
+liigutama
+liikuma
+liimima
+liitma
+liituma
+lisama
+lohutama
+loobuma
+loojuma
+looma
+lootma
+lubama
+lugema
+lugu pidama
+lõhkuma
+lõhnama
+lõikama
+lõpetama
+lõppema
+lõpule viima
+läbi astuma
+läbi elama
+läbi kukkuma
+läbi käima
+läbi lugema
+läbi otsima
+läbi rääkima
+läbi saama
+läbi vaatama
+läbi viima
+lähenema
+läikima
+lööma
+lükkama
+lülitama
+maalima
+maanduma
+magama
+maha jätma
+maha jääma
+maha kirjutama
+mahtuma
+mainima
+maitsema
+maitsma
+matkama
+matma
+meelde jääma
+meelde tulema
+meeldima
+meeles pidama
+meenuma
+meenutama
+meilima
+minema
+moodustama
+murdma
+muretsema
+muutma
+muutuma
+mõistma
+mõjuma
+mõjutama
+mõtisklema
+mõtlema
+mõõtma
+mäletama
+mängima
+märkama
+märkima
+määrama
+määrima
+mööduma
+müristama
+müüma
+naeratama
+nautima
+nimetama
+nõu andma
+nõu pidama
+nõudma
+nõus olema
+nõustama
+nõustuma
+nägema
+näitama
+ohkama
+ohustama
+oksendama
+olema
+olenema
+oletama
+omaks võtma
+omama
+ootama
+organiseerima
+osa võtma
+osalema
+oskama
+ostma
+otsa saama
+otsa vaatama
+otsima
+otsustama
+pahandama
+paigaldama
+paigutama
+paika pidama
+paiknema
+paistma
+pakkima
+pakkuma
+paluma
+palvetama
+panustama
+parandama
+paranema
+parkima
+peale hakkama
+peale tulema
+pealt kuulama
+pealt nägema
+peatama
+peatuma
+peitma
+peituma
+peksma
+petma
+pettuma
+pidama
+pidurdama
+pihta hakkama
+piirama
+piisama
+pikendama
+pildistama
+pingutama
+plaanima
+planeerima
+praadima
+pressima
+proovima
+pruukima
+puhastama
+puhkama
+puhkema
+puhuma
+purjetama
+puudu jääma
+puudu olema
+puuduma
+puudust tundma
+puudutama
+puutuma
+põgenema
+põhinema
+põhjendama
+põhjustama
+põlema
+päevitama
+pähe õppima
+pärima
+pärinema
+pärit olema
+pääsema
+päästma
+pöörama
+pöörduma
+pühendama
+pühkima
+püsima
+püsti tõusma
+püstitama
+püüdma
+rahastama
+rahul olema
+rahuldama
+rahule jätma
+rahule jääma
+rahustama
+raiskama
+rajama
+rajanema
+rakendama
+raputama
+ravima
+reageerima
+registreerima
+reguleerima
+reklaamima
+remontima
+rentima
+reserveerima
+riidesse panema
+riidlema
+rikkuma
+ringi jooksma
+ringi käima
+rippuma
+riputama
+ristima
+ronima
+roomama
+ruttama
+rõhutama
+rõõmustama
+röövima
+ründama
+saabuma
+saavutama
+sadama
+salvestama
+sarnanema
+sattuma
+segama
+segi ajama
+seisma
+seisnema
+sekkuma
+seletama
+selgitama
+selguma
+siduma
+silma paistma
+silma torkama
+silmas pidama
+sisaldama
+sisenema
+sisse lülitama
+sisse magama
+sisse murdma
+sisse saama
+sobima
+solvuma
+sooritama
+soovima
+soovitama
+startima
+suhtlema
+suhtuma
+suitsetama
+sulama
+sulatama
+sulgema
+sundima
+surema
+suruma
+suunama
+suurendama
+suurenema
+suusatama
+suutma
+sõdima
+sõidutama
+sõitma
+sõlmima
+sõltuma
+sõna kuulama
+sõudma
+säilima
+säilitama
+säästma
+sööma
+söötma
+sündima
+sünnitama
+süttima
+süüdistama
+taga ajama
+taga otsima
+taga rääkima
+tagasi astuma
+tagasi lükkama
+tagasi võtma
+tagastama
+tahtma
+tajuma
+takistama
+tantsima
+taotlema
+tapma
+tarbima
+tasuma
+teada andma
+teada saama
+teadma
+teatama
+teenima
+teenindama
+tegelema
+tegutsema
+tekitama
+tekkima
+tellima
+teoks saama
+teoks tegema
+tervitama
+toetama
+tohtima
+toime panema
+toime tulema
+toimetama
+toimuma
+toitma
+tooma
+tootma
+triikima
+trükkima
+tugevdama
+tuiskama
+tulema
+tulenema
+tulistama
+tundma
+tunduma
+tunnustama
+tuttavaks saama
+tutvuma
+tutvustama
+tõendama
+tõmbama
+tõstma
+tõusma
+tähele panema
+tähendama
+tähistama
+täide minema
+täide viima
+täitma
+tänama
+täpsustama
+töötama
+tühistama
+tülitama
+uisutama
+ujuma
+unistama
+unustama
+usaldama
+uskuma
+uuendama
+uurima
+vaatama
+vabandama
+vahele jääma
+vahele segama
+vahetama
+vaidlema
+vaikima
+vajama
+vajutama
+valama
+valdama
+valetama
+valima
+valitsema
+valmima
+valmis saama
+valmistama
+valmistuma
+valutama
+valvama
+varastama
+vastama
+vastu hakkama
+vastu minema
+vastu pidama
+vastu tulema
+vastu vaidlema
+vastu võtma
+vedama
+veetma
+vestlema
+vigastama
+vihastama
+vihkama
+viibima
+viima
+viitsima
+viskama
+voolama
+vormistama
+võima
+võistlema
+võitlema
+võitma
+võlgu olema
+võrdlema
+võtma
+vähendama
+vähenema
+välja andma
+välja arvutama
+välja astuma
+välja jätma
+välja kujunema
+välja kutsuma
+välja kuulutama
+välja langema
+välja lülitama
+välja magama
+välja mõtlema
+välja müüma
+välja nägema
+välja näitama
+välja otsima
+välja pakkuma
+välja pressima
+välja saatma
+välja surema
+välja tegema
+välja tooma
+välja tulema
+välja tõmbama
+välja uurima
+välja valima
+välja viskama
+välja ütlema
+välja üürima
+väljendama
+väljuma
+vältima
+värvima
+väsima
+õigustama
+õitsema
+õmblema
+õnnestuma
+õnnitlema
+õpetama
+õppima
+ära arvama
+ära eksima
+ära elama
+ära hoidma
+ära jätma
+ära jääma
+ära kuluma
+ära leppima
+ära maksma
+ära minema
+ära ootama
+ära põlema
+ära teenima
+ära tegema
+ära tulema
+ära tundma
+ära viskama
+ära võtma
+ära õppima
+ära ütlema
+äratama
+ärkama
+ööbima
+ühinema
+ülal pidama
+üle andma
+üle elama
+üle hindama
+üle jääma
+üle kandma
+üle kuulama
+üle minema
+üle saama
+üle vaatama
+üle viima
+üle võtma
+üles ehitama
+üles kasvama
+üles kasvatama
+üles kirjutama
+üles kutsuma
+üles laadima
+üles leidma
+üles lugema
+üles otsima
+üles panema
+üles tunnistama
+üles tõusma
+üles äratama
+üles ärkama
+üleval pidama
+üllatama
+üllatuma
+ümber ajama
+ümber istuma
+ümber jutustama
+ümber lükkama
+ümber mõtlema
+ümber pöörama
+ümber sõnastama
+ümber tegema
+ütlema
+üürima

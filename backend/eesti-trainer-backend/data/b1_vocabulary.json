@@ -1,0 +1,3834 @@
+{
+ "themes": [
+  {
+   "theme": "Isik ja perekond",
+   "ru": "Человек и семья",
+   "en": "Personal information and family",
+   "words": [
+    {
+     "word": "välimus",
+     "en": "appearance",
+     "ru": "внешность"
+    },
+    {
+     "word": "välja nägema",
+     "en": "to look (like)",
+     "ru": "выглядеть"
+    },
+    {
+     "word": "sarnanema",
+     "en": "to resemble",
+     "ru": "быть похожим"
+    },
+    {
+     "word": "keskmist kasvu",
+     "en": "of medium height",
+     "ru": "среднего роста"
+    },
+    {
+     "word": "sale",
+     "en": "slim",
+     "ru": "стройный"
+    },
+    {
+     "word": "lokkis",
+     "en": "curly",
+     "ru": "кудрявый"
+    },
+    {
+     "word": "habe",
+     "en": "beard",
+     "ru": "борода"
+    },
+    {
+     "word": "iseloom",
+     "en": "character",
+     "ru": "характер"
+    },
+    {
+     "word": "kirjeldama",
+     "en": "to describe",
+     "ru": "описывать"
+    },
+    {
+     "word": "käituma",
+     "en": "to behave",
+     "ru": "вести себя"
+    },
+    {
+     "word": "aus",
+     "en": "honest",
+     "ru": "честный"
+    },
+    {
+     "word": "kannatlik",
+     "en": "patient",
+     "ru": "терпеливый"
+    },
+    {
+     "word": "häbelik",
+     "en": "shy",
+     "ru": "застенчивый"
+    },
+    {
+     "word": "seltskondlik",
+     "en": "sociable",
+     "ru": "общительный"
+    },
+    {
+     "word": "enesekindel",
+     "en": "self-confident",
+     "ru": "уверенный в себе"
+    },
+    {
+     "word": "töökas",
+     "en": "hard-working",
+     "ru": "трудолюбивый"
+    },
+    {
+     "word": "helde",
+     "en": "generous",
+     "ru": "щедрый"
+    },
+    {
+     "word": "abivalmis",
+     "en": "helpful",
+     "ru": "отзывчивый"
+    },
+    {
+     "word": "usaldusväärne",
+     "en": "reliable",
+     "ru": "надёжный"
+    },
+    {
+     "word": "täiskasvanu",
+     "en": "adult",
+     "ru": "взрослый"
+    },
+    {
+     "word": "teismeline",
+     "en": "teenager",
+     "ru": "подросток"
+    },
+    {
+     "word": "eakas",
+     "en": "elderly",
+     "ru": "пожилой"
+    },
+    {
+     "word": "lapsepõlv",
+     "en": "childhood",
+     "ru": "детство"
+    },
+    {
+     "word": "põlvkond",
+     "en": "generation",
+     "ru": "поколение"
+    },
+    {
+     "word": "üles kasvama",
+     "en": "to grow up",
+     "ru": "вырасти"
+    },
+    {
+     "word": "perekonnaseis",
+     "en": "marital status",
+     "ru": "семейное положение"
+    },
+    {
+     "word": "vallaline",
+     "en": "single, unmarried",
+     "ru": "холостой / незамужняя"
+    },
+    {
+     "word": "abielus",
+     "en": "married",
+     "ru": "женат / замужем"
+    },
+    {
+     "word": "abielluma",
+     "en": "to get married",
+     "ru": "вступить в брак"
+    },
+    {
+     "word": "lahutatud",
+     "en": "divorced",
+     "ru": "разведённый"
+    },
+    {
+     "word": "lesk",
+     "en": "widow, widower",
+     "ru": "вдова, вдовец"
+    },
+    {
+     "word": "elukaaslane",
+     "en": "life partner",
+     "ru": "спутник жизни, партнёр"
+    },
+    {
+     "word": "vabaabielu",
+     "en": "common-law marriage",
+     "ru": "гражданский брак"
+    },
+    {
+     "word": "lahku minema",
+     "en": "to break up, separate",
+     "ru": "расстаться"
+    },
+    {
+     "word": "sugulane",
+     "en": "relative",
+     "ru": "родственник"
+    },
+    {
+     "word": "nõbu",
+     "en": "cousin",
+     "ru": "двоюродный брат / сестра"
+    },
+    {
+     "word": "ämm",
+     "en": "mother-in-law",
+     "ru": "свекровь, тёща"
+    },
+    {
+     "word": "äi",
+     "en": "father-in-law",
+     "ru": "свёкор, тесть"
+    },
+    {
+     "word": "väimees",
+     "en": "son-in-law",
+     "ru": "зять"
+    },
+    {
+     "word": "kasuema",
+     "en": "stepmother",
+     "ru": "мачеха"
+    },
+    {
+     "word": "kasvatama",
+     "en": "to raise, bring up",
+     "ru": "воспитывать"
+    },
+    {
+     "word": "hoolitsema",
+     "en": "to take care of",
+     "ru": "заботиться"
+    },
+    {
+     "word": "läbi saama",
+     "en": "to get along",
+     "ru": "ладить"
+    },
+    {
+     "word": "tülitsema",
+     "en": "to quarrel",
+     "ru": "ссориться"
+    },
+    {
+     "word": "elulugu",
+     "en": "biography",
+     "ru": "биография"
+    },
+    {
+     "word": "päritolu",
+     "en": "origin",
+     "ru": "происхождение"
+    },
+    {
+     "word": "kodakondsus",
+     "en": "citizenship",
+     "ru": "гражданство"
+    },
+    {
+     "word": "mälestus",
+     "en": "memory, recollection",
+     "ru": "воспоминание"
+    },
+    {
+     "word": "sündmus",
+     "en": "event",
+     "ru": "событие"
+    },
+    {
+     "word": "pensionile jääma",
+     "en": "to retire",
+     "ru": "выйти на пенсию"
+    }
+   ]
+  },
+  {
+   "theme": "Kodu ja eluase",
+   "ru": "Дом и жильё",
+   "en": "Home and housing",
+   "words": [
+    {
+     "word": "eluase",
+     "en": "housing, dwelling",
+     "ru": "жильё"
+    },
+    {
+     "word": "kortermaja",
+     "en": "apartment building",
+     "ru": "многоквартирный дом"
+    },
+    {
+     "word": "eramu",
+     "en": "detached house",
+     "ru": "частный дом"
+    },
+    {
+     "word": "ridaelamu",
+     "en": "terraced house",
+     "ru": "таунхаус, рядный дом"
+    },
+    {
+     "word": "trepikoda",
+     "en": "stairwell",
+     "ru": "подъезд, лестничная клетка"
+    },
+    {
+     "word": "pööning",
+     "en": "attic",
+     "ru": "чердак"
+    },
+    {
+     "word": "panipaik",
+     "en": "storage room",
+     "ru": "кладовая"
+    },
+    {
+     "word": "planeering",
+     "en": "layout, floor plan",
+     "ru": "планировка"
+    },
+    {
+     "word": "asukoht",
+     "en": "location",
+     "ru": "местоположение"
+    },
+    {
+     "word": "seisukord",
+     "en": "condition",
+     "ru": "состояние"
+    },
+    {
+     "word": "avar",
+     "en": "spacious",
+     "ru": "просторный"
+    },
+    {
+     "word": "hubane",
+     "en": "cosy",
+     "ru": "уютный"
+    },
+    {
+     "word": "möbleeritud",
+     "en": "furnished",
+     "ru": "меблированный"
+    },
+    {
+     "word": "renoveeritud",
+     "en": "renovated",
+     "ru": "отремонтированный"
+    },
+    {
+     "word": "niiske",
+     "en": "damp",
+     "ru": "сырой, влажный"
+    },
+    {
+     "word": "sisustus",
+     "en": "furnishings, interior",
+     "ru": "обстановка, интерьер"
+    },
+    {
+     "word": "sisustama",
+     "en": "to furnish",
+     "ru": "обставлять"
+    },
+    {
+     "word": "riidekapp",
+     "en": "wardrobe",
+     "ru": "платяной шкаф"
+    },
+    {
+     "word": "kodumasin",
+     "en": "household appliance",
+     "ru": "бытовой прибор"
+    },
+    {
+     "word": "nõudepesumasin",
+     "en": "dishwasher",
+     "ru": "посудомоечная машина"
+    },
+    {
+     "word": "tolmuimeja",
+     "en": "vacuum cleaner",
+     "ru": "пылесос"
+    },
+    {
+     "word": "üürima",
+     "en": "to rent",
+     "ru": "снимать, арендовать"
+    },
+    {
+     "word": "välja üürima",
+     "en": "to rent out",
+     "ru": "сдавать в аренду"
+    },
+    {
+     "word": "üür",
+     "en": "rent",
+     "ru": "арендная плата"
+    },
+    {
+     "word": "üürnik",
+     "en": "tenant",
+     "ru": "квартиросъёмщик, арендатор"
+    },
+    {
+     "word": "üürileandja",
+     "en": "landlord",
+     "ru": "арендодатель"
+    },
+    {
+     "word": "üürileping",
+     "en": "tenancy agreement",
+     "ru": "договор аренды"
+    },
+    {
+     "word": "tagatisraha",
+     "en": "security deposit",
+     "ru": "залог (депозит при аренде)"
+    },
+    {
+     "word": "kinnisvara",
+     "en": "real estate",
+     "ru": "недвижимость"
+    },
+    {
+     "word": "kinnisvaramaakler",
+     "en": "estate agent",
+     "ru": "риелтор"
+    },
+    {
+     "word": "lepingut sõlmima",
+     "en": "to conclude a contract",
+     "ru": "заключать договор"
+    },
+    {
+     "word": "sisse kolima",
+     "en": "to move in",
+     "ru": "въезжать"
+    },
+    {
+     "word": "kodulaen",
+     "en": "mortgage, home loan",
+     "ru": "ипотека"
+    },
+    {
+     "word": "kommunaalkulud",
+     "en": "utility costs",
+     "ru": "коммунальные расходы"
+    },
+    {
+     "word": "küte",
+     "en": "heating",
+     "ru": "отопление"
+    },
+    {
+     "word": "arvet tasuma",
+     "en": "to pay a bill",
+     "ru": "оплачивать счёт"
+    },
+    {
+     "word": "näit",
+     "en": "meter reading",
+     "ru": "показание счётчика"
+    },
+    {
+     "word": "korteriühistu",
+     "en": "apartment association",
+     "ru": "квартирное товарищество"
+    },
+    {
+     "word": "remontima",
+     "en": "to renovate, to repair",
+     "ru": "ремонтировать"
+    },
+    {
+     "word": "parandama",
+     "en": "to fix",
+     "ru": "чинить"
+    },
+    {
+     "word": "katki minema",
+     "en": "to break down",
+     "ru": "ломаться"
+    },
+    {
+     "word": "lekkima",
+     "en": "to leak",
+     "ru": "протекать"
+    },
+    {
+     "word": "torumees",
+     "en": "plumber",
+     "ru": "сантехник"
+    },
+    {
+     "word": "paigaldama",
+     "en": "to install",
+     "ru": "устанавливать"
+    },
+    {
+     "word": "müra",
+     "en": "noise",
+     "ru": "шум"
+    },
+    {
+     "word": "kaebama",
+     "en": "to complain",
+     "ru": "жаловаться"
+    },
+    {
+     "word": "öörahu",
+     "en": "night-time quiet",
+     "ru": "ночная тишина"
+    },
+    {
+     "word": "kodukord",
+     "en": "house rules",
+     "ru": "правила внутреннего распорядка"
+    },
+    {
+     "word": "läbi saama",
+     "en": "to get along",
+     "ru": "ладить"
+    }
+   ]
+  },
+  {
+   "theme": "Igapäevaelu ja aeg",
+   "ru": "Повседневная жизнь и время",
+   "en": "Daily life and time",
+   "words": [
+    {
+     "word": "päevakava",
+     "en": "daily schedule",
+     "ru": "распорядок дня"
+    },
+    {
+     "word": "harjumus",
+     "en": "habit",
+     "ru": "привычка"
+    },
+    {
+     "word": "äratuskell",
+     "en": "alarm clock",
+     "ru": "будильник"
+    },
+    {
+     "word": "unine",
+     "en": "sleepy",
+     "ru": "сонный"
+    },
+    {
+     "word": "kiirustama",
+     "en": "to hurry",
+     "ru": "спешить"
+    },
+    {
+     "word": "hiljaks jääma",
+     "en": "to be late",
+     "ru": "опаздывать"
+    },
+    {
+     "word": "jõudma",
+     "en": "to make it in time",
+     "ru": "успевать"
+    },
+    {
+     "word": "lõõgastuma",
+     "en": "to relax",
+     "ru": "расслабляться"
+    },
+    {
+     "word": "igapäevane",
+     "en": "everyday, daily",
+     "ru": "повседневный"
+    },
+    {
+     "word": "hommikuti",
+     "en": "in the mornings",
+     "ru": "по утрам"
+    },
+    {
+     "word": "majapidamine",
+     "en": "housekeeping",
+     "ru": "домашнее хозяйство"
+    },
+    {
+     "word": "kohustus",
+     "en": "duty, obligation",
+     "ru": "обязанность"
+    },
+    {
+     "word": "koristama",
+     "en": "to clean, to tidy up",
+     "ru": "убирать"
+    },
+    {
+     "word": "tolmuimeja",
+     "en": "vacuum cleaner",
+     "ru": "пылесос"
+    },
+    {
+     "word": "tolmu võtma",
+     "en": "to dust",
+     "ru": "вытирать пыль"
+    },
+    {
+     "word": "pesumasin",
+     "en": "washing machine",
+     "ru": "стиральная машина"
+    },
+    {
+     "word": "triikima",
+     "en": "to iron",
+     "ru": "гладить"
+    },
+    {
+     "word": "nõudepesumasin",
+     "en": "dishwasher",
+     "ru": "посудомоечная машина"
+    },
+    {
+     "word": "nõusid pesema",
+     "en": "to wash the dishes",
+     "ru": "мыть посуду"
+    },
+    {
+     "word": "prügi välja viima",
+     "en": "to take out the rubbish",
+     "ru": "выносить мусор"
+    },
+    {
+     "word": "sisseoste tegema",
+     "en": "to do the shopping",
+     "ru": "делать покупки"
+    },
+    {
+     "word": "ajakava",
+     "en": "schedule, timetable",
+     "ru": "расписание"
+    },
+    {
+     "word": "tähtaeg",
+     "en": "deadline",
+     "ru": "срок"
+    },
+    {
+     "word": "ajavahemik",
+     "en": "period of time",
+     "ru": "промежуток времени"
+    },
+    {
+     "word": "ööpäev",
+     "en": "24 hours, day and night",
+     "ru": "сутки"
+    },
+    {
+     "word": "keskpäev",
+     "en": "noon",
+     "ru": "полдень"
+    },
+    {
+     "word": "õhtupoolik",
+     "en": "afternoon",
+     "ru": "вторая половина дня"
+    },
+    {
+     "word": "kestma",
+     "en": "to last",
+     "ru": "длиться"
+    },
+    {
+     "word": "mööduma",
+     "en": "to pass (of time)",
+     "ru": "проходить (о времени)"
+    },
+    {
+     "word": "veetma",
+     "en": "to spend (time)",
+     "ru": "проводить (время)"
+    },
+    {
+     "word": "edasi lükkama",
+     "en": "to postpone",
+     "ru": "откладывать"
+    },
+    {
+     "word": "ära jätma",
+     "en": "to cancel",
+     "ru": "отменять"
+    },
+    {
+     "word": "kokku leppima",
+     "en": "to agree on, to arrange",
+     "ru": "договариваться"
+    },
+    {
+     "word": "täpne",
+     "en": "punctual, precise",
+     "ru": "точный"
+    },
+    {
+     "word": "õigel ajal",
+     "en": "on time",
+     "ru": "вовремя"
+    },
+    {
+     "word": "varajane",
+     "en": "early",
+     "ru": "ранний"
+    },
+    {
+     "word": "hiline",
+     "en": "late",
+     "ru": "поздний"
+    },
+    {
+     "word": "ajutine",
+     "en": "temporary",
+     "ru": "временный"
+    },
+    {
+     "word": "praegune",
+     "en": "current",
+     "ru": "нынешний"
+    },
+    {
+     "word": "argipäev",
+     "en": "weekday",
+     "ru": "будний день"
+    },
+    {
+     "word": "riigipüha",
+     "en": "public holiday",
+     "ru": "государственный праздник"
+    },
+    {
+     "word": "tähtpäev",
+     "en": "anniversary, special date",
+     "ru": "знаменательная дата"
+    },
+    {
+     "word": "aastakümme",
+     "en": "decade",
+     "ru": "десятилетие"
+    },
+    {
+     "word": "kord nädalas",
+     "en": "once a week",
+     "ru": "раз в неделю"
+    },
+    {
+     "word": "igakuine",
+     "en": "monthly",
+     "ru": "ежемесячный"
+    },
+    {
+     "word": "iga-aastane",
+     "en": "annual",
+     "ru": "ежегодный"
+    },
+    {
+     "word": "regulaarselt",
+     "en": "regularly",
+     "ru": "регулярно"
+    },
+    {
+     "word": "aeg-ajalt",
+     "en": "from time to time",
+     "ru": "время от времени"
+    },
+    {
+     "word": "hiljuti",
+     "en": "recently",
+     "ru": "недавно"
+    },
+    {
+     "word": "edaspidi",
+     "en": "from now on",
+     "ru": "впредь"
+    }
+   ]
+  },
+  {
+   "theme": "Vaba aeg ja harrastused",
+   "ru": "Свободное время и увлечения",
+   "en": "Leisure and hobbies",
+   "words": [
+    {
+     "word": "harrastus",
+     "en": "hobby",
+     "ru": "увлечение"
+    },
+    {
+     "word": "meelelahutus",
+     "en": "entertainment",
+     "ru": "развлечение"
+    },
+    {
+     "word": "huviring",
+     "en": "hobby club",
+     "ru": "кружок"
+    },
+    {
+     "word": "üritus",
+     "en": "event",
+     "ru": "мероприятие"
+    },
+    {
+     "word": "tegelema",
+     "en": "to be engaged in",
+     "ru": "заниматься"
+    },
+    {
+     "word": "huvi tundma",
+     "en": "to be interested in",
+     "ru": "интересоваться"
+    },
+    {
+     "word": "osalema",
+     "en": "to take part",
+     "ru": "участвовать"
+    },
+    {
+     "word": "treenima",
+     "en": "to train",
+     "ru": "тренироваться"
+    },
+    {
+     "word": "võistlus",
+     "en": "competition",
+     "ru": "соревнование"
+    },
+    {
+     "word": "võistkond",
+     "en": "team (sports)",
+     "ru": "команда (спортивная)"
+    },
+    {
+     "word": "spordiala",
+     "en": "sport (discipline)",
+     "ru": "вид спорта"
+    },
+    {
+     "word": "võitma",
+     "en": "to win",
+     "ru": "побеждать"
+    },
+    {
+     "word": "kaotama",
+     "en": "to lose",
+     "ru": "проигрывать"
+    },
+    {
+     "word": "kaasa elama",
+     "en": "to root for (a team)",
+     "ru": "болеть (за команду)"
+    },
+    {
+     "word": "matkama",
+     "en": "to hike",
+     "ru": "ходить в поход"
+    },
+    {
+     "word": "esinema",
+     "en": "to perform",
+     "ru": "выступать"
+    },
+    {
+     "word": "pilli mängima",
+     "en": "to play an instrument",
+     "ru": "играть на инструменте"
+    },
+    {
+     "word": "koor",
+     "en": "choir",
+     "ru": "хор"
+    },
+    {
+     "word": "laulupidu",
+     "en": "song festival",
+     "ru": "певческий праздник"
+    },
+    {
+     "word": "publik",
+     "en": "audience",
+     "ru": "публика"
+    },
+    {
+     "word": "dokumentaalfilm",
+     "en": "documentary",
+     "ru": "документальный фильм"
+    },
+    {
+     "word": "põnevik",
+     "en": "thriller",
+     "ru": "триллер"
+    },
+    {
+     "word": "seriaal",
+     "en": "TV series",
+     "ru": "сериал"
+    },
+    {
+     "word": "etendus",
+     "en": "performance (stage)",
+     "ru": "спектакль"
+    },
+    {
+     "word": "näitleja",
+     "en": "actor",
+     "ru": "актёр"
+    },
+    {
+     "word": "kirjanik",
+     "en": "writer",
+     "ru": "писатель"
+    },
+    {
+     "word": "romaan",
+     "en": "novel",
+     "ru": "роман"
+    },
+    {
+     "word": "luuletus",
+     "en": "poem",
+     "ru": "стихотворение"
+    },
+    {
+     "word": "peategelane",
+     "en": "main character",
+     "ru": "главный герой"
+    },
+    {
+     "word": "tähistama",
+     "en": "to celebrate",
+     "ru": "праздновать"
+    },
+    {
+     "word": "riigipüha",
+     "en": "public holiday",
+     "ru": "государственный праздник"
+    },
+    {
+     "word": "traditsioon",
+     "en": "tradition",
+     "ru": "традиция"
+    },
+    {
+     "word": "kutse",
+     "en": "invitation",
+     "ru": "приглашение"
+    },
+    {
+     "word": "külla minema",
+     "en": "to go visiting",
+     "ru": "идти в гости"
+    },
+    {
+     "word": "puhkepäev",
+     "en": "day off",
+     "ru": "выходной день"
+    },
+    {
+     "word": "väljasõit",
+     "en": "outing",
+     "ru": "вылазка, выезд"
+    },
+    {
+     "word": "suvila",
+     "en": "summer cottage",
+     "ru": "дача"
+    },
+    {
+     "word": "grillima",
+     "en": "to grill",
+     "ru": "жарить на гриле"
+    },
+    {
+     "word": "seenel käima",
+     "en": "to go mushrooming",
+     "ru": "ходить за грибами"
+    },
+    {
+     "word": "lauamäng",
+     "en": "board game",
+     "ru": "настольная игра"
+    },
+    {
+     "word": "käsitöö",
+     "en": "handicraft",
+     "ru": "рукоделие"
+    },
+    {
+     "word": "pildistama",
+     "en": "to take photos",
+     "ru": "фотографировать"
+    },
+    {
+     "word": "näitus",
+     "en": "exhibition",
+     "ru": "выставка"
+    },
+    {
+     "word": "lõõgastuma",
+     "en": "to relax",
+     "ru": "расслабляться"
+    },
+    {
+     "word": "nautima",
+     "en": "to enjoy",
+     "ru": "наслаждаться"
+    },
+    {
+     "word": "põnev",
+     "en": "exciting",
+     "ru": "захватывающий"
+    },
+    {
+     "word": "andekas",
+     "en": "talented",
+     "ru": "талантливый"
+    },
+    {
+     "word": "loominguline",
+     "en": "creative",
+     "ru": "творческий"
+    },
+    {
+     "word": "regulaarselt",
+     "en": "regularly",
+     "ru": "регулярно"
+    }
+   ]
+  },
+  {
+   "theme": "Reisimine ja transport",
+   "ru": "Путешествия и транспорт",
+   "en": "Travel and transport",
+   "words": [
+    {
+     "word": "edasi-tagasipilet",
+     "en": "return ticket",
+     "ru": "билет туда и обратно"
+    },
+    {
+     "word": "piletikassa",
+     "en": "ticket office",
+     "ru": "билетная касса"
+    },
+    {
+     "word": "soodustus",
+     "en": "concession, discount",
+     "ru": "льгота, скидка"
+    },
+    {
+     "word": "kehtiv",
+     "en": "valid",
+     "ru": "действительный"
+    },
+    {
+     "word": "broneerima",
+     "en": "to book",
+     "ru": "бронировать"
+    },
+    {
+     "word": "tühistama",
+     "en": "to cancel",
+     "ru": "отменять"
+    },
+    {
+     "word": "sõiduplaan",
+     "en": "timetable",
+     "ru": "расписание"
+    },
+    {
+     "word": "lõpp-peatus",
+     "en": "terminus",
+     "ru": "конечная остановка"
+    },
+    {
+     "word": "perroon",
+     "en": "platform",
+     "ru": "перрон"
+    },
+    {
+     "word": "reisija",
+     "en": "passenger",
+     "ru": "пассажир"
+    },
+    {
+     "word": "väljuma",
+     "en": "to depart",
+     "ru": "отправляться"
+    },
+    {
+     "word": "hilinema",
+     "en": "to be late",
+     "ru": "опаздывать"
+    },
+    {
+     "word": "ümber istuma",
+     "en": "to change (trains, buses)",
+     "ru": "пересаживаться"
+    },
+    {
+     "word": "maha jääma",
+     "en": "to miss (a bus, train)",
+     "ru": "не успеть на (автобус, поезд)"
+    },
+    {
+     "word": "lend",
+     "en": "flight",
+     "ru": "полёт, авиарейс"
+    },
+    {
+     "word": "pardakaart",
+     "en": "boarding pass",
+     "ru": "посадочный талон"
+    },
+    {
+     "word": "käsipagas",
+     "en": "hand luggage",
+     "ru": "ручная кладь"
+    },
+    {
+     "word": "sihtkoht",
+     "en": "destination",
+     "ru": "пункт назначения"
+    },
+    {
+     "word": "maanduma",
+     "en": "to land",
+     "ru": "приземляться"
+    },
+    {
+     "word": "õhku tõusma",
+     "en": "to take off",
+     "ru": "взлетать"
+    },
+    {
+     "word": "majutus",
+     "en": "accommodation",
+     "ru": "проживание"
+    },
+    {
+     "word": "vastuvõtt",
+     "en": "reception",
+     "ru": "ресепшен"
+    },
+    {
+     "word": "ööbima",
+     "en": "to stay overnight",
+     "ru": "ночевать"
+    },
+    {
+     "word": "hõivatud",
+     "en": "occupied",
+     "ru": "занятый"
+    },
+    {
+     "word": "reisikindlustus",
+     "en": "travel insurance",
+     "ru": "туристическая страховка"
+    },
+    {
+     "word": "vaatamisväärsus",
+     "en": "sight, tourist attraction",
+     "ru": "достопримечательность"
+    },
+    {
+     "word": "ühistransport",
+     "en": "public transport",
+     "ru": "общественный транспорт"
+    },
+    {
+     "word": "liiklus",
+     "en": "traffic",
+     "ru": "дорожное движение"
+    },
+    {
+     "word": "ummik",
+     "en": "traffic jam",
+     "ru": "пробка (на дороге)"
+    },
+    {
+     "word": "liiklusõnnetus",
+     "en": "road accident",
+     "ru": "ДТП"
+    },
+    {
+     "word": "foor",
+     "en": "traffic lights",
+     "ru": "светофор"
+    },
+    {
+     "word": "ristmik",
+     "en": "crossroads",
+     "ru": "перекрёсток"
+    },
+    {
+     "word": "jalakäija",
+     "en": "pedestrian",
+     "ru": "пешеход"
+    },
+    {
+     "word": "juhiluba",
+     "en": "driving licence",
+     "ru": "водительские права"
+    },
+    {
+     "word": "praam",
+     "en": "ferry",
+     "ru": "паром"
+    },
+    {
+     "word": "parkima",
+     "en": "to park",
+     "ru": "парковаться"
+    },
+    {
+     "word": "rentima",
+     "en": "to rent",
+     "ru": "арендовать"
+    },
+    {
+     "word": "ohtlik",
+     "en": "dangerous",
+     "ru": "опасный"
+    },
+    {
+     "word": "turvaline",
+     "en": "safe",
+     "ru": "безопасный"
+    },
+    {
+     "word": "suund",
+     "en": "direction",
+     "ru": "направление"
+    },
+    {
+     "word": "orienteeruma",
+     "en": "to find one's way",
+     "ru": "ориентироваться"
+    },
+    {
+     "word": "ära eksima",
+     "en": "to get lost",
+     "ru": "заблудиться"
+    },
+    {
+     "word": "pöörama",
+     "en": "to turn",
+     "ru": "поворачивать"
+    },
+    {
+     "word": "teed küsima",
+     "en": "to ask the way",
+     "ru": "спрашивать дорогу"
+    },
+    {
+     "word": "kohale jõudma",
+     "en": "to get there",
+     "ru": "добраться"
+    },
+    {
+     "word": "väljapääs",
+     "en": "exit",
+     "ru": "выход"
+    },
+    {
+     "word": "lähim",
+     "en": "nearest",
+     "ru": "ближайший"
+    },
+    {
+     "word": "jalgsi",
+     "en": "on foot",
+     "ru": "пешком"
+    },
+    {
+     "word": "õigel ajal",
+     "en": "on time",
+     "ru": "вовремя"
+    }
+   ]
+  },
+  {
+   "theme": "Suhted ja suhtlemine",
+   "ru": "Отношения и общение",
+   "en": "Relationships and communication",
+   "words": [
+    {
+     "word": "sõprus",
+     "en": "friendship",
+     "ru": "дружба"
+    },
+    {
+     "word": "sõbralik",
+     "en": "friendly",
+     "ru": "дружелюбный"
+    },
+    {
+     "word": "suhe",
+     "en": "relationship",
+     "ru": "отношения"
+    },
+    {
+     "word": "suhtlema",
+     "en": "to communicate",
+     "ru": "общаться"
+    },
+    {
+     "word": "usaldama",
+     "en": "to trust",
+     "ru": "доверять"
+    },
+    {
+     "word": "usaldusväärne",
+     "en": "trustworthy",
+     "ru": "надёжный"
+    },
+    {
+     "word": "lähedane",
+     "en": "close",
+     "ru": "близкий"
+    },
+    {
+     "word": "toetama",
+     "en": "to support",
+     "ru": "поддерживать"
+    },
+    {
+     "word": "austama",
+     "en": "to respect",
+     "ru": "уважать"
+    },
+    {
+     "word": "tülitsema",
+     "en": "to quarrel",
+     "ru": "ссориться"
+    },
+    {
+     "word": "ära leppima",
+     "en": "to make up",
+     "ru": "мириться"
+    },
+    {
+     "word": "solvama",
+     "en": "to offend",
+     "ru": "обижать"
+    },
+    {
+     "word": "seltsiv",
+     "en": "sociable",
+     "ru": "общительный"
+    },
+    {
+     "word": "aus",
+     "en": "honest",
+     "ru": "честный"
+    },
+    {
+     "word": "tutvuma",
+     "en": "to get acquainted",
+     "ru": "знакомиться"
+    },
+    {
+     "word": "tutvustama",
+     "en": "to introduce",
+     "ru": "знакомить"
+    },
+    {
+     "word": "tuttav",
+     "en": "acquaintance",
+     "ru": "знакомый"
+    },
+    {
+     "word": "mulje",
+     "en": "impression",
+     "ru": "впечатление"
+    },
+    {
+     "word": "vestlema",
+     "en": "to converse",
+     "ru": "беседовать"
+    },
+    {
+     "word": "juttu ajama",
+     "en": "to chat",
+     "ru": "болтать"
+    },
+    {
+     "word": "ühendust võtma",
+     "en": "to get in touch",
+     "ru": "связаться"
+    },
+    {
+     "word": "kutse",
+     "en": "invitation",
+     "ru": "приглашение"
+    },
+    {
+     "word": "kutsuma",
+     "en": "to invite",
+     "ru": "приглашать"
+    },
+    {
+     "word": "külaline",
+     "en": "guest",
+     "ru": "гость"
+    },
+    {
+     "word": "külas käima",
+     "en": "to visit",
+     "ru": "ходить в гости"
+    },
+    {
+     "word": "külalislahke",
+     "en": "hospitable",
+     "ru": "гостеприимный"
+    },
+    {
+     "word": "vastu võtma",
+     "en": "to accept",
+     "ru": "принимать"
+    },
+    {
+     "word": "arvamus",
+     "en": "opinion",
+     "ru": "мнение"
+    },
+    {
+     "word": "minu arvates",
+     "en": "in my opinion",
+     "ru": "по-моему"
+    },
+    {
+     "word": "seisukoht",
+     "en": "point of view",
+     "ru": "точка зрения"
+    },
+    {
+     "word": "ettepanek",
+     "en": "suggestion",
+     "ru": "предложение"
+    },
+    {
+     "word": "soovitama",
+     "en": "to recommend",
+     "ru": "рекомендовать"
+    },
+    {
+     "word": "arutama",
+     "en": "to discuss",
+     "ru": "обсуждать"
+    },
+    {
+     "word": "veenma",
+     "en": "to convince",
+     "ru": "убеждать"
+    },
+    {
+     "word": "ausalt öeldes",
+     "en": "to be honest",
+     "ru": "честно говоря"
+    },
+    {
+     "word": "nõustuma",
+     "en": "to agree",
+     "ru": "соглашаться"
+    },
+    {
+     "word": "kokku leppima",
+     "en": "to agree on",
+     "ru": "договариваться"
+    },
+    {
+     "word": "vaidlema",
+     "en": "to argue",
+     "ru": "спорить"
+    },
+    {
+     "word": "vastu vaidlema",
+     "en": "to object",
+     "ru": "возражать"
+    },
+    {
+     "word": "keelduma",
+     "en": "to refuse",
+     "ru": "отказываться"
+    },
+    {
+     "word": "eriarvamus",
+     "en": "dissenting opinion",
+     "ru": "особое мнение"
+    },
+    {
+     "word": "vabandama",
+     "en": "to apologize",
+     "ru": "извиняться"
+    },
+    {
+     "word": "andeks paluma",
+     "en": "to ask for forgiveness",
+     "ru": "просить прощения"
+    },
+    {
+     "word": "andeks andma",
+     "en": "to forgive",
+     "ru": "прощать"
+    },
+    {
+     "word": "kahetsema",
+     "en": "to regret",
+     "ru": "сожалеть"
+    },
+    {
+     "word": "süüdi olema",
+     "en": "to be guilty",
+     "ru": "быть виноватым"
+    },
+    {
+     "word": "tänama",
+     "en": "to thank",
+     "ru": "благодарить"
+    },
+    {
+     "word": "tänulik",
+     "en": "grateful",
+     "ru": "благодарный"
+    },
+    {
+     "word": "kiitma",
+     "en": "to praise",
+     "ru": "хвалить"
+    },
+    {
+     "word": "viisakas",
+     "en": "polite",
+     "ru": "вежливый"
+    }
+   ]
+  },
+  {
+   "theme": "Tervis ja heaolu",
+   "ru": "Здоровье и самочувствие",
+   "en": "Health and well-being",
+   "words": [
+    {
+     "word": "kurk",
+     "en": "throat",
+     "ru": "горло"
+    },
+    {
+     "word": "kõht",
+     "en": "stomach",
+     "ru": "живот"
+    },
+    {
+     "word": "selg",
+     "en": "back (body part)",
+     "ru": "спина"
+    },
+    {
+     "word": "süda",
+     "en": "heart",
+     "ru": "сердце"
+    },
+    {
+     "word": "nahk",
+     "en": "skin",
+     "ru": "кожа"
+    },
+    {
+     "word": "lihas",
+     "en": "muscle",
+     "ru": "мышца"
+    },
+    {
+     "word": "külmetus",
+     "en": "common cold",
+     "ru": "простуда"
+    },
+    {
+     "word": "palavik",
+     "en": "fever",
+     "ru": "жар (температура)"
+    },
+    {
+     "word": "köha",
+     "en": "cough",
+     "ru": "кашель"
+    },
+    {
+     "word": "nohu",
+     "en": "runny nose",
+     "ru": "насморк"
+    },
+    {
+     "word": "peavalu",
+     "en": "headache",
+     "ru": "головная боль"
+    },
+    {
+     "word": "põletik",
+     "en": "inflammation",
+     "ru": "воспаление"
+    },
+    {
+     "word": "vigastus",
+     "en": "injury",
+     "ru": "травма"
+    },
+    {
+     "word": "iiveldus",
+     "en": "nausea",
+     "ru": "тошнота"
+    },
+    {
+     "word": "vererõhk",
+     "en": "blood pressure",
+     "ru": "кровяное давление"
+    },
+    {
+     "word": "perearst",
+     "en": "family doctor",
+     "ru": "семейный врач"
+    },
+    {
+     "word": "kiirabi",
+     "en": "ambulance",
+     "ru": "скорая помощь"
+    },
+    {
+     "word": "vastuvõtt",
+     "en": "appointment (with a doctor)",
+     "ru": "приём (у врача)"
+    },
+    {
+     "word": "haigusleht",
+     "en": "sick leave certificate",
+     "ru": "больничный лист"
+    },
+    {
+     "word": "saatekiri",
+     "en": "referral",
+     "ru": "направление (к врачу)"
+    },
+    {
+     "word": "ravikindlustus",
+     "en": "health insurance",
+     "ru": "медицинская страховка"
+    },
+    {
+     "word": "ravim",
+     "en": "medicine",
+     "ru": "лекарство"
+    },
+    {
+     "word": "retsept",
+     "en": "prescription",
+     "ru": "рецепт"
+    },
+    {
+     "word": "tablett",
+     "en": "tablet",
+     "ru": "таблетка"
+    },
+    {
+     "word": "salv",
+     "en": "ointment",
+     "ru": "мазь"
+    },
+    {
+     "word": "valuvaigisti",
+     "en": "painkiller",
+     "ru": "обезболивающее"
+    },
+    {
+     "word": "kõrvaltoime",
+     "en": "side effect",
+     "ru": "побочный эффект"
+    },
+    {
+     "word": "eluviis",
+     "en": "lifestyle",
+     "ru": "образ жизни"
+    },
+    {
+     "word": "toitumine",
+     "en": "nutrition",
+     "ru": "питание"
+    },
+    {
+     "word": "liikumine",
+     "en": "movement (physical activity)",
+     "ru": "движение (физическая активность)"
+    },
+    {
+     "word": "enesetunne",
+     "en": "how one feels",
+     "ru": "самочувствие"
+    },
+    {
+     "word": "harjumus",
+     "en": "habit",
+     "ru": "привычка"
+    },
+    {
+     "word": "valutama",
+     "en": "to ache",
+     "ru": "болеть (о части тела)"
+    },
+    {
+     "word": "haigestuma",
+     "en": "to fall ill",
+     "ru": "заболеть"
+    },
+    {
+     "word": "paranema",
+     "en": "to recover",
+     "ru": "выздоравливать"
+    },
+    {
+     "word": "aevastama",
+     "en": "to sneeze",
+     "ru": "чихать"
+    },
+    {
+     "word": "ravima",
+     "en": "to treat",
+     "ru": "лечить"
+    },
+    {
+     "word": "nakatuma",
+     "en": "to get infected",
+     "ru": "заразиться"
+    },
+    {
+     "word": "kaebama",
+     "en": "to complain",
+     "ru": "жаловаться"
+    },
+    {
+     "word": "lõõgastuma",
+     "en": "to relax",
+     "ru": "расслабляться"
+    },
+    {
+     "word": "läbi vaatama",
+     "en": "to examine (a patient)",
+     "ru": "осматривать (пациента)"
+    },
+    {
+     "word": "hoolitsema",
+     "en": "to take care of",
+     "ru": "заботиться"
+    },
+    {
+     "word": "tervislik",
+     "en": "healthy (good for health)",
+     "ru": "здоровый (полезный для здоровья)"
+    },
+    {
+     "word": "nõrk",
+     "en": "weak",
+     "ru": "слабый"
+    },
+    {
+     "word": "nakkav",
+     "en": "contagious",
+     "ru": "заразный"
+    },
+    {
+     "word": "kahjulik",
+     "en": "harmful",
+     "ru": "вредный"
+    },
+    {
+     "word": "kasulik",
+     "en": "useful (beneficial)",
+     "ru": "полезный"
+    },
+    {
+     "word": "paistes",
+     "en": "swollen",
+     "ru": "опухший"
+    },
+    {
+     "word": "regulaarselt",
+     "en": "regularly",
+     "ru": "регулярно"
+    },
+    {
+     "word": "piisavalt",
+     "en": "enough",
+     "ru": "достаточно"
+    }
+   ]
+  },
+  {
+   "theme": "Haridus ja õppimine",
+   "ru": "Образование и учёба",
+   "en": "Education and learning",
+   "words": [
+    {
+     "word": "haridus",
+     "en": "education",
+     "ru": "образование"
+    },
+    {
+     "word": "keskharidus",
+     "en": "secondary education",
+     "ru": "среднее образование"
+    },
+    {
+     "word": "kõrgharidus",
+     "en": "higher education",
+     "ru": "высшее образование"
+    },
+    {
+     "word": "põhikool",
+     "en": "basic school",
+     "ru": "основная школа"
+    },
+    {
+     "word": "gümnaasium",
+     "en": "upper secondary school",
+     "ru": "гимназия"
+    },
+    {
+     "word": "kutsekool",
+     "en": "vocational school",
+     "ru": "профессиональное училище"
+    },
+    {
+     "word": "üliõpilane",
+     "en": "university student",
+     "ru": "студент"
+    },
+    {
+     "word": "õppejõud",
+     "en": "lecturer",
+     "ru": "преподаватель вуза"
+    },
+    {
+     "word": "loeng",
+     "en": "lecture",
+     "ru": "лекция"
+    },
+    {
+     "word": "eriala",
+     "en": "speciality, major",
+     "ru": "специальность"
+    },
+    {
+     "word": "õpingud",
+     "en": "studies",
+     "ru": "учёба"
+    },
+    {
+     "word": "koolitus",
+     "en": "training course",
+     "ru": "обучение, курсы"
+    },
+    {
+     "word": "keelekursus",
+     "en": "language course",
+     "ru": "языковой курс"
+    },
+    {
+     "word": "õppeaine",
+     "en": "school subject",
+     "ru": "учебный предмет"
+    },
+    {
+     "word": "tunniplaan",
+     "en": "timetable",
+     "ru": "расписание занятий"
+    },
+    {
+     "word": "klassijuhataja",
+     "en": "class teacher",
+     "ru": "классный руководитель"
+    },
+    {
+     "word": "kontrolltöö",
+     "en": "test",
+     "ru": "контрольная работа"
+    },
+    {
+     "word": "riigieksam",
+     "en": "state exam",
+     "ru": "государственный экзамен"
+    },
+    {
+     "word": "tasemeeksam",
+     "en": "proficiency exam",
+     "ru": "экзамен на уровень языка"
+    },
+    {
+     "word": "hinne",
+     "en": "grade, mark",
+     "ru": "оценка"
+    },
+    {
+     "word": "tunnistus",
+     "en": "certificate, school report",
+     "ru": "свидетельство, табель"
+    },
+    {
+     "word": "lõputöö",
+     "en": "final thesis",
+     "ru": "выпускная работа"
+    },
+    {
+     "word": "kodutöö",
+     "en": "homework",
+     "ru": "домашнее задание"
+    },
+    {
+     "word": "õpik",
+     "en": "textbook",
+     "ru": "учебник"
+    },
+    {
+     "word": "oskus",
+     "en": "skill",
+     "ru": "навык, умение"
+    },
+    {
+     "word": "stipendium",
+     "en": "scholarship",
+     "ru": "стипендия"
+    },
+    {
+     "word": "omandama",
+     "en": "to acquire",
+     "ru": "приобретать, усваивать"
+    },
+    {
+     "word": "sooritama",
+     "en": "to pass, to take (an exam)",
+     "ru": "сдавать (экзамен)"
+    },
+    {
+     "word": "läbi kukkuma",
+     "en": "to fail (an exam)",
+     "ru": "провалиться (на экзамене)"
+    },
+    {
+     "word": "harjutama",
+     "en": "to practise",
+     "ru": "упражняться"
+    },
+    {
+     "word": "kordama",
+     "en": "to revise, to repeat",
+     "ru": "повторять"
+    },
+    {
+     "word": "meelde jätma",
+     "en": "to memorise",
+     "ru": "запоминать"
+    },
+    {
+     "word": "pähe õppima",
+     "en": "to learn by heart",
+     "ru": "учить наизусть"
+    },
+    {
+     "word": "keskenduma",
+     "en": "to concentrate",
+     "ru": "сосредотачиваться"
+    },
+    {
+     "word": "valmistuma",
+     "en": "to prepare",
+     "ru": "готовиться"
+    },
+    {
+     "word": "ülikooli astuma",
+     "en": "to enter university",
+     "ru": "поступать в университет"
+    },
+    {
+     "word": "edasi õppima",
+     "en": "to continue studying",
+     "ru": "учиться дальше"
+    },
+    {
+     "word": "hindama",
+     "en": "to assess, to grade",
+     "ru": "оценивать"
+    },
+    {
+     "word": "puuduma",
+     "en": "to be absent",
+     "ru": "отсутствовать"
+    },
+    {
+     "word": "katkestama",
+     "en": "to drop out, to interrupt",
+     "ru": "прерывать, бросать (учёбу)"
+    },
+    {
+     "word": "ennast täiendama",
+     "en": "to upgrade one's skills",
+     "ru": "повышать квалификацию"
+    },
+    {
+     "word": "kohustuslik",
+     "en": "compulsory",
+     "ru": "обязательный"
+    },
+    {
+     "word": "vabatahtlik",
+     "en": "optional, voluntary",
+     "ru": "добровольный"
+    },
+    {
+     "word": "andekas",
+     "en": "talented",
+     "ru": "одарённый"
+    },
+    {
+     "word": "hoolas",
+     "en": "diligent",
+     "ru": "прилежный"
+    },
+    {
+     "word": "haritud",
+     "en": "educated",
+     "ru": "образованный"
+    },
+    {
+     "word": "nõudlik",
+     "en": "demanding",
+     "ru": "требовательный"
+    },
+    {
+     "word": "tasuline",
+     "en": "paid, fee-based",
+     "ru": "платный"
+    },
+    {
+     "word": "iseseisvalt",
+     "en": "independently",
+     "ru": "самостоятельно"
+    },
+    {
+     "word": "tähelepanelikult",
+     "en": "attentively",
+     "ru": "внимательно"
+    }
+   ]
+  },
+  {
+   "theme": "Töö ja elukutse",
+   "ru": "Работа и профессия",
+   "en": "Work and profession",
+   "words": [
+    {
+     "word": "ametikoht",
+     "en": "position, post",
+     "ru": "должность"
+    },
+    {
+     "word": "tööandja",
+     "en": "employer",
+     "ru": "работодатель"
+    },
+    {
+     "word": "töötaja",
+     "en": "employee",
+     "ru": "работник"
+    },
+    {
+     "word": "ülemus",
+     "en": "boss",
+     "ru": "начальник"
+    },
+    {
+     "word": "ettevõtja",
+     "en": "entrepreneur",
+     "ru": "предприниматель"
+    },
+    {
+     "word": "töökaaslane",
+     "en": "co-worker",
+     "ru": "коллега по работе"
+    },
+    {
+     "word": "meeskond",
+     "en": "team",
+     "ru": "команда"
+    },
+    {
+     "word": "ettevõte",
+     "en": "company",
+     "ru": "предприятие"
+    },
+    {
+     "word": "osakond",
+     "en": "department",
+     "ru": "отдел"
+    },
+    {
+     "word": "töögraafik",
+     "en": "work schedule",
+     "ru": "график работы"
+    },
+    {
+     "word": "kaugtöö",
+     "en": "remote work",
+     "ru": "удалённая работа"
+    },
+    {
+     "word": "töökuulutus",
+     "en": "job advertisement",
+     "ru": "объявление о вакансии"
+    },
+    {
+     "word": "vaba töökoht",
+     "en": "vacancy",
+     "ru": "вакансия"
+    },
+    {
+     "word": "elulookirjeldus",
+     "en": "CV, résumé",
+     "ru": "резюме"
+    },
+    {
+     "word": "motivatsioonikiri",
+     "en": "cover letter",
+     "ru": "мотивационное письмо"
+    },
+    {
+     "word": "töövestlus",
+     "en": "job interview",
+     "ru": "собеседование"
+    },
+    {
+     "word": "töökogemus",
+     "en": "work experience",
+     "ru": "опыт работы"
+    },
+    {
+     "word": "tööleping",
+     "en": "employment contract",
+     "ru": "трудовой договор"
+    },
+    {
+     "word": "katseaeg",
+     "en": "probation period",
+     "ru": "испытательный срок"
+    },
+    {
+     "word": "töötasu",
+     "en": "pay, wages",
+     "ru": "заработная плата"
+    },
+    {
+     "word": "brutopalk",
+     "en": "gross salary",
+     "ru": "зарплата брутто"
+    },
+    {
+     "word": "netopalk",
+     "en": "net salary",
+     "ru": "зарплата нетто"
+    },
+    {
+     "word": "palgatõus",
+     "en": "pay rise",
+     "ru": "повышение зарплаты"
+    },
+    {
+     "word": "tööülesanne",
+     "en": "work task",
+     "ru": "рабочее задание"
+    },
+    {
+     "word": "kohustus",
+     "en": "duty, obligation",
+     "ru": "обязанность"
+    },
+    {
+     "word": "vastutus",
+     "en": "responsibility",
+     "ru": "ответственность"
+    },
+    {
+     "word": "tähtaeg",
+     "en": "deadline",
+     "ru": "срок сдачи"
+    },
+    {
+     "word": "ületunnitöö",
+     "en": "overtime",
+     "ru": "сверхурочная работа"
+    },
+    {
+     "word": "haigusleht",
+     "en": "sick leave",
+     "ru": "больничный лист"
+    },
+    {
+     "word": "lahkumisavaldus",
+     "en": "resignation letter",
+     "ru": "заявление об увольнении"
+    },
+    {
+     "word": "koolitus",
+     "en": "training",
+     "ru": "обучение, курсы"
+    },
+    {
+     "word": "töötu",
+     "en": "unemployed",
+     "ru": "безработный"
+    },
+    {
+     "word": "kandideerima",
+     "en": "to apply (for a job)",
+     "ru": "подавать заявку на должность"
+    },
+    {
+     "word": "tööle võtma",
+     "en": "to hire",
+     "ru": "нанимать на работу"
+    },
+    {
+     "word": "tööle asuma",
+     "en": "to start a job",
+     "ru": "приступать к работе"
+    },
+    {
+     "word": "vastutama",
+     "en": "to be responsible (for)",
+     "ru": "отвечать (за)"
+    },
+    {
+     "word": "juhtima",
+     "en": "to manage, to lead",
+     "ru": "руководить"
+    },
+    {
+     "word": "teenindama",
+     "en": "to serve (customers)",
+     "ru": "обслуживать"
+    },
+    {
+     "word": "edutama",
+     "en": "to promote",
+     "ru": "повышать в должности"
+    },
+    {
+     "word": "vallandama",
+     "en": "to fire, to dismiss",
+     "ru": "увольнять"
+    },
+    {
+     "word": "koondama",
+     "en": "to lay off",
+     "ru": "сокращать (штат)"
+    },
+    {
+     "word": "töölt lahkuma",
+     "en": "to quit a job",
+     "ru": "уходить с работы"
+    },
+    {
+     "word": "pensionile jääma",
+     "en": "to retire",
+     "ru": "выходить на пенсию"
+    },
+    {
+     "word": "kogenud",
+     "en": "experienced",
+     "ru": "опытный"
+    },
+    {
+     "word": "töökas",
+     "en": "hard-working",
+     "ru": "трудолюбивый"
+    },
+    {
+     "word": "kohusetundlik",
+     "en": "conscientious",
+     "ru": "добросовестный"
+    },
+    {
+     "word": "usaldusväärne",
+     "en": "reliable",
+     "ru": "надёжный"
+    },
+    {
+     "word": "paindlik",
+     "en": "flexible",
+     "ru": "гибкий"
+    },
+    {
+     "word": "pingeline",
+     "en": "tense, stressful",
+     "ru": "напряжённый"
+    },
+    {
+     "word": "tähtajaline",
+     "en": "fixed-term",
+     "ru": "срочный (о договоре)"
+    }
+   ]
+  },
+  {
+   "theme": "Sisseostud ja teenused",
+   "ru": "Покупки и услуги",
+   "en": "Shopping and services",
+   "words": [
+    {
+     "word": "kauplus",
+     "en": "store",
+     "ru": "магазин"
+    },
+    {
+     "word": "kaubanduskeskus",
+     "en": "shopping centre",
+     "ru": "торговый центр"
+    },
+    {
+     "word": "kaup",
+     "en": "goods",
+     "ru": "товар"
+    },
+    {
+     "word": "lahtiolekuaeg",
+     "en": "opening hours",
+     "ru": "часы работы"
+    },
+    {
+     "word": "tellima",
+     "en": "to order",
+     "ru": "заказывать"
+    },
+    {
+     "word": "soovitama",
+     "en": "to recommend",
+     "ru": "рекомендовать"
+    },
+    {
+     "word": "hinnakiri",
+     "en": "price list",
+     "ru": "прайс-лист"
+    },
+    {
+     "word": "kulutama",
+     "en": "to spend",
+     "ru": "тратить"
+    },
+    {
+     "word": "säästma",
+     "en": "to save",
+     "ru": "экономить"
+    },
+    {
+     "word": "soodustus",
+     "en": "concession, discount",
+     "ru": "льгота, скидка"
+    },
+    {
+     "word": "allahindlus",
+     "en": "discount, sale",
+     "ru": "скидка, распродажа"
+    },
+    {
+     "word": "kliendikaart",
+     "en": "loyalty card",
+     "ru": "карта клиента"
+    },
+    {
+     "word": "sularaha",
+     "en": "cash",
+     "ru": "наличные"
+    },
+    {
+     "word": "kaardiga maksma",
+     "en": "to pay by card",
+     "ru": "платить картой"
+    },
+    {
+     "word": "makse",
+     "en": "payment",
+     "ru": "платёж"
+    },
+    {
+     "word": "kviitung",
+     "en": "receipt",
+     "ru": "квитанция"
+    },
+    {
+     "word": "järelmaks",
+     "en": "instalment plan",
+     "ru": "рассрочка"
+    },
+    {
+     "word": "garantii",
+     "en": "warranty",
+     "ru": "гарантия"
+    },
+    {
+     "word": "tagastama",
+     "en": "to return",
+     "ru": "возвращать"
+    },
+    {
+     "word": "ümber vahetama",
+     "en": "to exchange",
+     "ru": "обменивать"
+    },
+    {
+     "word": "kaebus",
+     "en": "complaint",
+     "ru": "жалоба"
+    },
+    {
+     "word": "rõivas",
+     "en": "garment, clothing",
+     "ru": "одежда"
+    },
+    {
+     "word": "proovikabiin",
+     "en": "fitting room",
+     "ru": "примерочная"
+    },
+    {
+     "word": "moodne",
+     "en": "fashionable",
+     "ru": "модный"
+    },
+    {
+     "word": "kvaliteetne",
+     "en": "high-quality",
+     "ru": "качественный"
+    },
+    {
+     "word": "selga proovima",
+     "en": "to try on",
+     "ru": "примерять"
+    },
+    {
+     "word": "sobima",
+     "en": "to suit",
+     "ru": "подходить"
+    },
+    {
+     "word": "suurus",
+     "en": "size",
+     "ru": "размер"
+    },
+    {
+     "word": "paras",
+     "en": "just right (size)",
+     "ru": "впору"
+    },
+    {
+     "word": "kitsas",
+     "en": "tight",
+     "ru": "тесный"
+    },
+    {
+     "word": "avar",
+     "en": "roomy, loose",
+     "ru": "просторный"
+    },
+    {
+     "word": "pangakonto",
+     "en": "bank account",
+     "ru": "банковский счёт"
+    },
+    {
+     "word": "sularahaautomaat",
+     "en": "ATM",
+     "ru": "банкомат"
+    },
+    {
+     "word": "ülekanne",
+     "en": "transfer",
+     "ru": "перевод"
+    },
+    {
+     "word": "raha välja võtma",
+     "en": "to withdraw money",
+     "ru": "снимать деньги"
+    },
+    {
+     "word": "laen",
+     "en": "loan",
+     "ru": "кредит"
+    },
+    {
+     "word": "intress",
+     "en": "interest (on a loan)",
+     "ru": "проценты"
+    },
+    {
+     "word": "postkontor",
+     "en": "post office",
+     "ru": "почтовое отделение"
+    },
+    {
+     "word": "postmark",
+     "en": "stamp",
+     "ru": "почтовая марка"
+    },
+    {
+     "word": "pakiautomaat",
+     "en": "parcel locker",
+     "ru": "почтомат"
+    },
+    {
+     "word": "saatja",
+     "en": "sender",
+     "ru": "отправитель"
+    },
+    {
+     "word": "saaja",
+     "en": "recipient",
+     "ru": "получатель"
+    },
+    {
+     "word": "kätte saama",
+     "en": "to receive",
+     "ru": "получать"
+    },
+    {
+     "word": "juuksur",
+     "en": "hairdresser",
+     "ru": "парикмахер"
+    },
+    {
+     "word": "soeng",
+     "en": "hairstyle",
+     "ru": "причёска"
+    },
+    {
+     "word": "aega kinni panema",
+     "en": "to book an appointment",
+     "ru": "записаться на приём"
+    },
+    {
+     "word": "teenus",
+     "en": "service",
+     "ru": "услуга"
+    },
+    {
+     "word": "parandama",
+     "en": "to repair",
+     "ru": "чинить"
+    }
+   ]
+  },
+  {
+   "theme": "Toit ja jook",
+   "ru": "Еда и напитки",
+   "en": "Food and drink",
+   "words": [
+    {
+     "word": "toiduaine",
+     "en": "foodstuff",
+     "ru": "продукт питания"
+    },
+    {
+     "word": "koostisosa",
+     "en": "ingredient",
+     "ru": "ингредиент"
+    },
+    {
+     "word": "maitseaine",
+     "en": "spice, seasoning",
+     "ru": "приправа"
+    },
+    {
+     "word": "hakkliha",
+     "en": "minced meat",
+     "ru": "фарш"
+    },
+    {
+     "word": "hapukoor",
+     "en": "sour cream",
+     "ru": "сметана"
+    },
+    {
+     "word": "kohupiim",
+     "en": "curd, cottage cheese",
+     "ru": "творог"
+    },
+    {
+     "word": "karastusjook",
+     "en": "soft drink",
+     "ru": "прохладительный напиток"
+    },
+    {
+     "word": "toidukord",
+     "en": "meal",
+     "ru": "приём пищи"
+    },
+    {
+     "word": "eelroog",
+     "en": "starter",
+     "ru": "закуска"
+    },
+    {
+     "word": "pearoog",
+     "en": "main course",
+     "ru": "основное блюдо"
+    },
+    {
+     "word": "magustoit",
+     "en": "dessert",
+     "ru": "десерт"
+    },
+    {
+     "word": "päevapraad",
+     "en": "dish of the day",
+     "ru": "блюдо дня"
+    },
+    {
+     "word": "lisand",
+     "en": "side dish",
+     "ru": "гарнир"
+    },
+    {
+     "word": "küpsetis",
+     "en": "pastry, baked goods",
+     "ru": "выпечка"
+    },
+    {
+     "word": "vahepala",
+     "en": "snack",
+     "ru": "перекус"
+    },
+    {
+     "word": "kiirtoit",
+     "en": "fast food",
+     "ru": "фастфуд"
+    },
+    {
+     "word": "taimetoitlane",
+     "en": "vegetarian",
+     "ru": "вегетарианец"
+    },
+    {
+     "word": "portsjon",
+     "en": "portion",
+     "ru": "порция"
+    },
+    {
+     "word": "söögikoht",
+     "en": "eatery",
+     "ru": "заведение общепита"
+    },
+    {
+     "word": "ettekandja",
+     "en": "waiter",
+     "ru": "официант"
+    },
+    {
+     "word": "jootraha",
+     "en": "tip",
+     "ru": "чаевые"
+    },
+    {
+     "word": "tellima",
+     "en": "to order",
+     "ru": "заказывать"
+    },
+    {
+     "word": "lauda broneerima",
+     "en": "to book a table",
+     "ru": "бронировать столик"
+    },
+    {
+     "word": "soovitama",
+     "en": "to recommend",
+     "ru": "рекомендовать"
+    },
+    {
+     "word": "valmistama",
+     "en": "to prepare",
+     "ru": "готовить"
+    },
+    {
+     "word": "küpsetama",
+     "en": "to bake",
+     "ru": "печь"
+    },
+    {
+     "word": "praadima",
+     "en": "to fry",
+     "ru": "жарить"
+    },
+    {
+     "word": "keetma",
+     "en": "to boil",
+     "ru": "варить"
+    },
+    {
+     "word": "hautama",
+     "en": "to stew",
+     "ru": "тушить"
+    },
+    {
+     "word": "koorima",
+     "en": "to peel",
+     "ru": "чистить (от кожуры)"
+    },
+    {
+     "word": "hakkima",
+     "en": "to chop",
+     "ru": "мелко нарезать"
+    },
+    {
+     "word": "maitsestama",
+     "en": "to season",
+     "ru": "приправлять"
+    },
+    {
+     "word": "serveerima",
+     "en": "to serve",
+     "ru": "подавать (на стол)"
+    },
+    {
+     "word": "külmutama",
+     "en": "to freeze",
+     "ru": "замораживать"
+    },
+    {
+     "word": "kõrbema",
+     "en": "to burn (of food)",
+     "ru": "подгорать"
+    },
+    {
+     "word": "maitsma",
+     "en": "to taste (try)",
+     "ru": "пробовать на вкус"
+    },
+    {
+     "word": "maitsema",
+     "en": "to taste (of); to be to one's liking",
+     "ru": "нравиться (о еде); иметь вкус"
+    },
+    {
+     "word": "riknema",
+     "en": "to go bad",
+     "ru": "портиться"
+    },
+    {
+     "word": "vürtsikas",
+     "en": "spicy",
+     "ru": "пряный, острый"
+    },
+    {
+     "word": "mõru",
+     "en": "bitter",
+     "ru": "горький"
+    },
+    {
+     "word": "mahlane",
+     "en": "juicy",
+     "ru": "сочный"
+    },
+    {
+     "word": "krõbe",
+     "en": "crispy",
+     "ru": "хрустящий"
+    },
+    {
+     "word": "toores",
+     "en": "raw",
+     "ru": "сырой"
+    },
+    {
+     "word": "küps",
+     "en": "ripe; cooked (done)",
+     "ru": "спелый; готовый (о еде)"
+    },
+    {
+     "word": "rasvane",
+     "en": "fatty",
+     "ru": "жирный"
+    },
+    {
+     "word": "lahja",
+     "en": "low-fat",
+     "ru": "нежирный"
+    },
+    {
+     "word": "maitsetu",
+     "en": "bland",
+     "ru": "безвкусный"
+    },
+    {
+     "word": "kange",
+     "en": "strong (of coffee, drinks)",
+     "ru": "крепкий (о кофе, напитках)"
+    },
+    {
+     "word": "gaseeritud",
+     "en": "sparkling",
+     "ru": "газированный"
+    },
+    {
+     "word": "kõlblik kuni",
+     "en": "use by",
+     "ru": "годен до"
+    }
+   ]
+  },
+  {
+   "theme": "Keskkond, loodus ja ilm",
+   "ru": "Окружающая среда, природа и погода",
+   "en": "Environment, nature and weather",
+   "words": [
+    {
+     "word": "ilmateade",
+     "en": "weather forecast",
+     "ru": "прогноз погоды"
+    },
+    {
+     "word": "aastaaeg",
+     "en": "season (of the year)",
+     "ru": "время года"
+    },
+    {
+     "word": "äike",
+     "en": "thunderstorm",
+     "ru": "гроза"
+    },
+    {
+     "word": "udu",
+     "en": "fog",
+     "ru": "туман"
+    },
+    {
+     "word": "lörts",
+     "en": "sleet",
+     "ru": "мокрый снег"
+    },
+    {
+     "word": "pakane",
+     "en": "hard frost",
+     "ru": "мороз"
+    },
+    {
+     "word": "vikerkaar",
+     "en": "rainbow",
+     "ru": "радуга"
+    },
+    {
+     "word": "niiske",
+     "en": "damp, humid",
+     "ru": "влажный, сырой"
+    },
+    {
+     "word": "jahe",
+     "en": "cool, chilly",
+     "ru": "прохладный"
+    },
+    {
+     "word": "libe",
+     "en": "slippery",
+     "ru": "скользкий"
+    },
+    {
+     "word": "muutlik",
+     "en": "changeable",
+     "ru": "переменчивый"
+    },
+    {
+     "word": "selgima",
+     "en": "to clear up",
+     "ru": "проясняться"
+    },
+    {
+     "word": "sulama",
+     "en": "to melt, to thaw",
+     "ru": "таять"
+    },
+    {
+     "word": "metsloom",
+     "en": "wild animal",
+     "ru": "дикое животное"
+    },
+    {
+     "word": "putukas",
+     "en": "insect",
+     "ru": "насекомое"
+    },
+    {
+     "word": "puuk",
+     "en": "tick",
+     "ru": "клещ"
+    },
+    {
+     "word": "rändlind",
+     "en": "migratory bird",
+     "ru": "перелётная птица"
+    },
+    {
+     "word": "põder",
+     "en": "elk, moose",
+     "ru": "лось"
+    },
+    {
+     "word": "hüljes",
+     "en": "seal",
+     "ru": "тюлень"
+    },
+    {
+     "word": "liik",
+     "en": "species",
+     "ru": "вид (животных, растений)"
+    },
+    {
+     "word": "taim",
+     "en": "plant",
+     "ru": "растение"
+    },
+    {
+     "word": "põõsas",
+     "en": "bush, shrub",
+     "ru": "куст"
+    },
+    {
+     "word": "õitsema",
+     "en": "to bloom",
+     "ru": "цвести"
+    },
+    {
+     "word": "istutama",
+     "en": "to plant",
+     "ru": "сажать (растения)"
+    },
+    {
+     "word": "korjama",
+     "en": "to pick, to gather",
+     "ru": "собирать (ягоды, грибы)"
+    },
+    {
+     "word": "saak",
+     "en": "harvest, crop",
+     "ru": "урожай"
+    },
+    {
+     "word": "maastik",
+     "en": "landscape",
+     "ru": "ландшафт, местность"
+    },
+    {
+     "word": "rannik",
+     "en": "coast",
+     "ru": "побережье"
+    },
+    {
+     "word": "raba",
+     "en": "bog",
+     "ru": "болото"
+    },
+    {
+     "word": "oja",
+     "en": "stream, brook",
+     "ru": "ручей"
+    },
+    {
+     "word": "küngas",
+     "en": "hill",
+     "ru": "холм"
+    },
+    {
+     "word": "matkarada",
+     "en": "hiking trail",
+     "ru": "туристическая тропа"
+    },
+    {
+     "word": "rahvuspark",
+     "en": "national park",
+     "ru": "национальный парк"
+    },
+    {
+     "word": "keskkond",
+     "en": "environment",
+     "ru": "окружающая среда"
+    },
+    {
+     "word": "keskkonnasõbralik",
+     "en": "environmentally friendly",
+     "ru": "экологичный"
+    },
+    {
+     "word": "looduskaitse",
+     "en": "nature conservation",
+     "ru": "охрана природы"
+    },
+    {
+     "word": "reostus",
+     "en": "pollution",
+     "ru": "загрязнение"
+    },
+    {
+     "word": "reostama",
+     "en": "to pollute",
+     "ru": "загрязнять"
+    },
+    {
+     "word": "sorteerima",
+     "en": "to sort (waste)",
+     "ru": "сортировать (мусор)"
+    },
+    {
+     "word": "taaskasutama",
+     "en": "to reuse, to recycle",
+     "ru": "перерабатывать, использовать повторно"
+    },
+    {
+     "word": "pakend",
+     "en": "packaging",
+     "ru": "упаковка"
+    },
+    {
+     "word": "kliimamuutus",
+     "en": "climate change",
+     "ru": "изменение климата"
+    },
+    {
+     "word": "taastuvenergia",
+     "en": "renewable energy",
+     "ru": "возобновляемая энергия"
+    },
+    {
+     "word": "säästma",
+     "en": "to save, to conserve",
+     "ru": "беречь, экономить"
+    },
+    {
+     "word": "maapiirkond",
+     "en": "rural area",
+     "ru": "сельская местность"
+    },
+    {
+     "word": "äärelinn",
+     "en": "suburb",
+     "ru": "пригород"
+    },
+    {
+     "word": "põllumajandus",
+     "en": "agriculture",
+     "ru": "сельское хозяйство"
+    },
+    {
+     "word": "ummik",
+     "en": "traffic jam",
+     "ru": "пробка (дорожная)"
+    },
+    {
+     "word": "müra",
+     "en": "noise",
+     "ru": "шум"
+    },
+    {
+     "word": "rahvarohke",
+     "en": "crowded",
+     "ru": "многолюдный"
+    }
+   ]
+  },
+  {
+   "theme": "Keel, kultuur ja meedia",
+   "ru": "Язык, культура и СМИ",
+   "en": "Language, culture and media",
+   "words": [
+    {
+     "word": "emakeel",
+     "en": "mother tongue",
+     "ru": "родной язык"
+    },
+    {
+     "word": "võõrkeel",
+     "en": "foreign language",
+     "ru": "иностранный язык"
+    },
+    {
+     "word": "riigikeel",
+     "en": "official language",
+     "ru": "государственный язык"
+    },
+    {
+     "word": "keeleoskus",
+     "en": "language proficiency",
+     "ru": "владение языком"
+    },
+    {
+     "word": "sõnavara",
+     "en": "vocabulary",
+     "ru": "словарный запас"
+    },
+    {
+     "word": "hääldus",
+     "en": "pronunciation",
+     "ru": "произношение"
+    },
+    {
+     "word": "kakskeelne",
+     "en": "bilingual",
+     "ru": "двуязычный"
+    },
+    {
+     "word": "tõlkima",
+     "en": "to translate",
+     "ru": "переводить"
+    },
+    {
+     "word": "suhtlema",
+     "en": "to communicate",
+     "ru": "общаться"
+    },
+    {
+     "word": "väljendama",
+     "en": "to express",
+     "ru": "выражать"
+    },
+    {
+     "word": "sujuvalt",
+     "en": "smoothly; fluently",
+     "ru": "плавно; бегло"
+    },
+    {
+     "word": "komme",
+     "en": "custom",
+     "ru": "обычай"
+    },
+    {
+     "word": "tähtpäev",
+     "en": "special day, anniversary",
+     "ru": "памятная дата"
+    },
+    {
+     "word": "riigipüha",
+     "en": "public holiday",
+     "ru": "государственный праздник"
+    },
+    {
+     "word": "tähistama",
+     "en": "to celebrate",
+     "ru": "отмечать (праздник)"
+    },
+    {
+     "word": "rahvatants",
+     "en": "folk dance",
+     "ru": "народный танец"
+    },
+    {
+     "word": "laulupidu",
+     "en": "song festival",
+     "ru": "певческий праздник"
+    },
+    {
+     "word": "rahvuslik",
+     "en": "national",
+     "ru": "национальный"
+    },
+    {
+     "word": "ajakirjanik",
+     "en": "journalist",
+     "ru": "журналист"
+    },
+    {
+     "word": "artikkel",
+     "en": "article",
+     "ru": "статья"
+    },
+    {
+     "word": "pealkiri",
+     "en": "headline",
+     "ru": "заголовок"
+    },
+    {
+     "word": "intervjuu",
+     "en": "interview",
+     "ru": "интервью"
+    },
+    {
+     "word": "allikas",
+     "en": "source",
+     "ru": "источник"
+    },
+    {
+     "word": "usaldusväärne",
+     "en": "reliable",
+     "ru": "достоверный, надёжный"
+    },
+    {
+     "word": "avaldama",
+     "en": "to publish",
+     "ru": "публиковать"
+    },
+    {
+     "word": "ilmuma",
+     "en": "to come out, to be published",
+     "ru": "выходить (в печати)"
+    },
+    {
+     "word": "teatama",
+     "en": "to inform, to report",
+     "ru": "сообщать"
+    },
+    {
+     "word": "mõjutama",
+     "en": "to influence",
+     "ru": "влиять"
+    },
+    {
+     "word": "jälgima",
+     "en": "to follow (news), to monitor",
+     "ru": "следить (за)"
+    },
+    {
+     "word": "saade",
+     "en": "programme, show",
+     "ru": "передача"
+    },
+    {
+     "word": "saatejuht",
+     "en": "presenter, host",
+     "ru": "ведущий"
+    },
+    {
+     "word": "otseülekanne",
+     "en": "live broadcast",
+     "ru": "прямая трансляция"
+    },
+    {
+     "word": "meelelahutus",
+     "en": "entertainment",
+     "ru": "развлечение"
+    },
+    {
+     "word": "veebileht",
+     "en": "web page",
+     "ru": "веб-страница"
+    },
+    {
+     "word": "sotsiaalmeedia",
+     "en": "social media",
+     "ru": "социальные сети"
+    },
+    {
+     "word": "kasutaja",
+     "en": "user",
+     "ru": "пользователь"
+    },
+    {
+     "word": "turvaline",
+     "en": "safe, secure",
+     "ru": "безопасный"
+    },
+    {
+     "word": "alla laadima",
+     "en": "to download",
+     "ru": "скачивать"
+    },
+    {
+     "word": "jagama",
+     "en": "to share",
+     "ru": "делиться"
+    },
+    {
+     "word": "sisse logima",
+     "en": "to log in",
+     "ru": "входить в систему"
+    },
+    {
+     "word": "levi",
+     "en": "network coverage",
+     "ru": "связь (покрытие сети)"
+    },
+    {
+     "word": "vastamata kõne",
+     "en": "missed call",
+     "ru": "пропущенный звонок"
+    },
+    {
+     "word": "kättesaadav",
+     "en": "reachable, available",
+     "ru": "доступный (на связи)"
+    },
+    {
+     "word": "tagasi helistama",
+     "en": "to call back",
+     "ru": "перезвонить"
+    },
+    {
+     "word": "ühendust võtma",
+     "en": "to get in touch",
+     "ru": "связаться"
+    },
+    {
+     "word": "kuulutus",
+     "en": "advertisement, classified ad",
+     "ru": "объявление"
+    },
+    {
+     "word": "teadaanne",
+     "en": "announcement",
+     "ru": "извещение"
+    },
+    {
+     "word": "lisainfo",
+     "en": "further information",
+     "ru": "дополнительная информация"
+    },
+    {
+     "word": "kehtima",
+     "en": "to be valid",
+     "ru": "действовать (быть в силе)"
+    },
+    {
+     "word": "toimuma",
+     "en": "to take place",
+     "ru": "состояться"
+    }
+   ]
+  },
+  {
+   "theme": "Riik ja ametiasutused",
+   "ru": "Государство и учреждения",
+   "en": "State and institutions",
+   "words": [
+    {
+     "word": "isikutunnistus",
+     "en": "ID card",
+     "ru": "удостоверение личности"
+    },
+    {
+     "word": "tõend",
+     "en": "certificate",
+     "ru": "справка"
+    },
+    {
+     "word": "allkiri",
+     "en": "signature",
+     "ru": "подпись"
+    },
+    {
+     "word": "allkirjastama",
+     "en": "to sign",
+     "ru": "подписывать"
+    },
+    {
+     "word": "kehtima",
+     "en": "to be valid",
+     "ru": "быть действительным"
+    },
+    {
+     "word": "aegunud",
+     "en": "expired",
+     "ru": "просроченный"
+    },
+    {
+     "word": "pikendama",
+     "en": "to extend",
+     "ru": "продлевать"
+    },
+    {
+     "word": "tähtaeg",
+     "en": "deadline",
+     "ru": "срок"
+    },
+    {
+     "word": "elamisluba",
+     "en": "residence permit",
+     "ru": "вид на жительство"
+    },
+    {
+     "word": "kodakondsus",
+     "en": "citizenship",
+     "ru": "гражданство"
+    },
+    {
+     "word": "kodanik",
+     "en": "citizen",
+     "ru": "гражданин"
+    },
+    {
+     "word": "välismaalane",
+     "en": "foreigner",
+     "ru": "иностранец"
+    },
+    {
+     "word": "tähtajaline",
+     "en": "fixed-term",
+     "ru": "срочный (временный)"
+    },
+    {
+     "word": "elukoht",
+     "en": "place of residence",
+     "ru": "место жительства"
+    },
+    {
+     "word": "registreerima",
+     "en": "to register",
+     "ru": "регистрировать"
+    },
+    {
+     "word": "avaldus",
+     "en": "application",
+     "ru": "заявление"
+    },
+    {
+     "word": "taotlus",
+     "en": "application, request",
+     "ru": "ходатайство"
+    },
+    {
+     "word": "taotlema",
+     "en": "to apply for",
+     "ru": "ходатайствовать"
+    },
+    {
+     "word": "esitama",
+     "en": "to submit",
+     "ru": "подавать (заявление)"
+    },
+    {
+     "word": "riigilõiv",
+     "en": "state fee",
+     "ru": "госпошлина"
+    },
+    {
+     "word": "ametnik",
+     "en": "civil servant",
+     "ru": "чиновник"
+    },
+    {
+     "word": "ametiasutus",
+     "en": "government agency",
+     "ru": "государственное учреждение"
+    },
+    {
+     "word": "keelduma",
+     "en": "to refuse",
+     "ru": "отказываться"
+    },
+    {
+     "word": "vastuvõtt",
+     "en": "reception (hours)",
+     "ru": "приём"
+    },
+    {
+     "word": "maks",
+     "en": "tax",
+     "ru": "налог"
+    },
+    {
+     "word": "tulumaks",
+     "en": "income tax",
+     "ru": "подоходный налог"
+    },
+    {
+     "word": "maksuamet",
+     "en": "tax office",
+     "ru": "налоговый департамент"
+    },
+    {
+     "word": "tuludeklaratsioon",
+     "en": "income tax return",
+     "ru": "декларация о доходах"
+    },
+    {
+     "word": "deklareerima",
+     "en": "to declare",
+     "ru": "декларировать"
+    },
+    {
+     "word": "toetus",
+     "en": "benefit, allowance",
+     "ru": "пособие"
+    },
+    {
+     "word": "trahv",
+     "en": "fine",
+     "ru": "штраф"
+    },
+    {
+     "word": "kuritegu",
+     "en": "crime",
+     "ru": "преступление"
+    },
+    {
+     "word": "rikkuma",
+     "en": "to violate",
+     "ru": "нарушать"
+    },
+    {
+     "word": "kohus",
+     "en": "court",
+     "ru": "суд"
+    },
+    {
+     "word": "karistus",
+     "en": "punishment",
+     "ru": "наказание"
+    },
+    {
+     "word": "teatama",
+     "en": "to notify, to report",
+     "ru": "сообщать"
+    },
+    {
+     "word": "kaebus",
+     "en": "complaint",
+     "ru": "жалоба"
+    },
+    {
+     "word": "valimised",
+     "en": "elections",
+     "ru": "выборы"
+    },
+    {
+     "word": "hääletama",
+     "en": "to vote",
+     "ru": "голосовать"
+    },
+    {
+     "word": "kandidaat",
+     "en": "candidate",
+     "ru": "кандидат"
+    },
+    {
+     "word": "erakond",
+     "en": "political party",
+     "ru": "партия"
+    },
+    {
+     "word": "valitsus",
+     "en": "government",
+     "ru": "правительство"
+    },
+    {
+     "word": "omavalitsus",
+     "en": "local government",
+     "ru": "самоуправление"
+    },
+    {
+     "word": "seadus",
+     "en": "law",
+     "ru": "закон"
+    },
+    {
+     "word": "õigus",
+     "en": "right",
+     "ru": "право"
+    },
+    {
+     "word": "kohustus",
+     "en": "obligation",
+     "ru": "обязанность"
+    },
+    {
+     "word": "kohustuslik",
+     "en": "mandatory",
+     "ru": "обязательный"
+    },
+    {
+     "word": "järgima",
+     "en": "to comply with",
+     "ru": "соблюдать"
+    },
+    {
+     "word": "ametlik",
+     "en": "official",
+     "ru": "официальный"
+    },
+    {
+     "word": "seaduslik",
+     "en": "legal",
+     "ru": "законный"
+    }
+   ]
+  },
+  {
+   "theme": "Üldsõnavara",
+   "ru": "Общая лексика",
+   "en": "General vocabulary",
+   "words": [
+    {
+     "word": "oluline",
+     "en": "important",
+     "ru": "важный"
+    },
+    {
+     "word": "erinev",
+     "en": "different",
+     "ru": "разный, отличающийся"
+    },
+    {
+     "word": "sarnane",
+     "en": "similar",
+     "ru": "похожий"
+    },
+    {
+     "word": "tavaline",
+     "en": "usual, ordinary",
+     "ru": "обычный"
+    },
+    {
+     "word": "võimalik",
+     "en": "possible",
+     "ru": "возможный"
+    },
+    {
+     "word": "vajalik",
+     "en": "necessary",
+     "ru": "необходимый"
+    },
+    {
+     "word": "kasulik",
+     "en": "useful",
+     "ru": "полезный"
+    },
+    {
+     "word": "keeruline",
+     "en": "complicated",
+     "ru": "сложный"
+    },
+    {
+     "word": "kindel",
+     "en": "sure, certain",
+     "ru": "уверенный, определённый"
+    },
+    {
+     "word": "sobiv",
+     "en": "suitable",
+     "ru": "подходящий"
+    },
+    {
+     "word": "peamine",
+     "en": "main",
+     "ru": "главный"
+    },
+    {
+     "word": "tavaliselt",
+     "en": "usually",
+     "ru": "обычно"
+    },
+    {
+     "word": "kahjuks",
+     "en": "unfortunately",
+     "ru": "к сожалению"
+    },
+    {
+     "word": "õnneks",
+     "en": "fortunately",
+     "ru": "к счастью"
+    },
+    {
+     "word": "kindlasti",
+     "en": "certainly",
+     "ru": "обязательно, наверняка"
+    },
+    {
+     "word": "tõenäoliselt",
+     "en": "probably",
+     "ru": "вероятно"
+    },
+    {
+     "word": "eriti",
+     "en": "especially",
+     "ru": "особенно"
+    },
+    {
+     "word": "peaaegu",
+     "en": "almost",
+     "ru": "почти"
+    },
+    {
+     "word": "tegelikult",
+     "en": "actually",
+     "ru": "на самом деле"
+    },
+    {
+     "word": "kuigi",
+     "en": "although",
+     "ru": "хотя"
+    },
+    {
+     "word": "kuna",
+     "en": "because, since",
+     "ru": "поскольку, так как"
+    },
+    {
+     "word": "kuid",
+     "en": "but, however",
+     "ru": "но, однако"
+    },
+    {
+     "word": "seega",
+     "en": "thus, so",
+     "ru": "следовательно, итак"
+    },
+    {
+     "word": "seetõttu",
+     "en": "therefore",
+     "ru": "поэтому"
+    },
+    {
+     "word": "siiski",
+     "en": "nevertheless",
+     "ru": "всё-таки, всё же"
+    },
+    {
+     "word": "vaid",
+     "en": "but (after negation)",
+     "ru": "а (после отрицания)"
+    },
+    {
+     "word": "ega",
+     "en": "nor, and not",
+     "ru": "и не, ни"
+    },
+    {
+     "word": "selleks et",
+     "en": "in order to",
+     "ru": "для того чтобы"
+    },
+    {
+     "word": "niipea kui",
+     "en": "as soon as",
+     "ru": "как только"
+    },
+    {
+     "word": "muidu",
+     "en": "otherwise",
+     "ru": "иначе, а то"
+    },
+    {
+     "word": "lisaks",
+     "en": "in addition",
+     "ru": "кроме того"
+    },
+    {
+     "word": "samuti",
+     "en": "also, likewise",
+     "ru": "также"
+    },
+    {
+     "word": "hulk",
+     "en": "amount, quantity",
+     "ru": "количество"
+    },
+    {
+     "word": "enamik",
+     "en": "most, majority",
+     "ru": "большинство"
+    },
+    {
+     "word": "umbes",
+     "en": "approximately",
+     "ru": "примерно"
+    },
+    {
+     "word": "vähemalt",
+     "en": "at least",
+     "ru": "по крайней мере"
+    },
+    {
+     "word": "piisavalt",
+     "en": "enough",
+     "ru": "достаточно"
+    },
+    {
+     "word": "üsna",
+     "en": "quite, rather",
+     "ru": "довольно"
+    },
+    {
+     "word": "täiesti",
+     "en": "completely",
+     "ru": "совершенно"
+    },
+    {
+     "word": "ülejäänud",
+     "en": "the rest, remaining",
+     "ru": "остальной"
+    },
+    {
+     "word": "esiteks",
+     "en": "firstly",
+     "ru": "во-первых"
+    },
+    {
+     "word": "kokkuvõtteks",
+     "en": "in conclusion",
+     "ru": "в заключение"
+    },
+    {
+     "word": "minu arvates",
+     "en": "in my opinion",
+     "ru": "по-моему"
+    },
+    {
+     "word": "ausalt öeldes",
+     "en": "to be honest",
+     "ru": "честно говоря"
+    },
+    {
+     "word": "muide",
+     "en": "by the way",
+     "ru": "кстати"
+    },
+    {
+     "word": "igatahes",
+     "en": "anyway, in any case",
+     "ru": "во всяком случае"
+    },
+    {
+     "word": "teisisõnu",
+     "en": "in other words",
+     "ru": "другими словами"
+    },
+    {
+     "word": "lõpuks",
+     "en": "finally",
+     "ru": "наконец"
+    },
+    {
+     "word": "tunduma",
+     "en": "to seem",
+     "ru": "казаться"
+    },
+    {
+     "word": "tähendama",
+     "en": "to mean",
+     "ru": "означать"
+    }
+   ]
+  }
+ ]
+}
